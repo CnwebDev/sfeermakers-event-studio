@@ -82,7 +82,7 @@ export function FormOptionCard({ label, icon: I, selected, onToggle, compact, ro
   );
 }
 
-function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: React.ReactNode }) {
+function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string | undefined; children: React.ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="mb-2 flex items-baseline justify-between font-display text-sm font-semibold text-foreground">
