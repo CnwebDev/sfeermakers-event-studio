@@ -1,0 +1,74 @@
+import type { ComponentType, SVGProps } from "react";
+import {
+  Armchair, Briefcase, Building2, Cake, Camera, Compass, Gamepad2, GlassWater, HelpCircle,
+  Lightbulb, MapPin, Mic2, Music, PartyPopper, Puzzle, Sparkles, Store, Utensils, Baby, Wand2, ClipboardList, Flower2,
+} from "lucide-react";
+import { BuntingIcon, FireworkIcon, FoodtruckIcon, RingsIcon, SpeakerIcon, StageIcon, TentIcon, ToastIcon } from "./brand-icons";
+import wedding from "@/assets/wedding.jpg";
+import party from "@/assets/party.jpg";
+import corporate from "@/assets/corporate.jpg";
+import foodtruck from "@/assets/foodtruck.jpg";
+import festival from "@/assets/festival.jpg";
+import lounge from "@/assets/lounge-tent.jpg";
+
+export type Icon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
+export type Option = { id: string; label: string; icon: Icon };
+
+export const EVENT_TYPES: Option[] = [
+  { id: "bruiloft", label: "Bruiloft", icon: RingsIcon },
+  { id: "verjaardag", label: "Verjaardagsfeest", icon: Cake },
+  { id: "bedrijfsfeest", label: "Bedrijfsfeest", icon: Briefcase },
+  { id: "jubileum", label: "Jubileum", icon: ToastIcon },
+  { id: "tuinfeest", label: "Tuinfeest", icon: TentIcon },
+  { id: "festival", label: "Festival", icon: FireworkIcon },
+  { id: "foodtruckfestival", label: "Foodtruckfestival", icon: FoodtruckIcon },
+  { id: "opendag", label: "Open dag", icon: Store },
+  { id: "anders", label: "Anders", icon: Sparkles },
+];
+
+export const SERVICES_NEEDED: Option[] = [
+  { id: "foodtrucks", label: "Foodtrucks", icon: FoodtruckIcon },
+  { id: "catering", label: "Catering / buffet", icon: Utensils },
+  { id: "bar", label: "Bar / drankjes", icon: GlassWater },
+  { id: "dj", label: "DJ", icon: Music },
+  { id: "liveband", label: "Liveband / artiest", icon: Mic2 },
+  { id: "geluid", label: "Geluid / licht", icon: SpeakerIcon },
+  { id: "tent", label: "Tent / overkapping", icon: TentIcon },
+  { id: "meubilair", label: "Meubilair", icon: Armchair },
+  { id: "decoratie", label: "Decoratie / styling", icon: BuntingIcon },
+  { id: "locatie", label: "Locatie zoeken", icon: MapPin },
+  { id: "fotografie", label: "Fotografie / video", icon: Camera },
+  { id: "kinderen", label: "Kinderentertainment", icon: Baby },
+  { id: "spellen", label: "Spellen / activiteiten", icon: Gamepad2 },
+  { id: "organisatie", label: "Volledige organisatie", icon: ClipboardList },
+  { id: "advies", label: "Anders / advies", icon: HelpCircle },
+];
+
+export const GUESTS = ["Tot 25", "25–50", "50–100", "100–250", "250+", "Nog onbekend"];
+export const BUDGETS = ["Tot €1.000", "€1.000 – €2.500", "€2.500 – €5.000", "€5.000 – €10.000", "€10.000+", "Nog geen idee"];
+
+export const CATEGORIES = [
+  { title: "Bruiloften", text: "Een sfeervolle aankleding en zorgeloze dag, van ceremonie tot laatste dans.", image: wedding, icon: RingsIcon, preselect: ["bruiloft"] },
+  { title: "Feesten & partijen", text: "Verjaardag, jubileum of tuinfeest: wij zorgen dat het écht een feest wordt.", image: party, icon: ToastIcon, preselect: ["verjaardag"] },
+  { title: "Bedrijfsevenementen", text: "Personeelsfeest, relatie-event of open dag, professioneel tot in de details.", image: corporate, icon: Building2, preselect: ["bedrijfsfeest"] },
+  { title: "Foodtruck-events", text: "Gezellige foodtrucks en lekker eten, voor elk formaat gezelschap.", image: foodtruck, icon: FoodtruckIcon, preselect: ["foodtruckfestival"] },
+  { title: "Festivals & muziek", text: "Podium, licht, geluid en sfeer voor een onvergetelijke beleving.", image: festival, icon: FireworkIcon, preselect: ["festival"] },
+  { title: "Maatwerk & bijzondere evenementen", text: "Een eigen idee? We denken graag mee en maken het helemaal op maat.", image: lounge, icon: Wand2, preselect: ["anders"] },
+];
+
+export const FEATURES: { label: string; icon: Icon }[] = [
+  { label: "Tenten & overkappingen", icon: TentIcon },
+  { label: "Meubilair & inrichting", icon: Armchair },
+  { label: "Catering & foodtrucks", icon: FoodtruckIcon },
+  { label: "Bars & drankvoorzieningen", icon: GlassWater },
+  { label: "DJ's & livemuziek", icon: Music },
+  { label: "Licht & geluid", icon: SpeakerIcon },
+  { label: "Podia & techniek", icon: StageIcon },
+  { label: "Decoratie & styling", icon: Flower2 },
+  { label: "Fotografie & video", icon: Camera },
+  { label: "Kinderentertainment", icon: PartyPopper },
+  { label: "Spellen & activiteiten", icon: Puzzle },
+  { label: "Complete evenementorganisatie", icon: Compass },
+];
+
+export const STEP_ICONS = { idea: Lightbulb };
