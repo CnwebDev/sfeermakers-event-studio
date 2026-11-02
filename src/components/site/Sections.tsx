@@ -1,0 +1,202 @@
+import { ArrowRight, ArrowUpRight, Lightbulb, MessagesSquare, PartyPopper, Mail, Phone, Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CATEGORIES, FEATURES, type Icon } from "./data";
+import logo from "@/assets/logo-sfeermakers.png";
+import tentParty from "@/assets/tent-party.jpg";
+import tentDinner from "@/assets/tent-dinner.jpg";
+import lounge from "@/assets/lounge-tent.jpg";
+import wedding from "@/assets/wedding.jpg";
+import party from "@/assets/party.jpg";
+import corporate from "@/assets/corporate.jpg";
+import foodtruck from "@/assets/foodtruck.jpg";
+import festival from "@/assets/festival.jpg";
+
+export function SectionIntro({ eyebrow, title, intro, dark }: { eyebrow: string; title: string; intro?: string; dark?: boolean }) {
+  return (
+    <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+      <p className={`eyebrow ${dark ? "text-gold" : "text-violet"}`}>{eyebrow}</p>
+      <h2 className={`mt-3 text-3xl font-extrabold leading-tight sm:text-5xl ${dark ? "text-night-foreground" : "text-primary"}`}>{title}</h2>
+      {intro && <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? "text-night-foreground/75" : "text-muted-foreground"}`}>{intro}</p>}
+    </div>
+  );
+}
+
+export function IconBadge({ icon: I, tone = "gold", size = "md" }: { icon: Icon; tone?: "gold" | "plum"; size?: "md" | "lg" }) {
+  const s = size === "lg" ? "h-14 w-14 [&_svg]:h-7 [&_svg]:w-7" : "h-11 w-11 [&_svg]:h-5 [&_svg]:w-5";
+  const t = tone === "gold" ? "bg-night text-gold ring-1 ring-gold/40" : "bg-accent text-primary";
+  return <span className={`grid shrink-0 place-items-center rounded-full ${s} ${t}`}><I /></span>;
+}
+
+export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; onSelect: () => void }) {
+  return (
+    <button onClick={onSelect} className="group relative flex flex-col overflow-hidden rounded-3xl bg-card text-left shadow-card ring-1 ring-border transition-all duration-300 hover:-translate-y-1 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet">
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <img src={c.image} alt="" loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent" />
+        <div className="absolute bottom-4 left-4"><IconBadge icon={c.icon} /></div>
+      </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="text-xl font-bold text-primary">{c.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
+        <span className="mt-5 inline-flex items-center gap-1.5 font-display text-sm font-bold text-violet">
+          Stel samen <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
+      </div>
+    </button>
+  );
+}
+
+export function Services({ onSelect, onCta }: { onSelect: (preset: string[]) => void; onCta: () => void }) {
+  return (
+    <section id="diensten" className="bg-cream py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionIntro eyebrow="Onze mogelijkheden" title="Voor ieder moment de perfecte sfeer" intro="Of je nu iets kleins organiseert of groots wilt uitpakken: wij denken met je mee en zorgen voor de juiste invulling." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {CATEGORIES.map((c) => <ServiceCard key={c.title} c={c} onSelect={() => onSelect(c.preselect)} />)}
+        </div>
+        <div className="mt-12 text-center">
+          <Button variant="brand" size="xl" onClick={onCta}>Stel jouw evenement samen <ArrowRight /></Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function IconCard({ icon, label }: { icon: Icon; label: string }) {
+  return (
+    <li className="group flex items-center gap-4 rounded-2xl border border-sidebar-border bg-night-foreground/[0.04] p-4 transition-colors hover:border-gold/50 hover:bg-night-foreground/[0.07] sm:flex-col sm:items-start sm:p-6">
+      <IconBadge icon={icon} size="lg" />
+      <span className="font-display text-base font-semibold leading-snug text-night-foreground">{label}</span>
+    </li>
+  );
+}
+
+export function Features({ onCta }: { onCta: () => void }) {
+  return (
+    <section className="relative overflow-hidden bg-gradient-night py-20 sm:py-28">
+      <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-violet/30 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionIntro dark eyebrow="Wat kunnen wij verzorgen?" title="Alles wat jouw evenement bijzonder maakt" intro="Eén aanspreekpunt voor alle onderdelen. Kies wat je nodig hebt, wij regelen de rest." />
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          {FEATURES.map((f) => <IconCard key={f.label} {...f} />)}
+        </ul>
+        <div className="mt-12 text-center">
+          <Button variant="gold" size="xl" onClick={onCta}>Vertel ons jouw plannen <ArrowRight /></Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const PHOTOS = [
+  { src: tentParty, alt: "Feesttenten met warme verlichting en paarse sfeerlampen", cls: "col-span-2 row-span-2" },
+  { src: wedding, alt: "Luxe bruiloftsopstelling met gouden stoelen en bloemen", cls: "row-span-2" },
+  { src: party, alt: "Feestelijke tafeldecoratie met ballonnen en champagne", cls: "" },
+  { src: foodtruck, alt: "Foodtruck-evenement bij zonsondergang", cls: "" },
+  { src: corporate, alt: "Bedrijfsfeest met proostende collega's", cls: "row-span-2" },
+  { src: festival, alt: "Festivalpodium met licht en confetti", cls: "col-span-2" },
+  { src: tentDinner, alt: "Diner in een verlichte tent met kaarsen", cls: "" },
+  { src: lounge, alt: "Lounge onder een stretchtent met lichtsnoeren", cls: "col-span-2 lg:col-span-1" },
+];
+
+export function Gallery({ onCta }: { onCta: () => void }) {
+  return (
+    <section id="sfeer" className="bg-background py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionIntro eyebrow="Sfeerimpressie" title="Beleef de sfeer" intro="Warme verlichting, stijlvolle inrichting en mensen die genieten. Zo voelt een evenement van De Sfeermakers." />
+        <div className="grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-cols-4">
+          {PHOTOS.map((p) => (
+            <figure key={p.alt} className={`group relative overflow-hidden rounded-2xl ${p.cls}`}>
+              <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent p-3 text-xs text-night-foreground opacity-0 transition-opacity group-hover:opacity-100">{p.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-12 text-center">
+          <Button variant="brand" size="xl" onClick={onCta}>Stel jouw evenement samen <ArrowRight /></Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const STEPS = [
+  { icon: Lightbulb, title: "Vertel ons je plannen", text: "Kies jouw evenement en gewenste onderdelen." },
+  { icon: MessagesSquare, title: "Wij denken met je mee", text: "We bespreken de mogelijkheden en maken een passend voorstel." },
+  { icon: PartyPopper, title: "Geniet van het moment", text: "Wij verzorgen de sfeer en uitvoering, zodat jij kunt genieten." },
+];
+
+export function ProcessSteps() {
+  return (
+    <section id="werkwijze" className="bg-cream py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionIntro eyebrow="Zo werkt het" title="Van jouw idee naar een onvergetelijk evenement" />
+        <ol className="grid gap-5 md:grid-cols-3">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="relative rounded-3xl bg-card p-7 shadow-card ring-1 ring-border">
+              <div className="flex items-center justify-between">
+                <IconBadge icon={s.icon} size="lg" />
+                <span className="font-display text-5xl font-extrabold text-accent">0{i + 1}</span>
+              </div>
+              <h3 className="mt-6 text-xl font-bold text-primary">{s.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function CTASection({ onCta }: { onCta: () => void }) {
+  return (
+    <section className="bg-background px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-night shadow-soft lg:grid-cols-2">
+        <div className="order-2 p-8 sm:p-12 lg:order-1 lg:p-16">
+          <p className="eyebrow text-gold">Klaar voor iets bijzonders?</p>
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight text-night-foreground sm:text-5xl">
+            Maak van jouw plannen iets <span className="text-gold-shine">bijzonders.</span>
+          </h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-night-foreground/75">
+            Van het eerste idee tot de laatste dans. Samen maken we er een onvergetelijk evenement van.
+          </p>
+          <Button variant="gold" size="xl" className="mt-8" onClick={onCta}>Stel jouw evenement samen <ArrowRight /></Button>
+        </div>
+        <div className="relative order-1 min-h-56 lg:order-2">
+          <img src={tentDinner} alt="Sfeervol diner onder een verlichte feesttent" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent lg:bg-gradient-to-r" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer id="contact" className="bg-night text-night-foreground">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+        <div>
+          <img src={logo} alt="De Sfeermakers Evenementen" loading="lazy" className="h-20 w-auto" />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-night-foreground/70">Evenementenverhuur met sfeer voor elke gelegenheid.</p>
+        </div>
+        <div>
+          <h2 className="eyebrow text-gold">Contact</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li><a className="flex items-center gap-3 hover:text-gold" href="tel:080348984"><Phone className="h-4 w-4 text-gold" /> 080 348984</a></li>
+            <li><a className="flex items-center gap-3 hover:text-gold" href="https://www.desfeermakers-evenementen.nl"><Globe className="h-4 w-4 text-gold" /> desfeermakers-evenementen.nl</a></li>
+            <li className="flex items-center gap-3 text-night-foreground/70"><Mail className="h-4 w-4 text-gold" /> Vraag eenvoudig aan via het formulier</li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="eyebrow text-gold">Ontdek</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {[["#diensten", "Diensten"], ["#sfeer", "Sfeerimpressie"], ["#werkwijze", "Zo werkt het"], ["#aanvraag", "Evenement samenstellen"]].map(([h, l]) => (
+              <li key={h}><a href={h} className="inline-flex items-center gap-1 hover:text-gold">{l} <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-sidebar-border py-5 text-center text-xs text-night-foreground/50">© {new Date().getFullYear()} De Sfeermakers Evenementen</div>
+    </footer>
+  );
+}

@@ -1,24 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useCallback, useState } from "react";
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/site/Hero";
+import { CTASection, Features, Footer, Gallery, ProcessSteps, Services } from "@/components/site/Sections";
+import { MultiStepForm } from "@/components/site/MultiStepForm";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "De Sfeermakers Evenementen | Jouw evenement. Onze magie." },
+      { name: "description", content: "Tenten, inrichting, catering, muziek en complete organisatie voor bruiloften, feesten en bedrijfsevenementen door heel Nederland." },
+      { property: "og:title", content: "De Sfeermakers Evenementen | Jouw evenement. Onze magie." },
+      { property: "og:description", content: "Stel vrijblijvend jouw evenement samen: van intiem tuinfeest tot groots bedrijfsevenement." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [preset, setPreset] = useState({ events: [] as string[], nonce: 0 });
+  const openForm = useCallback((events: string[] = []) => {
+    if (events.length) setPreset((p) => ({ events, nonce: p.nonce + 1 }));
+    document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+  const cta = () => openForm();
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen">
+      <Header onCta={cta} />
+      <main>
+        <Hero onCta={cta} />
+        <Services onSelect={openForm} onCta={cta} />
+        <Features onCta={cta} />
+        <Gallery onCta={cta} />
+        <ProcessSteps />
+        <MultiStepForm preset={preset} />
+        <CTASection onCta={cta} />
+      </main>
+      <Footer />
     </div>
   );
 }
