@@ -1,0 +1,310 @@
+import { useEffect, useRef, useState } from "react";
+import { format } from "date-fns";
+import { nl } from "date-fns/locale";
+import { ArrowLeft, ArrowRight, CalendarIcon, Check, Pencil, RotateCcw, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { BUDGETS, EVENT_TYPES, GUESTS, SERVICES_NEEDED, type Icon } from "./data";
+import { FireworkIcon } from "./brand-icons";
+
+export type FormState = {
+  events: string[];
+  services: string[];
+  unsure: boolean;
+  date?: Date;
+  dateUnknown: boolean;
+  place: string;
+  guests: string;
+  budget: string;
+  notes: string;
+  name: string;
+  email: string;
+  phone: string;
+};
+
+export const emptyForm = (): FormState => ({
+  events: [], services: [], unsure: false, dateUnknown: false, place: "", guests: "", budget: "", notes: "", name: "", email: "", phone: "",
+});
+
+export const STEP_LABELS = ["Evenement", "Diensten", "Details", "Budget", "Contact"];
+
+export function validateStep(step: number, s: FormState): Record<string, string> {
+  const e: Record<string, string> = {};
+  if (step === 0 && s.events.length === 0) e.events = "Kies minimaal één type evenement om verder te gaan.";
+  if (step === 4) {
+    if (!s.name.trim()) e.name = "Vul je naam in, dan weten we hoe we je mogen aanspreken.";
+    if (!s.email.trim()) e.email = "Vul je e-mailadres in.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim())) e.email = "Dit e-mailadres lijkt niet te kloppen.";
+  }
+  return e;
+}
+
+export function FormProgress({ step }: { step: number }) {
+  return (
+    <div>
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-display font-bold text-primary">Stap {step + 1} van 5</span>
+        <span className="text-muted-foreground">{STEP_LABELS[step]}</span>
+      </div>
+      <div className="mt-3 grid grid-cols-5 gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-label="Voortgang formulier">
+        {STEP_LABELS.map((l, i) => (
+          <span key={l} className={`h-1.5 rounded-full transition-colors duration-500 ${i <= step ? "bg-gradient-gold" : "bg-muted"}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function FormOptionCard({ label, icon: I, selected, onToggle, compact, role = "checkbox" }: { label: string; icon?: Icon; selected: boolean; onToggle: () => void; compact?: boolean; role?: "checkbox" | "radio" }) {
+  return (
+    <button
+      type="button"
+      role={role}
+      aria-checked={selected}
+      onClick={onToggle}
+      className={`relative flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 ${
+        compact ? "" : "sm:min-h-28 sm:flex-col sm:items-start sm:justify-between sm:p-4"
+      } ${selected ? "border-violet bg-accent shadow-soft" : "border-border bg-card hover:border-violet/50 hover:bg-muted"}`}
+    >
+      {I && (
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors [&_svg]:h-5 [&_svg]:w-5 ${selected ? "bg-primary text-gold" : "bg-muted text-primary"}`}>
+          <I />
+        </span>
+      )}
+      <span className="pr-7 font-display text-sm font-semibold leading-snug text-foreground">{label}</span>
+      <span className={`absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full border-2 transition-all ${selected ? "border-violet bg-violet text-primary-foreground" : "border-input bg-card"}`}>
+        {selected && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+      </span>
+    </button>
+  );
+}
+
+function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 flex items-baseline justify-between font-display text-sm font-semibold text-foreground">
+        {label} {optional ? <span className="text-xs font-normal text-muted-foreground">optioneel</span> : <span className="text-xs font-normal text-muted-foreground">verplicht</span>}
+      </label>
+      {children}
+      {error && <p id={`${id}-err`} role="alert" className="mt-2 text-sm font-medium text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+const inputCls = "h-13 w-full rounded-xl border-2 border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-violet focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet/15 aria-[invalid=true]:border-destructive";
+
+const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
+const labelOf = (opts: { id: string; label: string }[], ids: string[]) => ids.map((i) => opts.find((o) => o.id === i)?.label).filter(Boolean).join(", ");
+
+export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: number } }) {
+  const [step, setStep] = useState(0);
+  const [s, setS] = useState<FormState>(emptyForm);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [done, setDone] = useState(false);
+  const topRef = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+
+  useEffect(() => {
+    if (preset.nonce === 0) return;
+    setS((p) => ({ ...p, events: Array.from(new Set([...p.events, ...preset.events])) }));
+    setStep(0);
+    setDone(false);
+    setErrors({});
+  }, [preset]);
+
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [step, done]);
+
+  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
+    setS((p) => ({ ...p, [k]: v }));
+    if (errors[k as string]) setErrors((e) => { const n = { ...e }; delete n[k as string]; return n; });
+  };
+
+  const next = () => {
+    const e = validateStep(step, s);
+    setErrors(e);
+    if (Object.keys(e).length) return;
+    if (step === 4) setDone(true);
+    else setStep(step + 1);
+  };
+  const back = () => { setErrors({}); setStep(Math.max(0, step - 1)); };
+  const goTo = (i: number) => { setErrors({}); setStep(i); };
+  const reset = () => { setS(emptyForm()); setStep(0); setDone(false); setErrors({}); };
+
+  const summary: { label: string; value: string; step: number }[] = [
+    { label: "Evenementtype", value: labelOf(EVENT_TYPES, s.events) || "Nog niet gekozen", step: 0 },
+    { label: "Gewenste diensten", value: s.unsure ? "Ik weet het nog niet, denk met mij mee" + (s.services.length ? ` · ${labelOf(SERVICES_NEEDED, s.services)}` : "") : labelOf(SERVICES_NEEDED, s.services) || "Geen voorkeur", step: 1 },
+    { label: "Datum", value: s.dateUnknown ? "Nog niet bekend" : s.date ? format(s.date, "d MMMM yyyy", { locale: nl }) : "Niet ingevuld", step: 2 },
+    { label: "Locatie", value: s.place || "Niet ingevuld", step: 2 },
+    { label: "Aantal gasten", value: s.guests || "Niet ingevuld", step: 2 },
+    { label: "Budget", value: s.budget || "Niet ingevuld", step: 3 },
+    { label: "Opmerkingen", value: s.notes || "Geen", step: 3 },
+  ];
+
+  return (
+    <section id="aanvraag" className="bg-gradient-to-b from-cream to-background py-20 sm:py-28">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="eyebrow text-violet">Vrijblijvend samenstellen</p>
+          <h2 className="mt-3 text-3xl font-extrabold leading-tight text-primary sm:text-5xl">Stel jouw ideale evenement samen</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">Vertel ons wat je voor ogen hebt. In een paar eenvoudige stappen ontdek je de mogelijkheden.</p>
+        </div>
+
+        <div ref={topRef} className="scroll-mt-24 rounded-[2rem] bg-card p-5 shadow-card ring-1 ring-border sm:p-10">
+          {done ? (
+            <div className="animate-rise text-center" aria-live="polite">
+              <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-night text-gold ring-4 ring-gold/30">
+                <FireworkIcon className="h-10 w-10" />
+              </span>
+              <h3 className="mt-6 text-3xl font-extrabold text-primary">Bedankt{s.name ? `, ${s.name.split(" ")[0]}` : ""}! Je evenement is samengesteld.</h3>
+              <p className="mx-auto mt-3 max-w-lg text-muted-foreground">Dit is een demo: er is niets verzonden. Zo ziet jouw aanvraag eruit.</p>
+              <dl className="mx-auto mt-8 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
+                {summary.map((r) => (
+                  <div key={r.label} className="rounded-2xl bg-muted p-4">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{r.label}</dt>
+                    <dd className="mt-1 break-words font-medium text-foreground">{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Button variant="brand" size="xl" className="mt-8" onClick={reset}><RotateCcw /> Opnieuw beginnen</Button>
+            </div>
+          ) : (
+            <>
+              <FormProgress step={step} />
+              <div key={step} className="mt-8 animate-rise">
+                {step === 0 && (
+                  <fieldset>
+                    <legend className="text-2xl font-bold text-primary sm:text-3xl" style={{ fontFamily: "var(--font-display)" }}>Wat ga je organiseren?</legend>
+                    <p className="mt-2 text-muted-foreground">Meerdere keuzes zijn mogelijk.</p>
+                    <div className="mt-6 grid gap-3 sm:grid-cols-3" aria-describedby={errors.events ? "events-err" : undefined}>
+                      {EVENT_TYPES.map((o) => (
+                        <FormOptionCard key={o.id} label={o.label} icon={o.icon} selected={s.events.includes(o.id)} onToggle={() => set("events", toggle(s.events, o.id))} />
+                      ))}
+                    </div>
+                    {errors.events && <p id="events-err" role="alert" className="mt-4 text-sm font-medium text-destructive">{errors.events}</p>}
+                  </fieldset>
+                )}
+
+                {step === 1 && (
+                  <fieldset>
+                    <legend className="text-2xl font-bold text-primary sm:text-3xl" style={{ fontFamily: "var(--font-display)" }}>Wat mogen we voor je verzorgen?</legend>
+                    <p className="mt-2 text-muted-foreground">Kies alles wat je aanspreekt. Je mag deze stap ook overslaan.</p>
+                    <div className="mt-6">
+                      <FormOptionCard compact label="Ik weet het nog niet, denk met mij mee" icon={Sparkles} selected={s.unsure} onToggle={() => set("unsure", !s.unsure)} />
+                    </div>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                      {SERVICES_NEEDED.map((o) => (
+                        <FormOptionCard key={o.id} label={o.label} icon={o.icon} selected={s.services.includes(o.id)} onToggle={() => set("services", toggle(s.services, o.id))} />
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+
+                {step === 2 && (
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary sm:text-3xl">Wanneer en waar vindt het plaats?</h3>
+                    <p className="mt-2 text-muted-foreground">Nog niet alles bekend? Geen probleem, alle velden zijn optioneel.</p>
+                    <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                      <div>
+                        <span className="mb-2 flex items-baseline justify-between font-display text-sm font-semibold">Gewenste datum <span className="text-xs font-normal text-muted-foreground">optioneel</span></span>
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <button type="button" disabled={s.dateUnknown} className={`${inputCls} flex items-center gap-3 text-left disabled:opacity-50 ${s.date ? "" : "text-muted-foreground"}`}>
+                              <CalendarIcon className="h-5 w-5 text-violet" />
+                              {s.date ? format(s.date, "EEEE d MMMM yyyy", { locale: nl }) : "Kies een datum"}
+                            </button>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar mode="single" locale={nl} selected={s.date} onSelect={(d) => set("date", d)} disabled={{ before: new Date() }} initialFocus className="pointer-events-auto p-3" />
+                          </PopoverContent>
+                        </Popover>
+                        <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+                          <input type="checkbox" checked={s.dateUnknown} onChange={(e) => { set("dateUnknown", e.target.checked); if (e.target.checked) set("date", undefined); }} className="h-5 w-5 accent-violet" />
+                          Datum nog niet bekend
+                        </label>
+                      </div>
+                      <Field id="place" label="Plaats / regio" optional>
+                        <input id="place" className={inputCls} value={s.place} onChange={(e) => set("place", e.target.value)} placeholder="Bijv. Utrecht of Gelderland" autoComplete="address-level2" />
+                      </Field>
+                    </div>
+                    <fieldset className="mt-6">
+                      <legend className="mb-3 font-display text-sm font-semibold">Aantal gasten</legend>
+                      <div role="radiogroup" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        {GUESTS.map((g) => <FormOptionCard key={g} compact role="radio" label={g} selected={s.guests === g} onToggle={() => set("guests", s.guests === g ? "" : g)} />)}
+                      </div>
+                    </fieldset>
+                  </div>
+                )}
+
+                {step === 3 && (
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary sm:text-3xl">Wat heb je ongeveer in gedachten?</h3>
+                    <p className="mt-2 text-muted-foreground">Een indicatie helpt ons om een passend voorstel te maken.</p>
+                    <div role="radiogroup" aria-label="Budget" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {BUDGETS.map((b) => <FormOptionCard key={b} compact role="radio" label={b} selected={s.budget === b} onToggle={() => set("budget", s.budget === b ? "" : b)} />)}
+                    </div>
+                    <div className="mt-6">
+                      <Field id="notes" label="Vertel ons over jouw ideale evenement" optional>
+                        <textarea id="notes" rows={5} className={`${inputCls} h-auto resize-y`} value={s.notes} onChange={(e) => set("notes", e.target.value)} placeholder="Heb je speciale ideeën, wensen of vragen? Vertel het ons!" />
+                      </Field>
+                    </div>
+                  </div>
+                )}
+
+                {step === 4 && (
+                  <div>
+                    <h3 className="text-2xl font-bold text-primary sm:text-3xl">Bijna klaar! Waar kunnen we je bereiken?</h3>
+                    <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                      <Field id="name" label="Naam" error={errors.name}>
+                        <input id="name" className={inputCls} value={s.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} />
+                      </Field>
+                      <Field id="email" label="E-mailadres" error={errors.email}>
+                        <input id="email" type="email" inputMode="email" className={inputCls} value={s.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} />
+                      </Field>
+                      <Field id="phone" label="Telefoonnummer" optional>
+                        <input id="phone" type="tel" inputMode="tel" className={inputCls} value={s.phone} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" />
+                      </Field>
+                    </div>
+                    <div className="mt-8 rounded-2xl bg-muted p-4 sm:p-6">
+                      <h4 className="font-display font-bold text-primary">Jouw keuzes</h4>
+                      <dl className="mt-3 divide-y divide-border">
+                        {summary.map((r) => (
+                          <div key={r.label} className="flex items-start gap-3 py-3">
+                            <div className="min-w-0 flex-1">
+                              <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{r.label}</dt>
+                              <dd className="mt-0.5 break-words text-sm text-foreground">{r.value}</dd>
+                            </div>
+                            <button type="button" onClick={() => goTo(r.step)} className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold text-violet hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet">
+                              <Pencil className="h-3.5 w-3.5" /> Wijzig<span className="sr-only"> {r.label}</span>
+                            </button>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-10 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                {step > 0 ? (
+                  <Button variant="soft" size="xl" onClick={back}><ArrowLeft /> Vorige</Button>
+                ) : <span />}
+                <div className="flex flex-col-reverse gap-3 sm:flex-row">
+                  {step === 1 && s.services.length === 0 && !s.unsure && (
+                    <Button variant="ghost" size="xl" className="rounded-full" onClick={() => setStep(2)}>Overslaan</Button>
+                  )}
+                  <Button variant={step === 4 ? "gold" : "brand"} size="xl" onClick={next}>
+                    {step === 4 ? "Rond mijn aanvraag af" : "Volgende stap"} <ArrowRight />
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
