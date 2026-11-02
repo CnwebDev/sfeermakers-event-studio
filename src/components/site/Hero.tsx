@@ -1,4 +1,4 @@
-import { ArrowRight, Check, HeartHandshake, MapPin } from "lucide-react";
+import { ArrowRight, HeartHandshake, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TentIcon } from "./brand-icons";
 import hero from "@/assets/hero.jpg";
@@ -49,7 +49,6 @@ export function Hero({ onCta }: { onCta: () => void }) {
           </ul>
         </div>
       </div>
-      <span className="sr-only"><Check /></span>
     </section>
   );
 }
