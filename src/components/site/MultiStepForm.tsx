@@ -8,6 +8,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { BUDGETS, EVENT_TYPES, GUESTS, SERVICES_NEEDED, type Icon } from "./data";
 import { FireworkIcon } from "./brand-icons";
 
+export type Errs = { events?: string; name?: string; email?: string; [k: string]: string | undefined };
+
 export type FormState = {
   events: string[];
   services: string[];
@@ -29,8 +31,8 @@ export const emptyForm = (): FormState => ({
 
 export const STEP_LABELS = ["Evenement", "Diensten", "Details", "Budget", "Contact"];
 
-export function validateStep(step: number, s: FormState): Record<string, string> {
-  const e: Record<string, string> = {};
+export function validateStep(step: number, s: FormState): Errs {
+  const e: Errs = {};
   if (step === 0 && s.events.length === 0) e.events = "Kies minimaal één type evenement om verder te gaan.";
   if (step === 4) {
     if (!s.name.trim()) e.name = "Vul je naam in, dan weten we hoe we je mogen aanspreken.";
@@ -100,7 +102,7 @@ const labelOf = (opts: { id: string; label: string }[], ids: string[]) => ids.ma
 export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: number } }) {
   const [step, setStep] = useState(0);
   const [s, setS] = useState<FormState>(emptyForm);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Errs>({});
   const [done, setDone] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -126,7 +128,7 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
   const next = () => {
     const e = validateStep(step, s);
     setErrors(e);
-    if (Object.keys(e).length) return;
+    if (Object.values(e).some(Boolean)) return;
     if (step === 4) setDone(true);
     else setStep(step + 1);
   };
