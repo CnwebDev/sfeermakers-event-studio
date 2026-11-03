@@ -2,18 +2,20 @@ import { ArrowRight, ArrowUpRight, Lightbulb, MessagesSquare, PartyPopper, Mail,
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, FEATURES, type Icon } from "./data";
 import logo from "@/assets/logo-sfeermakers.png";
-import tentParty from "@/assets/tent-party.jpg";
-import tentDinner from "@/assets/tent-dinner.jpg";
-import lounge from "@/assets/lounge-tent.jpg";
-import wedding from "@/assets/wedding.jpg";
-import party from "@/assets/party.jpg";
-import corporate from "@/assets/corporate.jpg";
+import streetParty from "@/assets/street-party.jpg";
+import kidsParty from "@/assets/kids-party.jpg";
 import foodtruck from "@/assets/foodtruck.jpg";
+import braderie from "@/assets/braderie.jpg";
+import gardenLights from "@/assets/garden-lights.jpg";
+import corporate from "@/assets/corporate.jpg";
+import familyTent from "@/assets/family-tent.jpg";
 import festival from "@/assets/festival.jpg";
+import { Balloons, Bunting, Confetti, MiniBunting } from "./Decorations";
 
 export function SectionIntro({ eyebrow, title, intro, dark }: { eyebrow: string; title: string; intro?: string; dark?: boolean }) {
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+      <MiniBunting className="mb-3" />
       <p className={`eyebrow ${dark ? "text-gold" : "text-violet"}`}>{eyebrow}</p>
       <h2 className={`mt-3 text-3xl font-extrabold leading-tight sm:text-5xl ${dark ? "text-night-foreground" : "text-primary"}`}>{title}</h2>
       {intro && <p className={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? "text-night-foreground/75" : "text-muted-foreground"}`}>{intro}</p>}
@@ -48,9 +50,11 @@ export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; o
 
 export function Services({ onSelect, onCta }: { onSelect: (preset: string[]) => void; onCta: () => void }) {
   return (
-    <section id="diensten" className="bg-cream py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionIntro eyebrow="Onze mogelijkheden" title="Voor ieder moment de perfecte sfeer" intro="Of je nu iets kleins organiseert of groots wilt uitpakken: wij denken met je mee en zorgen voor de juiste invulling." />
+    <section id="diensten" className="relative overflow-hidden bg-cream py-20 sm:py-28">
+      <Balloons count={3} className="absolute -left-4 top-10 hidden w-28 lg:block xl:w-36" />
+      <Confetti className="absolute right-8 top-16 hidden w-28 opacity-80 md:block" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionIntro eyebrow="Onze mogelijkheden" title="Voor ieder moment de perfecte sfeer" intro="Of je nu een buurtfeest, verjaardag of personeelsborrel organiseert: wij denken met je mee en zorgen voor de juiste invulling." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {CATEGORIES.map((c) => <ServiceCard key={c.title} c={c} onSelect={() => onSelect(c.preselect)} />)}
         </div>
@@ -89,21 +93,23 @@ export function Features({ onCta }: { onCta: () => void }) {
 }
 
 const PHOTOS = [
-  { src: tentParty, alt: "Feesttenten met warme verlichting en paarse sfeerlampen", cls: "col-span-2 row-span-2" },
-  { src: wedding, alt: "Luxe bruiloftsopstelling met gouden stoelen en bloemen", cls: "row-span-2" },
-  { src: party, alt: "Feestelijke tafeldecoratie met ballonnen en champagne", cls: "" },
-  { src: foodtruck, alt: "Foodtruck-evenement bij zonsondergang", cls: "" },
-  { src: corporate, alt: "Bedrijfsfeest met proostende collega's", cls: "row-span-2" },
-  { src: festival, alt: "Festivalpodium met licht en confetti", cls: "col-span-2" },
-  { src: tentDinner, alt: "Diner in een verlichte tent met kaarsen", cls: "" },
-  { src: lounge, alt: "Lounge onder een stretchtent met lichtsnoeren", cls: "col-span-2 lg:col-span-1" },
+  { src: streetParty, alt: "Straatfeest met lange tafels en slingers tussen de huizen", cls: "col-span-2 row-span-2" },
+  { src: kidsParty, alt: "Kinderfeest met ballonnen en zaklopen in de tuin", cls: "row-span-2" },
+  { src: foodtruck, alt: "Frietwagen met bezoekers op een dorpsplein", cls: "" },
+  { src: braderie, alt: "Kleine braderie met marktkraampjes en vlaggetjes", cls: "" },
+  { src: gardenLights, alt: "Tuinfeest met lichtsnoeren en vrienden aan tafel", cls: "row-span-2" },
+  { src: festival, alt: "Dorpsfeest met lokale band en dansende buren", cls: "col-span-2" },
+  { src: corporate, alt: "Informele bedrijfsborrel met BBQ en statafels", cls: "" },
+  { src: familyTent, alt: "Familiefeest met taart onder een feesttent", cls: "col-span-2 lg:col-span-1" },
 ];
 
 export function Gallery({ onCta }: { onCta: () => void }) {
   return (
-    <section id="sfeer" className="bg-background py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionIntro eyebrow="Sfeerimpressie" title="Beleef de sfeer" intro="Warme verlichting, stijlvolle inrichting en mensen die genieten. Zo voelt een evenement van De Sfeermakers." />
+    <section id="sfeer" className="relative overflow-hidden bg-background py-20 sm:py-28">
+      <Bunting className="absolute -left-10 top-0 hidden w-80 -rotate-[8deg] md:block lg:w-[28rem]" flags={7} />
+      <Balloons count={2} className="absolute -right-6 top-24 hidden w-24 lg:block xl:w-32" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionIntro eyebrow="Sfeerimpressie" title="Beleef de sfeer" intro="Buurtfeesten, kinderfeestjes, braderieën en tuinfeesten. Gezellig samen, zo voelt een feest van De Sfeermakers." />
         <div className="grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-cols-4">
           {PHOTOS.map((p) => (
             <figure key={p.alt} className={`group relative overflow-hidden rounded-2xl ${p.cls}`}>
@@ -152,7 +158,8 @@ export function CTASection({ onCta }: { onCta: () => void }) {
   return (
     <section className="bg-background px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-night shadow-soft lg:grid-cols-2">
-        <div className="order-2 p-8 sm:p-12 lg:order-1 lg:p-16">
+        <div className="relative order-2 p-8 sm:p-12 lg:order-1 lg:p-16">
+          <Confetti className="absolute right-6 top-6 hidden w-24 opacity-70 sm:block" />
           <p className="eyebrow text-gold">Klaar voor iets bijzonders?</p>
           <h2 className="mt-4 text-3xl font-extrabold leading-tight text-night-foreground sm:text-5xl">
             Maak van jouw plannen iets <span className="text-gold-shine">bijzonders.</span>
@@ -163,7 +170,8 @@ export function CTASection({ onCta }: { onCta: () => void }) {
           <Button variant="gold" size="xl" className="mt-8" onClick={onCta}>Stel jouw evenement samen <ArrowRight /></Button>
         </div>
         <div className="relative order-1 min-h-56 lg:order-2">
-          <img src={tentDinner} alt="Sfeervol diner onder een verlichte feesttent" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <Balloons count={1} className="absolute right-4 top-3 z-10 w-16 sm:w-20" />
+          <img src={gardenLights} alt="Gezellig tuinfeest met lichtsnoeren" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent lg:bg-gradient-to-r" />
         </div>
       </div>

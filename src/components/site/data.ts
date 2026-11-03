@@ -9,7 +9,7 @@ import party from "@/assets/party.jpg";
 import corporate from "@/assets/corporate.jpg";
 import foodtruck from "@/assets/foodtruck.jpg";
 import festival from "@/assets/festival.jpg";
-import lounge from "@/assets/lounge-tent.jpg";
+import braderie from "@/assets/braderie.jpg";
 
 export type Icon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
 export type Option = { id: string; label: string; icon: Icon };
@@ -48,12 +48,12 @@ export const GUESTS = ["Tot 25", "25–50", "50–100", "100–250", "250+", "No
 export const BUDGETS = ["Tot €1.000", "€1.000 – €2.500", "€2.500 – €5.000", "€5.000 – €10.000", "€10.000+", "Nog geen idee"];
 
 export const CATEGORIES = [
-  { title: "Bruiloften", text: "Een sfeervolle aankleding en zorgeloze dag, van ceremonie tot laatste dans.", image: wedding, icon: RingsIcon, preselect: ["bruiloft"] },
-  { title: "Feesten & partijen", text: "Verjaardag, jubileum of tuinfeest: wij zorgen dat het écht een feest wordt.", image: party, icon: ToastIcon, preselect: ["verjaardag"] },
-  { title: "Bedrijfsevenementen", text: "Personeelsfeest, relatie-event of open dag, professioneel tot in de details.", image: corporate, icon: Building2, preselect: ["bedrijfsfeest"] },
-  { title: "Foodtruck-events", text: "Gezellige foodtrucks en lekker eten, voor elk formaat gezelschap.", image: foodtruck, icon: FoodtruckIcon, preselect: ["foodtruckfestival"] },
-  { title: "Festivals & muziek", text: "Podium, licht, geluid en sfeer voor een onvergetelijke beleving.", image: festival, icon: FireworkIcon, preselect: ["festival"] },
-  { title: "Maatwerk & bijzondere evenementen", text: "Een eigen idee? We denken graag mee en maken het helemaal op maat.", image: lounge, icon: Wand2, preselect: ["anders"] },
+  { title: "Bruiloften", text: "Een gezellig trouwfeest in de tuin of feesttent, met alles wat je nodig hebt.", image: wedding, icon: RingsIcon, preselect: ["bruiloft"] },
+  { title: "Feesten & partijen", text: "Verjaardag, kinderfeestje of tuinfeest: wij zorgen dat het écht een feest wordt.", image: party, icon: ToastIcon, preselect: ["verjaardag"] },
+  { title: "Bedrijfsevenementen", text: "Personeelsborrel, BBQ of open dag: gezellig samen, zonder gedoe.", image: corporate, icon: Building2, preselect: ["bedrijfsfeest"] },
+  { title: "Foodtruck-events", text: "Eén of een paar leuke foodtrucks op je buurtfeest, plein of grasveld.", image: foodtruck, icon: FoodtruckIcon, preselect: ["foodtruckfestival"] },
+  { title: "Festivals & muziek", text: "Dorpsfeest, buurtoptreden of lokaal muziekfeest, met licht en geluid erbij.", image: festival, icon: FireworkIcon, preselect: ["festival"] },
+  { title: "Maatwerk & bijzondere evenementen", text: "Braderie, verenigingsfeest of eigen idee? We denken graag mee.", image: braderie, icon: Wand2, preselect: ["anders"] },
 ];
 
 export const FEATURES: { label: string; icon: Icon }[] = [
