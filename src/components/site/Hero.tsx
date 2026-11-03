@@ -2,6 +2,7 @@ import { ArrowRight, HeartHandshake, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TentIcon } from "./brand-icons";
 import hero from "@/assets/hero.jpg";
+import { Bunting } from "./Decorations";
 
 const TRUST = [
   { icon: TentIcon, label: "Alles voor jouw evenement" },
@@ -12,10 +13,11 @@ const TRUST = [
 export function Hero({ onCta }: { onCta: () => void }) {
   return (
     <section id="top" className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-night text-night-foreground sm:min-h-[100svh] sm:items-center">
-      <img src={hero} alt="Feesttent met warme lichtjes en gasten tijdens een avondfeest" width={1920} height={1280} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center]" />
+      <img src={hero} alt="Gezellig buurtfeest met vlaggetjes, picknicktafels en een foodtruck" width={1920} height={1280} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center]" />
       <div className="absolute inset-0 -z-10 bg-hero-overlay sm:bg-hero-side" />
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-40 bg-gradient-to-t from-night to-transparent sm:block" />
 
+      <Bunting className="absolute -right-6 top-16 -z-10 hidden w-[42%] max-w-xl rotate-[4deg] md:block" />
       <div className="mx-auto w-full max-w-7xl px-4 pb-10 pt-28 sm:px-6 sm:py-32">
         <div className="max-w-2xl animate-rise">
           <p className="eyebrow flex items-center gap-3 text-gold">
@@ -27,7 +29,7 @@ export function Hero({ onCta }: { onCta: () => void }) {
             <span className="text-gold-shine">Onze magie.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-night-foreground/85 sm:text-lg">
-            Van intiem tuinfeest tot groots bedrijfsevenement. Wij verzorgen de sfeer, inrichting en alles wat jouw bijzondere moment onvergetelijk maakt.
+            Van een gezellig buurtfeest of kinderfeestje tot een kleinschalig bedrijfsfeest. Wij zorgen voor de juiste sfeer, leuke aankleding en alles wat jouw feestje bijzonder maakt.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button variant="gold" size="xl" onClick={onCta}>

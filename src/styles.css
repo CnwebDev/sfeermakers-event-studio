@@ -70,6 +70,10 @@
   --cream: oklch(0.98 0.013 60);
   --night: oklch(0.18 0.07 297);
   --night-foreground: oklch(0.97 0.012 60);
+  --fest-orange: oklch(0.76 0.15 55);
+  --fest-teal: oklch(0.74 0.12 190);
+  --fest-lime: oklch(0.83 0.15 130);
+  --fest-string: oklch(0.35 0.06 295);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.2 0.05 295);
@@ -184,4 +188,12 @@
 }
 @utility animate-rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
 }
