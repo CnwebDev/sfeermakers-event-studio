@@ -94,12 +94,12 @@ export function Features({ onCta }: { onCta: () => void }) {
 
 const PHOTOS = [
   { src: streetParty, alt: "Straatfeest met lange tafels en slingers tussen de huizen", cls: "col-span-2 row-span-2" },
-  { src: kidsParty, alt: "Kinderfeest met ballonnen en zaklopen in de tuin", cls: "row-span-2" },
+  { src: kidsParty, alt: "Kinderfeest met ballonnen en zaklopen in de tuin", cls: "lg:row-span-2" },
   { src: foodtruck, alt: "Frietwagen met bezoekers op een dorpsplein", cls: "" },
   { src: braderie, alt: "Kleine braderie met marktkraampjes en vlaggetjes", cls: "" },
-  { src: gardenLights, alt: "Tuinfeest met lichtsnoeren en vrienden aan tafel", cls: "row-span-2" },
-  { src: festival, alt: "Dorpsfeest met lokale band en dansende buren", cls: "col-span-2" },
-  { src: corporate, alt: "Informele bedrijfsborrel met BBQ en statafels", cls: "" },
+  { src: gardenLights, alt: "Tuinfeest met lichtsnoeren en vrienden aan tafel", cls: "lg:row-span-2" },
+  { src: festival, alt: "Dorpsfeest met lokale band en dansende buren", cls: "col-span-2 row-span-2" },
+  { src: corporate, alt: "Informele bedrijfsborrel met BBQ en statafels", cls: "col-span-2 lg:col-span-1" },
   { src: familyTent, alt: "Familiefeest met taart onder een feesttent", cls: "col-span-2 lg:col-span-1" },
 ];
 
