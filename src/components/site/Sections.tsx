@@ -51,7 +51,7 @@ export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; o
 
 export function Services({ onSelect, onCta }: { onSelect: (category: (typeof CATEGORIES)[number]) => void; onCta: () => void }) {
   return (
-    <section id="diensten" className="relative overflow-hidden bg-[linear-gradient(to_bottom,var(--color-night),var(--color-cream)_260px)] py-20 sm:py-28">
+    <section id="diensten" className="relative overflow-hidden bg-cream py-20 sm:py-28">
       <Balloons count={3} className="absolute -left-4 top-10 hidden w-28 lg:block xl:w-36" />
       <Confetti className="absolute right-8 top-16 hidden w-28 opacity-80 md:block" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
@@ -78,7 +78,7 @@ export function IconCard({ icon, label }: { icon: Icon; label: string }) {
 
 export function Features({ onCta }: { onCta: () => void }) {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(to_bottom,var(--color-background),transparent_280px),var(--gradient-night)] py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-gradient-night py-20 sm:py-28">
       <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-violet/30 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro dark eyebrow="Wat kunnen wij verzorgen?" title="Alles wat jouw evenement bijzonder maakt" intro="Eén aanspreekpunt voor alle onderdelen. Kies wat je nodig hebt, wij regelen de rest." />
