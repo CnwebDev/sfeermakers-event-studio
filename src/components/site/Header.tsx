@@ -1,16 +1,20 @@
+import { serviceLinks } from "@/content/local-services";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, ArrowRight } from "lucide-react";
+import { Menu, ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import logo from "@/assets/logo-sfeermakers.png";
 
 const NAV = [
+  { to: "/", label: "Home" },
   { to: "/diensten", label: "Diensten" },
   { to: "/", hash: "sfeer", label: "Sfeerimpressie" },
   { to: "/hoe-het-werkt", label: "Hoe het werkt" },
-  { to: "/", hash: "contact", label: "Contact" },
- ] as const;
+  { to: "/over-ons", label: "Over ons" },
+  { to: "/contact", label: "Contact" },
+] as const;
 
 export function Header({ onCta, solid = false }: { onCta?: () => void; solid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -32,9 +36,9 @@ export function Header({ onCta, solid = false }: { onCta?: () => void; solid?: b
         <Link to="/" hash="top" aria-label="De Sfeermakers Evenementen, naar boven" className="shrink-0">
           <img src={logo} alt="De Sfeermakers Evenementen" width={505} height={267} className="h-11 w-auto sm:h-14" />
         </Link>
-        <nav aria-label="Hoofdmenu" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Hoofdmenu" className="hidden items-center gap-4 xl:gap-6 xl:flex">
           {NAV.map((n) => (
-            <Link key={n.label} to={n.to} hash={"hash" in n ? n.hash : ""} className="font-display text-sm font-semibold text-night-foreground/85 transition-colors hover:text-gold">
+            n.to === "/diensten" ? <div key={n.label} className="flex items-center"><Link to="/diensten" className="font-display text-sm font-semibold text-night-foreground/85 hover:text-gold">Diensten</Link><DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Dienstenmenu openen" className="text-night-foreground hover:bg-night-foreground/10"><ChevronDown className="h-4 w-4" /></Button></DropdownMenuTrigger><DropdownMenuContent align="start">{serviceLinks.map(l => <DropdownMenuItem key={l.to} asChild><Link to={l.to}>{l.label}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu></div> : <Link key={n.label} to={n.to} hash={"hash" in n ? n.hash : ""} className="font-display text-sm font-semibold text-night-foreground/85 transition-colors hover:text-gold">
               {n.label}
             </Link>
           ))}
@@ -48,11 +52,11 @@ export function Header({ onCta, solid = false }: { onCta?: () => void; solid?: b
           </Button></> : <Button variant="gold" size="pill" asChild><Link to="/" hash="aanvraag"><span className="hidden sm:inline">Stel je evenement samen</span><span className="sm:hidden">Samenstellen</span><ArrowRight className="hidden sm:block" /></Link></Button>}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" aria-label="Menu openen" className="grid h-11 w-11 place-items-center rounded-full text-night-foreground hover:bg-night-foreground/10 lg:hidden">
+              <Button variant="ghost" aria-label="Menu openen" className="grid h-11 w-11 place-items-center rounded-full text-night-foreground hover:bg-night-foreground/10 xl:hidden">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="border-sidebar-border bg-night text-night-foreground">
+            <SheetContent side="right" className="overflow-y-auto border-sidebar-border bg-night text-night-foreground">
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <img src={logo} alt="" className="mt-2 h-16 w-auto self-start" />
               <nav aria-label="Mobiel menu" className="mt-6 flex flex-col">
@@ -61,6 +65,7 @@ export function Header({ onCta, solid = false }: { onCta?: () => void; solid?: b
                     {n.label}
                   </Link>
                 ))}
+                <div className="mt-3 border-l border-sidebar-border pl-4">{serviceLinks.map(l => <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-sm text-night-foreground/85 hover:text-gold">{l.label}</Link>)}</div>
               </nav>
               {onCta ? <Button variant="gold" size="xl" className="mt-8 w-full" onClick={() => { setOpen(false); onCta(); }}>
                 Stel je evenement samen <ArrowRight />

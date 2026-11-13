@@ -1,3 +1,4 @@
+import { verifiedReviews } from "@/content/publication";
 import { Quote, Star } from "lucide-react";
 import { SectionIntro } from "./Sections";
 
@@ -5,7 +6,7 @@ type Review = { name: string; event: string; text: string; rating: number };
 
 // Voorbeeldreviews ter illustratie van de sectie; vervangen door echte
 // klantreviews zodra de klant ze aanlevert.
-const reviews: Review[] = [
+export const archivedExampleReviews: Review[] = [
   {
     name: "Sanne",
     event: "Straatfeest",
@@ -33,6 +34,8 @@ const reviews: Review[] = [
 ];
 
 export function Reviews() {
+  const reviews = verifiedReviews.filter(r => r.publicationApproved && r.sourceUrl.startsWith("https://"));
+  if (!reviews.length) return null;
   return (
     <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -62,6 +65,7 @@ export function Reviews() {
               <figcaption className="mt-5 text-sm">
                 <span className="font-semibold text-primary">{review.name}</span>
                 <span className="block text-muted-foreground">{review.event}</span>
+                <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-violet underline">Bekijk de bron</a>
               </figcaption>
             </figure>
           ))}

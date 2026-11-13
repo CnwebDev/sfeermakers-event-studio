@@ -1,3 +1,5 @@
+import { serviceLinks } from "@/content/local-services";
+import { siteConfig } from "@/lib/site-config";
 import { ArrowRight, ArrowUpRight, Lightbulb, MessagesSquare, PartyPopper, Mail, Phone, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
@@ -49,6 +51,14 @@ export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; o
   return onSelect ? <Button variant="ghost" onClick={onSelect} className={classes}>{content}</Button> : <Button variant="ghost" asChild className={classes}><Link to="/" hash="aanvraag" search={{ event: c.preselect[0], service: c.servicePreset?.[0], note: c.notePreset }}>{content}</Link></Button>;
 }
 
+const categoryDetails = {
+  "Feesten & partijen": "/kinderfeestje-organiseren-zwolle",
+  "Goochelaar op een kinderfeest": "/kinderfeestje-organiseren-zwolle",
+  "Kinderclown": "/kinderfeestje-organiseren-zwolle",
+  "Springkussens": "/springkussens-huren-zwolle",
+  "Maatwerk & bijzondere evenementen": "/buurtfeest-organiseren-zwolle",
+} as const;
+
 export function Services({ onSelect, onCta }: { onSelect: (category: (typeof CATEGORIES)[number]) => void; onCta: () => void }) {
   return (
     <section id="diensten" className="relative overflow-hidden bg-cream py-20 sm:py-28">
@@ -57,7 +67,10 @@ export function Services({ onSelect, onCta }: { onSelect: (category: (typeof CAT
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro eyebrow="Onze mogelijkheden" title="Voor ieder moment de perfecte sfeer" intro="Of je nu een buurtfeest, verjaardag of personeelsborrel organiseert: wij denken met je mee en zorgen voor de juiste invulling." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {CATEGORIES.map((c) => <ServiceCard key={c.title} c={c} onSelect={() => onSelect(c)} />)}
+          {CATEGORIES.map((c) => {
+            const detail = categoryDetails[c.title as keyof typeof categoryDetails];
+            return <div key={c.title} className="flex flex-col"><ServiceCard c={c} onSelect={() => onSelect(c)} />{detail && <Link to={detail} className="mt-3 inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-violet hover:underline">Meer informatie <ArrowUpRight className="h-4 w-4" /></Link>}</div>;
+          })}
         </div>
         <div className="mt-12 text-center">
           <Button variant="brand" size="xl" onClick={onCta}>Stel jouw evenement samen <ArrowRight /></Button>
@@ -114,7 +127,7 @@ export function Gallery({ onCta }: { onCta: () => void }) {
         <div className="grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-cols-4">
           {PHOTOS.map((p) => (
             <figure key={p.alt} className={`group relative overflow-hidden rounded-2xl ${p.cls}`}>
-              <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src={p.src} alt={p.alt} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent p-3 text-xs text-night-foreground opacity-0 transition-opacity group-hover:opacity-100">{p.alt}</figcaption>
             </figure>
           ))}
@@ -186,14 +199,14 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
           <img src={logo} alt="De Sfeermakers Evenementen" loading="lazy" className="h-20 w-auto" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-night-foreground/70">Evenementenverhuur met sfeer voor elke gelegenheid.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-night-foreground/70">Evenementen, feestverhuur en entertainment voor gezellige feesten in Zwolle en omgeving.</p>
         </div>
         <div>
           <h2 className="eyebrow text-gold">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><a className="flex items-center gap-3 hover:text-gold" href="tel:080348984"><Phone className="h-4 w-4 text-gold" /> 080 348984</a></li>
-            <li><a className="flex items-center gap-3 hover:text-gold" href="https://www.desfeermakers-evenementen.nl"><Globe className="h-4 w-4 text-gold" /> desfeermakers-evenementen.nl</a></li>
-            <li className="flex items-center gap-3 text-night-foreground/70"><Mail className="h-4 w-4 text-gold" /> Vraag eenvoudig aan via het formulier</li>
+            {siteConfig.contact.phoneVerified && <li><a className="flex items-center gap-3 hover:text-gold" href={siteConfig.contact.phoneHref}><Phone className="h-4 w-4 text-gold" />{siteConfig.contact.phone}</a></li>}
+            {siteConfig.contact.websiteVerified && <li><a className="flex items-center gap-3 hover:text-gold" href={siteConfig.contact.website}><Globe className="h-4 w-4 text-gold" />Bedrijfswebsite</a></li>}
+            <li className="flex items-center gap-3 text-night-foreground/70"><Mail className="h-4 w-4 text-gold" /> <Link to="/contact" className="hover:text-gold">Contact en je feest samenstellen</Link></li>
           </ul>
         </div>
         <div>
@@ -204,6 +217,8 @@ export function Footer() {
             {([["sfeer", "Sfeerimpressie"], ["aanvraag", "Evenement samenstellen"]] as const).map(([h, l]) => (
               <li key={h}><Link to="/" hash={h} className="inline-flex items-center gap-1 hover:text-gold">{l} <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
             ))}
+            <li><Link to="/over-ons" className="hover:text-gold">Over ons</Link></li>
+            {serviceLinks.map(l => <li key={l.to}><Link to={l.to} className="hover:text-gold">{l.label}</Link></li>)}
           </ul>
         </div>
       </div>

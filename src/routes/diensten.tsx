@@ -1,3 +1,6 @@
+import { ServiceLinkList } from "@/components/site/ContentPages";
+import { pageHead } from "@/lib/seo";
+import { siteIndexable } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -7,18 +10,8 @@ import { MiniBunting } from "@/components/site/Decorations";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/diensten")({
-  head: () => ({
-    meta: [
-      { title: "Diensten | De Sfeermakers Evenementen" },
-      { name: "description", content: "Ontdek tenten, catering, muziek, goochelen, kinderclowns en springkussens voor jouw gezellige feest." },
-      { property: "og:title", content: "Diensten | De Sfeermakers Evenementen" },
-      { property: "og:description", content: "Alles voor een gezellig buurtfeest, kinderfeestje of personeelsborrel. Kies wat bij jouw plannen past." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://sfeermaker.launchsite.nl/diensten" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://sfeermaker.launchsite.nl/diensten" }],
-  }),
+  staticData: { sitemap: siteIndexable },
+  head: () => pageHead("/diensten", "Feestverhuur & Entertainment | De Sfeermakers", "Ontdek alle negen evenementcategorieën en mogelijkheden voor tenten, catering, muziek, goochelen, kinderclowns en springkussens in Zwolle en omgeving."),
   component: Diensten,
 });
 
@@ -33,6 +26,7 @@ function Diensten() {
           <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">Diensten</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Van een kinderfeestje tot een gezellige buurtborrel: ontdek wat bij jouw plannen past. Kies de sfeer en de onderdelen, wij denken graag met je mee.</p>
         </div>
+        <div className="mb-10"><ServiceLinkList /></div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {CATEGORIES.map((c) => <ServiceCard key={c.title} c={c} />)}
         </div>

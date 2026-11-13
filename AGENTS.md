@@ -13,3 +13,8 @@
 - Public content pages reuse the site Header, Footer and ServiceCard; category data is shared so the homepage and services overview stay aligned.
 - Service links use validated homepage search presets and the existing form options, preserving the form's service taxonomy while recording a specific entertainment request in notes.
 - Party effects are bounded CSS-only decorations and hidden under reduced motion, avoiding animation libraries and input interference.
+- Shared content-page components and a typed local-service collection drive the detail pages; existing homepage form search presets remain the only request entry point to avoid duplicated form logic.
+- SEO metadata and indexability use central configuration; indexing requires an approved non-demo HTTPS production origin, preventing accidental demo indexing.
+- Sitemap paths derive from required route staticData decisions and the router; omit timestamps without authoritative page-specific content dates.
+- Reviews and projects publish only from owner-approved, verifiable collections; archive illustrative content separately so it cannot become a public testimonial.
+- Unverified contact fields and legal drafts remain centrally configurable but hidden until approved, avoiding fabricated public business information.

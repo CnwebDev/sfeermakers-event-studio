@@ -5,3 +5,10 @@
 - [x] Add 4-review section under gallery: side-by-side on desktop, horizontal scroll on mobile. Placeholder reviews pending real ones from client.
 - [x] Add Diensten and Hoe het werkt pages with shared navigation and footer.
 - [x] Verify desktop/mobile, form flow, and tests.
+
+# Lokale website-uitbreiding
+- [x] Homepage en bestaande pagina’s optimaliseren voor Zwolle zonder het formulier te wijzigen.
+- [x] Bedrijfspagina’s en vier dienstenpagina’s toevoegen; navigatie en footer uitbreiden.
+- [x] Reviews controleren; projecten en juridische inhoud veilig voorbereiden. Echte bronreviews en juridische goedkeuring blijven input van de eigenaar.
+- [x] Configureerbare SEO, demo-indexering en sitemap implementeren en testen.
+- [x] Desktop, mobiel, links en volledige aanvraagflow controleren.

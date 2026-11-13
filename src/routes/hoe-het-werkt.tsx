@@ -1,3 +1,5 @@
+import { pageHead } from "@/lib/seo";
+import { siteIndexable } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Compass, ClipboardList, MessagesSquare, PartyPopper } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -7,18 +9,8 @@ import { Button } from "@/components/ui/button";
 import gardenLights from "@/assets/garden-lights.jpg";
 
 export const Route = createFileRoute("/hoe-het-werkt")({
-  head: () => ({
-    meta: [
-      { title: "Hoe het werkt | De Sfeermakers Evenementen" },
-      { name: "description", content: "Van het ontdekken van de mogelijkheden tot genieten van jouw feest: zo stel je een aanvraag samen bij De Sfeermakers." },
-      { property: "og:title", content: "Hoe het werkt | De Sfeermakers Evenementen" },
-      { property: "og:description", content: "Ontdek, stel je aanvraag samen, bespreek je wensen en geniet van een gezellig feest." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://sfeermaker.launchsite.nl/hoe-het-werkt" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://sfeermaker.launchsite.nl/hoe-het-werkt" }],
-  }),
+  staticData: { sitemap: siteIndexable },
+  head: () => pageHead("/hoe-het-werkt", "Hoe werkt het? | De Sfeermakers", "Ontdek de mogelijkheden, stel jouw feest samen en bespreek je wensen. Lees hoe het aanvraagproces van De Sfeermakers voor Zwolle en omgeving werkt."),
   component: HoeHetWerkt,
 });
 

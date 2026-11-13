@@ -31,7 +31,7 @@ export function Hero({ onCta }: { onCta: () => void }) {
             <span className="text-gold-shine">Onze magie.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-night-foreground/85 sm:text-lg">
-            Van een gezellig buurtfeest of kinderfeestje tot een kleinschalig bedrijfsfeest. Wij zorgen voor de juiste sfeer, leuke aankleding en alles wat jouw feestje bijzonder maakt.
+            Evenementen en feestverhuur in Zwolle en omgeving. Van een gezellig buurtfeest of kinderfeestje tot een kleinschalig bedrijfsfeest: wij zorgen voor de juiste sfeer en leuke aankleding.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button variant="gold" size="xl" onClick={onCta} className="hero-primary-cta ring-2 ring-gold-soft/60 ring-offset-4 ring-offset-night">

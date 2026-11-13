@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Demo pages use noindex metadata; crawling remains allowed to read it.
+# Add the production Sitemap directive only after the final domain is approved.
