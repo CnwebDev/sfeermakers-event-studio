@@ -7,6 +7,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { BUDGETS, EVENT_TYPES, GUESTS, SERVICES_NEEDED, type Icon } from "./data";
 import { FireworkIcon } from "./brand-icons";
+import { PartyConfetti } from "./PartyConfetti";
 
 export type Errs = { events?: string; name?: string; email?: string; [k: string]: string | undefined };
 
@@ -99,17 +100,18 @@ const inputCls = "h-13 w-full rounded-xl border-2 border-input bg-card px-4 py-3
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 const labelOf = (opts: { id: string; label: string }[], ids: string[]) => ids.map((i) => opts.find((o) => o.id === i)?.label).filter(Boolean).join(", ");
 
-export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: number } }) {
+export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: number; services?: string[]; notes?: string } }) {
   const [step, setStep] = useState(0);
   const [s, setS] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Errs>({});
   const [done, setDone] = useState(false);
+  const [celebration, setCelebration] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
 
   useEffect(() => {
     if (preset.nonce === 0) return;
-    setS((p) => ({ ...p, events: Array.from(new Set([...p.events, ...preset.events])) }));
+    setS((p) => ({ ...p, events: Array.from(new Set([...p.events, ...preset.events])), services: Array.from(new Set([...p.services, ...(preset.services ?? [])])), notes: preset.notes ? [p.notes, preset.notes].filter(Boolean).join("\n") : p.notes }));
     setStep(0);
     setDone(false);
     setErrors({});
@@ -130,7 +132,7 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
     setErrors(e);
     if (Object.values(e).some(Boolean)) return;
     if (step === 4) setDone(true);
-    else setStep(step + 1);
+    else { setCelebration((n) => n + 1); setStep(step + 1); }
   };
   const back = () => { setErrors({}); setStep(Math.max(0, step - 1)); };
   const goTo = (i: number) => { setErrors({}); setStep(i); };
@@ -155,7 +157,8 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">Vertel ons wat je voor ogen hebt. In een paar eenvoudige stappen ontdek je de mogelijkheden.</p>
         </div>
 
-        <div ref={topRef} className="scroll-mt-24 rounded-[2rem] bg-card p-5 shadow-card ring-1 ring-border sm:p-10">
+        <div ref={topRef} className="relative scroll-mt-24 rounded-[2rem] bg-card p-5 shadow-card ring-1 ring-border sm:p-10">
+          {celebration > 0 && <PartyConfetti key={celebration} burst />}
           {done ? (
             <div className="animate-rise text-center" aria-live="polite">
               <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-night text-gold ring-4 ring-gold/30">
@@ -296,7 +299,7 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
                 ) : <span />}
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">
                   {step === 1 && s.services.length === 0 && !s.unsure && (
-                    <Button variant="ghost" size="xl" className="rounded-full" onClick={() => setStep(2)}>Overslaan</Button>
+                    <Button variant="ghost" size="xl" className="rounded-full" onClick={next}>Overslaan</Button>
                   )}
                   <Button variant={step === 4 ? "gold" : "brand"} size="xl" onClick={next}>
                     {step === 4 ? "Rond mijn aanvraag af" : "Volgende stap"} <ArrowRight />

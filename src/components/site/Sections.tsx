@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Lightbulb, MessagesSquare, PartyPopper, Mail, Phone, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 import { CATEGORIES, FEATURES, type Icon } from "./data";
 import logo from "@/assets/logo-sfeermakers.png";
 import streetParty from "@/assets/street-party.jpg";
@@ -29,11 +30,10 @@ export function IconBadge({ icon: I, tone = "gold", size = "md" }: { icon: Icon;
   return <span className={`grid shrink-0 place-items-center rounded-full ${s} ${t}`}><I /></span>;
 }
 
-export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; onSelect: () => void }) {
-  return (
-    <button onClick={onSelect} className="group relative flex flex-col overflow-hidden rounded-3xl bg-card text-left shadow-card ring-1 ring-border transition-all duration-300 hover:-translate-y-1 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet">
+export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; onSelect?: () => void }) {
+  const content = <>
       <div className="relative aspect-[16/10] overflow-hidden">
-        <img src={c.image} alt="" loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={c.image} alt={c.title} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent" />
         <div className="absolute bottom-4 left-4"><IconBadge icon={c.icon} /></div>
       </div>
@@ -44,11 +44,12 @@ export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; o
           Stel samen <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>
-    </button>
-  );
+    </>;
+  const classes = "group relative flex h-auto flex-col items-stretch justify-start gap-0 whitespace-normal overflow-hidden rounded-3xl bg-card p-0 text-left shadow-card ring-1 ring-border transition-all duration-300 hover:-translate-y-1 hover:bg-card hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet";
+  return onSelect ? <Button variant="ghost" onClick={onSelect} className={classes}>{content}</Button> : <Button variant="ghost" asChild className={classes}><Link to="/" hash="aanvraag" search={{ event: c.preselect[0], service: c.servicePreset?.[0], note: c.notePreset }}>{content}</Link></Button>;
 }
 
-export function Services({ onSelect, onCta }: { onSelect: (preset: string[]) => void; onCta: () => void }) {
+export function Services({ onSelect, onCta }: { onSelect: (category: (typeof CATEGORIES)[number]) => void; onCta: () => void }) {
   return (
     <section id="diensten" className="relative overflow-hidden bg-cream py-20 sm:py-28">
       <Balloons count={3} className="absolute -left-4 top-10 hidden w-28 lg:block xl:w-36" />
@@ -56,7 +57,7 @@ export function Services({ onSelect, onCta }: { onSelect: (preset: string[]) => 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro eyebrow="Onze mogelijkheden" title="Voor ieder moment de perfecte sfeer" intro="Of je nu een buurtfeest, verjaardag of personeelsborrel organiseert: wij denken met je mee en zorgen voor de juiste invulling." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {CATEGORIES.map((c) => <ServiceCard key={c.title} c={c} onSelect={() => onSelect(c.preselect)} />)}
+          {CATEGORIES.map((c) => <ServiceCard key={c.title} c={c} onSelect={() => onSelect(c)} />)}
         </div>
         <div className="mt-12 text-center">
           <Button variant="brand" size="xl" onClick={onCta}>Stel jouw evenement samen <ArrowRight /></Button>
@@ -198,8 +199,10 @@ export function Footer() {
         <div>
           <h2 className="eyebrow text-gold">Ontdek</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            {[["#diensten", "Diensten"], ["#sfeer", "Sfeerimpressie"], ["#werkwijze", "Zo werkt het"], ["#aanvraag", "Evenement samenstellen"]].map(([h, l]) => (
-              <li key={h}><a href={h} className="inline-flex items-center gap-1 hover:text-gold">{l} <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
+            <li><Link to="/diensten" className="inline-flex items-center gap-1 hover:text-gold">Diensten <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
+            <li><Link to="/hoe-het-werkt" className="inline-flex items-center gap-1 hover:text-gold">Hoe het werkt <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
+            {([["sfeer", "Sfeerimpressie"], ["aanvraag", "Evenement samenstellen"]] as const).map(([h, l]) => (
+              <li key={h}><Link to="/" hash={h} className="inline-flex items-center gap-1 hover:text-gold">{l} <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
             ))}
           </ul>
         </div>
