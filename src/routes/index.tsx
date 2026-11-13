@@ -50,12 +50,12 @@ function Index() {
       <main>
         <Hero onCta={cta} />
         <Services onSelect={selectCategory} onCta={cta} />
-        <Features onCta={cta} />
         <Gallery onCta={cta} />
         <Reviews />
         <ProcessSteps />
         <MultiStepForm preset={preset} />
         <CTASection onCta={cta} />
+        <Features onCta={cta} />
       </main>
       <Footer />
     </div>

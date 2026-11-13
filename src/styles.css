@@ -205,24 +205,35 @@
 .party-confetti i:nth-child(2n) { background: var(--fest-teal); }
 .party-confetti i:nth-child(3n) { background: var(--blush); }
 .party-confetti i:nth-child(4n) { background: var(--fest-lime); }
-.party-confetti i:nth-child(1) { left: 8%; animation-delay: 0ms; }
-.party-confetti i:nth-child(2) { left: 18%; animation-delay: 60ms; }
-.party-confetti i:nth-child(3) { left: 28%; animation-delay: 120ms; }
-.party-confetti i:nth-child(4) { left: 38%; animation-delay: 30ms; }
-.party-confetti i:nth-child(5) { left: 48%; animation-delay: 90ms; }
-.party-confetti i:nth-child(6) { left: 58%; animation-delay: 150ms; }
-.party-confetti i:nth-child(7) { left: 68%; animation-delay: 50ms; }
-.party-confetti i:nth-child(8) { left: 78%; animation-delay: 100ms; }
-.party-confetti i:nth-child(9) { left: 88%; animation-delay: 170ms; }
-.party-confetti i:nth-child(10) { left: 95%; animation-delay: 70ms; }
-.party-confetti i:nth-child(11) { left: 33%; animation-delay: 140ms; }
-.party-confetti i:nth-child(12) { left: 73%; animation-delay: 40ms; }
-.party-confetti-burst { height: 180px; }
-.party-confetti-burst i { animation-name: party-burst; animation-duration: 900ms; animation-fill-mode: both; animation-timing-function: ease-out; }
-.party-confetti-ambient i { animation-name: party-drift; animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.party-confetti i:nth-child(5n) { width: 10px; height: 5px; }
+.party-confetti i:nth-child(7n) { width: 6px; height: 6px; border-radius: 50%; }
+.party-confetti i:nth-child(1) { left: 6%; animation-delay: 0ms; }
+.party-confetti i:nth-child(2) { left: 14%; animation-delay: 60ms; }
+.party-confetti i:nth-child(3) { left: 22%; animation-delay: 120ms; }
+.party-confetti i:nth-child(4) { left: 30%; animation-delay: 30ms; }
+.party-confetti i:nth-child(5) { left: 38%; animation-delay: 90ms; }
+.party-confetti i:nth-child(6) { left: 46%; animation-delay: 150ms; }
+.party-confetti i:nth-child(7) { left: 54%; animation-delay: 50ms; }
+.party-confetti i:nth-child(8) { left: 62%; animation-delay: 100ms; }
+.party-confetti i:nth-child(9) { left: 70%; animation-delay: 170ms; }
+.party-confetti i:nth-child(10) { left: 78%; animation-delay: 70ms; }
+.party-confetti i:nth-child(11) { left: 86%; animation-delay: 140ms; }
+.party-confetti i:nth-child(12) { left: 94%; animation-delay: 40ms; }
+.party-confetti i:nth-child(13) { left: 10%; animation-delay: 190ms; }
+.party-confetti i:nth-child(14) { left: 26%; animation-delay: 210ms; }
+.party-confetti i:nth-child(15) { left: 42%; animation-delay: 110ms; }
+.party-confetti i:nth-child(16) { left: 58%; animation-delay: 230ms; }
+.party-confetti i:nth-child(17) { left: 74%; animation-delay: 160ms; }
+.party-confetti i:nth-child(18) { left: 90%; animation-delay: 250ms; }
+.party-confetti-burst { height: 210px; }
+.party-confetti-burst i { animation-name: party-burst; animation-duration: 1600ms; animation-fill-mode: both; animation-timing-function: ease-out; }
+.party-confetti-ambient i { animation-name: party-drift; animation-duration: 11s; animation-iteration-count: infinite; animation-timing-function: linear; }
 .party-confetti-ambient i:nth-child(2n) { animation-delay: -3s; }
 .party-confetti-ambient i:nth-child(3n) { animation-delay: -6s; }
-@keyframes party-burst { 0% { opacity: 0; transform: translateY(-12px) rotate(0); } 15% { opacity: .8; } 100% { opacity: 0; transform: translateY(130px) rotate(200deg); } }
-@keyframes party-drift { 0% { opacity: 0; transform: translateY(-30px) rotate(0); } 20%, 70% { opacity: .45; } 100% { opacity: 0; transform: translateY(260px) rotate(180deg); } }
-@media (max-width: 639px) { .party-confetti-ambient i:nth-child(n+7) { display: none; } }
+.party-confetti-ambient i:nth-child(5n) { animation-delay: -1.5s; }
+.party-confetti-ambient i:nth-child(7n) { animation-delay: -8s; }
+.party-confetti-ambient i:nth-child(11n) { animation-delay: -4.5s; }
+@keyframes party-burst { 0% { opacity: 0; transform: translateY(-12px) rotate(0); } 10% { opacity: .85; } 62% { opacity: .55; } 100% { opacity: 0; transform: translateY(150px) rotate(300deg); } }
+@keyframes party-drift { 0% { opacity: 0; transform: translateY(-30px) rotate(0); } 18%, 72% { opacity: .5; } 100% { opacity: 0; transform: translateY(420px) rotate(200deg); } }
+@media (max-width: 639px) { .party-confetti-ambient i:nth-child(n+11) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .party-confetti { display: none; } .hero-primary-cta:hover { transform: none; } }
