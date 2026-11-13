@@ -45,7 +45,7 @@ export function Reviews() {
           {reviews.map((review) => (
             <figure
               key={`${review.name}-${review.event}`}
-              className="flex min-w-[17rem] snap-start flex-col rounded-3xl border border-border bg-card p-6 shadow-card sm:min-w-0"
+              className="flex min-w-[17rem] snap-start flex-col rounded-3xl border border-border bg-card p-6 shadow-[0_1px_2px_oklch(0.37_0.17_293/0.04),0_12px_28px_-20px_oklch(0.37_0.17_293/0.28)] sm:min-w-0"
             >
               <Quote aria-hidden="true" className="h-7 w-7 text-violet" />
               <div

@@ -51,7 +51,7 @@ export function ServiceCard({ c, onSelect }: { c: (typeof CATEGORIES)[number]; o
 
 export function Services({ onSelect, onCta }: { onSelect: (category: (typeof CATEGORIES)[number]) => void; onCta: () => void }) {
   return (
-    <section id="diensten" className="relative overflow-hidden bg-cream py-20 sm:py-28">
+    <section id="diensten" className="relative overflow-hidden bg-[linear-gradient(to_bottom,var(--color-night),var(--color-cream)_260px)] py-20 sm:py-28">
       <Balloons count={3} className="absolute -left-4 top-10 hidden w-28 lg:block xl:w-36" />
       <Confetti className="absolute right-8 top-16 hidden w-28 opacity-80 md:block" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
@@ -78,7 +78,7 @@ export function IconCard({ icon, label }: { icon: Icon; label: string }) {
 
 export function Features({ onCta }: { onCta: () => void }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-night py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-[linear-gradient(to_bottom,var(--color-background),transparent_280px),var(--gradient-night)] py-20 sm:py-28">
       <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-violet/30 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro dark eyebrow="Wat kunnen wij verzorgen?" title="Alles wat jouw evenement bijzonder maakt" intro="Eén aanspreekpunt voor alle onderdelen. Kies wat je nodig hebt, wij regelen de rest." />
@@ -106,7 +106,7 @@ const PHOTOS = [
 
 export function Gallery({ onCta }: { onCta: () => void }) {
   return (
-    <section id="sfeer" className="relative overflow-hidden bg-background py-20 sm:py-28">
+    <section id="sfeer" className="relative overflow-hidden bg-[linear-gradient(to_bottom,var(--color-cream),var(--color-background)_260px)] py-20 sm:py-28">
       <Bunting className="absolute -left-10 top-0 hidden w-80 -rotate-[8deg] md:block lg:w-[28rem]" flags={7} />
       <Balloons count={2} className="absolute -right-6 top-24 hidden w-24 lg:block xl:w-32" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
@@ -135,7 +135,7 @@ const STEPS = [
 
 export function ProcessSteps() {
   return (
-    <section id="werkwijze" className="bg-cream py-20 sm:py-28">
+    <section id="werkwijze" className="bg-[linear-gradient(to_bottom,var(--color-background),var(--color-cream)_260px)] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionIntro eyebrow="Zo werkt het" title="Van jouw idee naar een onvergetelijk evenement" />
         <ol className="grid gap-5 md:grid-cols-3">
@@ -182,7 +182,7 @@ export function CTASection({ onCta }: { onCta: () => void }) {
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-night text-night-foreground">
+    <footer id="contact" className="bg-[linear-gradient(to_bottom,oklch(0.27_0.13_295),var(--color-night)_240px)] text-night-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
           <img src={logo} alt="De Sfeermakers Evenementen" loading="lazy" className="h-20 w-auto" />
