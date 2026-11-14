@@ -50,7 +50,7 @@ export const SERVICES_NEEDED: Option[] = [
 ];
 
 export const GUESTS = ["Tot 25", "25–50", "50–100", "100–250", "250+", "Nog onbekend"];
-export const BUDGETS = ["Tot €250", "€250 – €500", "€500 – €1.000", "€1.000 – €2.500", "€2.500+", "Nog geen idee"];
+export const BUDGETS = ["Tot €250", "€250 – €500", "€500 – €1.000", "€1.000 – €2.500", "€2.500 – €5.000", "€5.000 – €10.000", "€10.000+", "Nog geen idee"];
 export const CONTACT_PREFS = ["WhatsApp", "E-mail", "Telefonisch"];
 
 export type Category = { title: string; text: string; image: string; icon: Icon; preselect: string[]; servicePreset?: string[]; notePreset?: string };
