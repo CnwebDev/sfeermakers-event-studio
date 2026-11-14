@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarIcon, Check, Pencil, RotateCcw, Sparkles
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { BUDGETS, EVENT_TYPES, GUESTS, SERVICES_NEEDED, type Icon } from "./data";
+import { BUDGETS, CONTACT_PREFS, EVENT_TYPES, GUESTS, SERVICES_NEEDED, type Icon } from "./data";
 import { FireworkIcon } from "./brand-icons";
 import { PartyConfetti } from "./PartyConfetti";
 
@@ -24,10 +24,11 @@ export type FormState = {
   name: string;
   email: string;
   phone: string;
+  contactPref: string;
 };
 
 export const emptyForm = (): FormState => ({
-  events: [], services: [], unsure: false, dateUnknown: false, place: "", guests: "", budget: "", notes: "", name: "", email: "", phone: "",
+  events: [], services: [], unsure: false, dateUnknown: false, place: "", guests: "", budget: "", notes: "", name: "", email: "", phone: "", contactPref: "",
 });
 
 export const STEP_LABELS = ["Evenement", "Diensten", "Details", "Budget", "Contact"];
@@ -108,10 +109,13 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
   const [celebration, setCelebration] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  const [presetLabel, setPresetLabel] = useState("");
 
   useEffect(() => {
     if (preset.nonce === 0) return;
     setS((p) => ({ ...p, events: Array.from(new Set([...p.events, ...preset.events])), services: Array.from(new Set([...p.services, ...(preset.services ?? [])])), notes: preset.notes ? [p.notes, preset.notes].filter(Boolean).join("\n") : p.notes }));
+    const labels = [...(preset.services ?? []).map((i) => SERVICES_NEEDED.find((o) => o.id === i)?.label), ...preset.events.map((i) => EVENT_TYPES.find((o) => o.id === i)?.label)].filter(Boolean);
+    setPresetLabel(labels.join(" · "));
     setStep(0);
     setDone(false);
     setErrors({});
@@ -136,7 +140,7 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
   };
   const back = () => { setErrors({}); setStep(Math.max(0, step - 1)); };
   const goTo = (i: number) => { setErrors({}); setStep(i); };
-  const reset = () => { setS(emptyForm()); setStep(0); setDone(false); setErrors({}); };
+  const reset = () => { setPresetLabel(""); setS(emptyForm()); setStep(0); setDone(false); setErrors({}); };
 
   const summary: { label: string; value: string; step: number }[] = [
     { label: "Evenementtype", value: labelOf(EVENT_TYPES, s.events) || "Nog niet gekozen", step: 0 },
@@ -146,6 +150,7 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
     { label: "Aantal gasten", value: s.guests || "Niet ingevuld", step: 2 },
     { label: "Budget", value: s.budget || "Niet ingevuld", step: 3 },
     { label: "Opmerkingen", value: s.notes || "Geen", step: 3 },
+    { label: "Contactvoorkeur", value: s.contactPref || "Geen voorkeur", step: 4 },
   ];
 
   return (
@@ -178,6 +183,12 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
             </div>
           ) : (
             <>
+              {presetLabel && step === 0 && (
+                <p className="mb-6 flex items-start gap-2 rounded-2xl bg-accent px-4 py-3 text-sm font-medium text-primary" aria-live="polite">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-violet" strokeWidth={3} />
+                  <span>We hebben <strong>{presetLabel}</strong> alvast voor je klaargezet. Pas het gerust aan.</span>
+                </p>
+              )}
               <FormProgress step={step} />
               <div key={step} className="mt-8 animate-rise">
                 {step === 0 && (
@@ -232,7 +243,7 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
                         </label>
                       </div>
                       <Field id="place" label="Plaats / regio" optional>
-                        <input id="place" className={inputCls} value={s.place} onChange={(e) => set("place", e.target.value)} placeholder="Bijv. Utrecht of Gelderland" autoComplete="address-level2" />
+                        <input id="place" className={inputCls} value={s.place} onChange={(e) => set("place", e.target.value)} placeholder="Bijv. Zwolle-Stadshagen of Kampen" autoComplete="address-level2" />
                       </Field>
                     </div>
                     <fieldset className="mt-6">
@@ -273,6 +284,12 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
                         <input id="phone" type="tel" inputMode="tel" className={inputCls} value={s.phone} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" />
                       </Field>
                     </div>
+                    <fieldset className="mt-6">
+                      <legend className="mb-3 flex w-full items-baseline justify-between font-display text-sm font-semibold">Hoe mogen we contact opnemen? <span className="text-xs font-normal text-muted-foreground">optioneel</span></legend>
+                      <div role="radiogroup" aria-label="Contactvoorkeur" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        {CONTACT_PREFS.map((c) => <FormOptionCard key={c} compact role="radio" label={c} selected={s.contactPref === c} onToggle={() => set("contactPref", s.contactPref === c ? "" : c)} />)}
+                      </div>
+                    </fieldset>
                     <div className="mt-8 rounded-2xl bg-muted p-4 sm:p-6">
                       <h4 className="font-display font-bold text-primary">Jouw keuzes</h4>
                       <dl className="mt-3 divide-y divide-border">

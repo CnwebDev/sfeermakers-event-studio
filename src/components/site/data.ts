@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 import {
-  Armchair, Briefcase, Building2, Cake, Camera, Compass, Gamepad2, GlassWater, HelpCircle,
+  Armchair, Briefcase, Building2, Cake, Camera, Compass, Gamepad2, GlassWater, 
   Lightbulb, MapPin, Mic2, Music, PartyPopper, Puzzle, Sparkles, Store, Utensils, Baby, Wand2, ClipboardList, Flower2,
 } from "lucide-react";
 import { BuntingIcon, FireworkIcon, FoodtruckIcon, RingsIcon, SpeakerIcon, StageIcon, TentIcon, ToastIcon } from "./brand-icons";
@@ -24,7 +24,8 @@ export const EVENT_TYPES: Option[] = [
   { id: "jubileum", label: "Jubileum", icon: ToastIcon },
   { id: "tuinfeest", label: "Tuinfeest", icon: TentIcon },
   { id: "festival", label: "Festival", icon: FireworkIcon },
-  { id: "foodtruckfestival", label: "Foodtruckfestival", icon: FoodtruckIcon },
+  { id: "buurtfeest", label: "Buurt- / straatfeest", icon: BuntingIcon },
+  { id: "foodtruckfestival", label: "Foodtruck-event", icon: FoodtruckIcon },
   { id: "opendag", label: "Open dag", icon: Store },
   { id: "anders", label: "Anders", icon: Sparkles },
 ];
@@ -41,14 +42,15 @@ export const SERVICES_NEEDED: Option[] = [
   { id: "decoratie", label: "Decoratie / styling", icon: BuntingIcon },
   { id: "locatie", label: "Locatie zoeken", icon: MapPin },
   { id: "fotografie", label: "Fotografie / video", icon: Camera },
-  { id: "kinderen", label: "Kinderentertainment", icon: Baby },
+  { id: "springkussen", label: "Springkussen(s)", icon: Puzzle },
+  { id: "kinderen", label: "Goochelaar / kinderclown", icon: Baby },
   { id: "spellen", label: "Spellen / activiteiten", icon: Gamepad2 },
   { id: "organisatie", label: "Volledige organisatie", icon: ClipboardList },
-  { id: "advies", label: "Anders / advies", icon: HelpCircle },
 ];
 
 export const GUESTS = ["Tot 25", "25–50", "50–100", "100–250", "250+", "Nog onbekend"];
-export const BUDGETS = ["Tot €1.000", "€1.000 – €2.500", "€2.500 – €5.000", "€5.000 – €10.000", "€10.000+", "Nog geen idee"];
+export const BUDGETS = ["Tot €250", "€250 – €500", "€500 – €1.000", "€1.000 – €2.500", "€2.500+", "Nog geen idee"];
+export const CONTACT_PREFS = ["WhatsApp", "E-mail", "Telefonisch"];
 
 export type Category = { title: string; text: string; image: string; icon: Icon; preselect: string[]; servicePreset?: string[]; notePreset?: string };
 
@@ -61,7 +63,7 @@ export const CATEGORIES: Category[] = [
   { title: "Maatwerk & bijzondere evenementen", text: "Braderie, verenigingsfeest of eigen idee? We denken graag mee.", image: braderie, icon: Wand2, preselect: ["anders"] },
   { title: "Goochelaar op een kinderfeest", text: "Vrolijke trucs en verwonderde gezichten: een beetje magie voor jouw kinderfeestje.", image: magician, icon: Wand2, preselect: ["verjaardag"], servicePreset: ["kinderen"], notePreset: "Ik heb interesse in een goochelaar op een kinderfeest." },
   { title: "Kinderclown", text: "Samen lachen, spelen en plezier maken met een vrolijke clown op jouw feestje.", image: childrenClown, icon: PartyPopper, preselect: ["verjaardag"], servicePreset: ["kinderen"], notePreset: "Ik heb interesse in een kinderclown." },
-  { title: "Springkussens", text: "Lekker springen en spelen op een kleurrijk springkussen bij je kinderfeest of buurtfeest.", image: bouncyCastle, icon: Gamepad2, preselect: ["verjaardag"], servicePreset: ["kinderen"], notePreset: "Ik heb interesse in springkussens." },
+  { title: "Springkussens", text: "Lekker springen en spelen op een kleurrijk springkussen bij je kinderfeest of buurtfeest.", image: bouncyCastle, icon: Gamepad2, preselect: ["verjaardag"], servicePreset: ["springkussen"], notePreset: "Ik heb interesse in springkussens." },
 ];
 
 export const FEATURES: { label: string; icon: Icon }[] = [
