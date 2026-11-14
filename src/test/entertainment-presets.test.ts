@@ -16,6 +16,7 @@ describe("new entertainment requests", () => {
     expect(category?.notePreset).toBe(notes);
   });
   it("offers buurtfeest as event type", () => { expect(EVENT_TYPES.some((e) => e.id === "buurtfeest")).toBe(true); });
+  it("offers kinderfeest as event type", () => { expect(EVENT_TYPES.some((e) => e.id === "kinderfeest")).toBe(true); });
   it("has no duplicate advice option", () => { expect(SERVICES_NEEDED.some((s) => s.id === "advies")).toBe(false); });
   it("starts budgets at Tot €250", () => { expect(BUDGETS[0]).toBe("Tot €250"); });
 });

@@ -20,6 +20,7 @@ export type Option = { id: string; label: string; icon: Icon };
 export const EVENT_TYPES: Option[] = [
   { id: "bruiloft", label: "Bruiloft", icon: RingsIcon },
   { id: "verjaardag", label: "Verjaardagsfeest", icon: Cake },
+  { id: "kinderfeest", label: "Kinderfeest", icon: PartyPopper },
   { id: "bedrijfsfeest", label: "Bedrijfsfeest", icon: Briefcase },
   { id: "jubileum", label: "Jubileum", icon: ToastIcon },
   { id: "tuinfeest", label: "Tuinfeest", icon: TentIcon },
