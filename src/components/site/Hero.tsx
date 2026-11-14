@@ -8,7 +8,7 @@ import { PartyConfetti } from "./PartyConfetti";
 const TRUST = [
   { icon: TentIcon, label: "Alles voor jouw evenement" },
   { icon: HeartHandshake, label: "Persoonlijk en op maat" },
-  { icon: MapPin, label: "Door heel Nederland" },
+  { icon: MapPin, label: "Zwolle en omgeving" },
 ];
 
 export function Hero({ onCta }: { onCta: () => void }) {
@@ -26,7 +26,7 @@ export function Hero({ onCta }: { onCta: () => void }) {
             <span className="h-px w-8 bg-gold" /> De Sfeermakers Evenementen
           </p>
           <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">
-            Jouw evenement.
+            Jouw evenement in Zwolle.
             <br />
             <span className="text-gold-shine">Onze magie.</span>
           </h1>
