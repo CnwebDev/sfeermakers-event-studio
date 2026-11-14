@@ -61,11 +61,13 @@ export function Header({ onCta, solid = false }: { onCta?: () => void; solid?: b
               <img src={logo} alt="" className="mt-2 h-16 w-auto self-start" />
               <nav aria-label="Mobiel menu" className="mt-6 flex flex-col">
                 {NAV.map((n) => (
-                  <Link key={n.label} to={n.to} hash={"hash" in n ? n.hash : ""} onClick={() => setOpen(false)} className="border-b border-sidebar-border py-4 font-display text-lg font-semibold hover:text-gold">
-                    {n.label}
-                  </Link>
+                  <div key={n.label}>
+                    <Link to={n.to} hash={"hash" in n ? n.hash : ""} onClick={() => setOpen(false)} className="block border-b border-sidebar-border py-4 font-display text-lg font-semibold hover:text-gold">
+                      {n.label}
+                    </Link>
+                    {n.to === "/diensten" && <div className="border-b border-sidebar-border pb-2 pl-4">{serviceLinks.map(l => <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-2 text-sm text-night-foreground/85 hover:text-gold"><ArrowRight className="h-3.5 w-3.5 text-gold" />{l.label}</Link>)}</div>}
+                  </div>
                 ))}
-                <div className="mt-3 border-l border-sidebar-border pl-4">{serviceLinks.map(l => <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-sm text-night-foreground/85 hover:text-gold">{l.label}</Link>)}</div>
               </nav>
               {onCta ? <Button variant="gold" size="xl" className="mt-8 w-full" onClick={() => { setOpen(false); onCta(); }}>
                 Stel je evenement samen <ArrowRight />

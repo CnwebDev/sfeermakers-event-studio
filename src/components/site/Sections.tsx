@@ -196,10 +196,17 @@ export function CTASection({ onCta }: { onCta: () => void }) {
 export function Footer() {
   return (
     <footer id="contact" className="bg-[linear-gradient(to_bottom,oklch(0.27_0.13_295),var(--color-night)_240px)] text-night-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
           <img src={logo} alt="De Sfeermakers Evenementen" loading="lazy" className="h-20 w-auto" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-night-foreground/70">Evenementen, feestverhuur en entertainment voor gezellige feesten in Zwolle en omgeving.</p>
+        </div>
+        <div>
+          <h2 className="eyebrow text-gold">Diensten</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li><Link to="/diensten" className="inline-flex items-center gap-1 font-semibold hover:text-gold">Alle diensten <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
+            {serviceLinks.map(l => <li key={l.to}><Link to={l.to} className="hover:text-gold">{l.label}</Link></li>)}
+          </ul>
         </div>
         <div>
           <h2 className="eyebrow text-gold">Contact</h2>
@@ -212,13 +219,11 @@ export function Footer() {
         <div>
           <h2 className="eyebrow text-gold">Ontdek</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><Link to="/diensten" className="inline-flex items-center gap-1 hover:text-gold">Diensten <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
             <li><Link to="/hoe-het-werkt" className="inline-flex items-center gap-1 hover:text-gold">Hoe het werkt <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
             {([["sfeer", "Sfeerimpressie"], ["aanvraag", "Evenement samenstellen"]] as const).map(([h, l]) => (
               <li key={h}><Link to="/" hash={h} className="inline-flex items-center gap-1 hover:text-gold">{l} <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
             ))}
             <li><Link to="/over-ons" className="hover:text-gold">Over ons</Link></li>
-            {serviceLinks.map(l => <li key={l.to}><Link to={l.to} className="hover:text-gold">{l.label}</Link></li>)}
           </ul>
         </div>
       </div>

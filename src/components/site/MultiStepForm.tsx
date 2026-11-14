@@ -165,7 +165,7 @@ export function MultiStepForm({ preset }: { preset: { events: string[]; nonce: n
                 <FireworkIcon className="h-10 w-10" />
               </span>
               <h3 className="mt-6 text-3xl font-extrabold text-primary">Bedankt{s.name ? `, ${s.name.split(" ")[0]}` : ""}! Je evenement is samengesteld.</h3>
-              <p className="mx-auto mt-3 max-w-lg text-muted-foreground">Dit is een demo: er is niets verzonden. Zo ziet jouw aanvraag eruit.</p>
+              <p className="mx-auto mt-3 max-w-lg text-muted-foreground">Hieronder zie je een overzicht van jouw samengestelde aanvraag.</p>
               <dl className="mx-auto mt-8 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
                 {summary.map((r) => (
                   <div key={r.label} className="rounded-2xl bg-muted p-4">
