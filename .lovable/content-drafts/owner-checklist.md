@@ -1,7 +1,7 @@
 # Controle door eigenaar vóór livegang
 
 ## Bedrijfsinformatie
-- Bevestig het telefoonnummer uit de oude footer (080 348984) en het oude websiteadres. Deze gegevens staan centraal in site-config maar zijn verborgen totdat ze zijn gecontroleerd.
+- Telefoonnummer bevestigd door eigenaar op 2026-11-19: 030 890 8694. Worden getoond in footer en op de contactpagina. Het oude websiteadres is nog niet bevestigd en blijft verborgen.
 - Lever een openbaar e-mailadres en, indien gewenst, publiceerbaar adres aan. Geen adres betekent geen kaart of LocalBusiness-schema.
 - Bevestig werkgebied buiten Zwolle; er zijn geen extra plaatsnamen toegevoegd.
 - Bedrijfsintroductie kan worden aangevuld met echte achtergrond en teaminformatie. Geen geschiedenis of ervaringsjaren verzonnen.

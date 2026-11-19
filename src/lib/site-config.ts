@@ -6,10 +6,10 @@ export const siteConfig = {
   indexingApproved: import.meta.env['VITE_SITE_INDEXABLE'] === "true",
   area: "Zwolle en omgeving",
   contact: {
-    // Retained from the previous footer; verify before showing publicly.
-    phone: "080 348984",
-    phoneHref: "tel:080348984",
-    phoneVerified: false,
+    // Owner-confirmed on 2026-11-19.
+    phone: "030 890 8694",
+    phoneHref: "tel:0308908694",
+    phoneVerified: true,
     website: "https://www.desfeermakers-evenementen.nl",
     websiteVerified: false,
     email: "",
