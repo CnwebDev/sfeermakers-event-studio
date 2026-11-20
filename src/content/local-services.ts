@@ -2,6 +2,13 @@ import springkussen from "@/assets/bouncy-castle.jpg";
 import kids from "@/assets/kids-party.jpg";
 import tent from "@/assets/family-tent.jpg";
 import street from "@/assets/street-party.jpg";
+import magician from "@/assets/magician.jpg";
+import clown from "@/assets/children-clown.jpg";
+import party from "@/assets/party.jpg";
+import garden from "@/assets/garden-lights.jpg";
+import foodtruck from "@/assets/foodtruck.jpg";
+import braderie from "@/assets/braderie.jpg";
+import festival from "@/assets/festival.jpg";
 
 export const serviceLinks = [
   { to: "/springkussens-huren-zwolle", label: "Springkussens huren" },
@@ -14,6 +21,8 @@ export type LocalService = {
   image: string; alt: string; intro: string; event: string; service?: string; note: string;
   sections: { title: string; text: string; items?: { title: string; text: string }[] }[];
   faq: { question: string; answer: string }[];
+  highlights: string[];
+  gallery: { src: string; alt: string }[];
 };
 export const localServices: [LocalService, LocalService, LocalService, LocalService] = [
   {
@@ -26,6 +35,8 @@ export const localServices: [LocalService, LocalService, LocalService, LocalServ
       { title: "Denk aan de plek en de begeleiding", text: "Noteer de beschikbare ruimte, de ondergrond en eventuele stroomvoorziening. Denk ook aan toezicht op de kinderen. Vraag welke gebruiksinstructies en afspraken voor het gekozen springkussen gelden. Bezorgen, opbouwen en ophalen zijn geen vaststaande toezegging: bespreek dit bij je aanvraag." },
       { title: "Jouw wensen in een paar stappen", text: "Kies het type feest en Springkussen(s) in het formulier. Voeg datum, locatie, aantal gasten en je wensen voor een springkussen toe. Zijn deze gegevens nog niet bekend? Je kunt ze later afstemmen." },
     ],
+    highlights: ["Kinderverjaardag in de tuin","Buurt- of straatfeest","Combineren met clown of goochelaar","Familiedag of schoolfeest"],
+    gallery: [{ src: springkussen, alt: "Kleurrijk springkussen op een feest" }, { src: kids, alt: "Kinderen spelen tijdens een tuinfeest" }, { src: street, alt: "Straatfeest met slingers" }],
     faq: [{ question: "Zijn modellen en prijzen al bekend?", answer: "Er staat nog geen bevestigde modellen- of prijslijst op de website. Geef je wensen door om de mogelijkheden te bespreken." }, { question: "Kan ik een springkussen combineren met entertainment?", answer: "Je kunt in het formulier meerdere wensen opnemen, bijvoorbeeld een springkussen en een kinderclown of goochelaar. De combinatie moet vervolgens worden afgestemd." }, { question: "Wordt het springkussen bezorgd en opgebouwd?", answer: "Daarover staan nog geen bevestigde afspraken op de website. Vermeld je locatie en vraag naar bezorgen, opbouwen en ophalen." }],
   },
   {
@@ -38,6 +49,8 @@ export const localServices: [LocalService, LocalService, LocalService, LocalServ
       { title: "Ook de aankleding meenemen", text: "Denk je naast entertainment aan meubilair, decoratie, een tent of catering? Je kunt deze bestaande onderdelen in dezelfde aanvraag selecteren. Niet alles is nodig voor ieder feestje: kies alleen wat aansluit op jouw idee." },
       { title: "Zo geef je je wensen door", text: "Start het formulier met Verjaardagsfeest en kies bijvoorbeeld Goochelaar / kinderclown of Springkussen(s). Vul de gegevens in die je al weet en beschrijf jouw ideale feestje bij de opmerkingen. Je kunt je keuzes bekijken en wijzigen voordat je afrondt." },
     ],
+    highlights: ["Goochelaar met verwondering","Vrolijke kinderclown","Springkussen en spellen","Aankleding en traktaties"],
+    gallery: [{ src: magician, alt: "Goochelaar vermaakt kinderen" }, { src: clown, alt: "Kinderclown op een feestje" }, { src: springkussen, alt: "Springkussen bij een kinderfeest" }, { src: kids, alt: "Kinderen met ballonnen" }],
     faq: [{ question: "Welke soorten kinderentertainment staan op de website?", answer: "De bestaande dienstenkaarten tonen een goochelaar op een kinderfeest, een kinderclown en springkussens. Ook spellen en activiteiten kun je als wens selecteren." }, { question: "Moet ik de datum al weten?", answer: "Nee. Het formulier heeft een optie Datum nog niet bekend. Ook locatie en aantal gasten zijn optioneel." }, { question: "Kan ik meer dan één onderdeel kiezen?", answer: "Ja, de dienstenstap ondersteunt meerdere selecties. Beschrijf bij de opmerkingen welk entertainment je graag wilt combineren." }],
   },
   {
@@ -50,6 +63,8 @@ export const localServices: [LocalService, LocalService, LocalService, LocalServ
       { title: "Praktische informatie verzamelen", text: "Bekijk hoeveel ruimte beschikbaar is en hoe de locatie bereikbaar is. Vermeld wensen rond plaatsing en de begin- en eindtijd. Prijzen, beschikbaarheid en eventuele bezorg- of opbouwafspraken worden niet op deze pagina toegezegd." },
       { title: "Van keuze naar aanvraag", text: "Kies je evenementtype, selecteer de gewenste onderdelen en voeg je praktische gegevens toe in het bestaande formulier. Ook Volledige organisatie en ‘Ik weet het nog niet, denk met mij mee’ zijn keuzes als je wilt bespreken wat er nodig is." },
     ],
+    highlights: ["Tenten en overkappingen","Tafels, stoelen en inrichting","Licht, geluid en decoratie","Catering en foodtrucks"],
+    gallery: [{ src: tent, alt: "Feesttent met tafels" }, { src: garden, alt: "Tuinfeest met lichtsnoeren" }, { src: party, alt: "Gedekte feesttafel" }, { src: foodtruck, alt: "Foodtruck op een plein" }],
     faq: [{ question: "Kan ik alleen bepaalde onderdelen aanvragen?", answer: "Ja, je kunt zelf meerdere gewenste onderdelen selecteren in het formulier. Je hoeft niet alle aangeboden diensten te kiezen." }, { question: "Waar vind ik huurprijzen en voorraad?", answer: "Er is nog geen bevestigde openbare prijslijst of voorraadweergave. Vermeld je wensen, locatie en datum om dit te bespreken." }, { question: "Wat als ik nog niet weet wat ik nodig heb?", answer: "In de dienstenstap kun je Ik weet het nog niet, denk met mij mee kiezen. Je mag die stap ook overslaan." }],
   },
   {
@@ -62,6 +77,8 @@ export const localServices: [LocalService, LocalService, LocalService, LocalServ
       { title: "Controleer het gebruik van de locatie", text: "Bij een feest in de openbare ruimte is het verstandig bij de gemeente te controleren of toestemming, een melding of vergunning nodig is. Denk ook aan bereikbaarheid, omwonenden, stroom en een alternatief bij slecht weer. De Sfeermakers doet op deze pagina geen toezegging over vergunningen of gemeentelijke toestemming." },
       { title: "Zo start je jouw aanvraag", text: "Kies Anders als evenementtype en beschrijf dat je een buurt- of straatfeest organiseert. Selecteer de gewenste diensten en geef de locatie en datum door als je die al weet. Het bestaande formulier helpt je alle wensen overzichtelijk te verzamelen." },
     ],
+    highlights: ["Lange tafels en tenten","Foodtruck of buffet","Muziek voor de buurt","Activiteiten voor kinderen"],
+    gallery: [{ src: street, alt: "Buren aan lange tafels" }, { src: foodtruck, alt: "Foodtruck met bezoekers" }, { src: braderie, alt: "Marktkraampjes" }, { src: festival, alt: "Dorpsband speelt" }],
     faq: [{ question: "Kan ik een buurtfeest in het formulier aangeven?", answer: "Ja. Kies het evenementtype Buurt- / straatfeest en beschrijf je plannen bij de opmerkingen." }, { question: "Welke onderdelen kan ik combineren?", answer: "Je kunt onder andere tenten, meubilair, foodtrucks, muziek en kinderentertainment als wensen opnemen. De concrete combinatie moet worden afgestemd." }, { question: "Regelt De Sfeermakers een vergunning?", answer: "Dat is niet bevestigd. Controleer zelf bij de gemeente welke regels gelden en bespreek welke ondersteuning je zoekt." }],
   },
 ];
