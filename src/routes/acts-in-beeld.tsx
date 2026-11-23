@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { acts, actCategories } from "@/content/acts";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Sections";
-import { ActCard, ActVideo } from "@/components/site/ActPages";
+import { ActCard, ActVideo, ActRequestButton } from "@/components/site/ActPages";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
 export const Route = createFileRoute("/acts-in-beeld")({
@@ -24,8 +26,9 @@ function MediaPage() {
           <p className="eyebrow text-violet">Echte personages, echte optredens</p>
           <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">Acts in beeld</h1>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            Bekijk de kostuums, ontmoetingen en optredens van samenwerkingspartner Stephan Wüst.
-            Vanuit Zwolle brengt Sfeermaker deze entertainmentmogelijkheden naar heel Nederland.
+            Bekijk kostuums en ontmoetingen met het publiek. Deze echte foto’s en video’s tonen de
+            geselecteerde acts van samenwerkingspartner Stephan Wüst. Welke act past bij jouw
+            evenement?
           </p>
           {actCategories.map((c) => {
             const items = acts.filter((a) => a.category === c.slug);
@@ -41,6 +44,15 @@ function MediaPage() {
                         <article key={a.slug}>
                           <ActVideo act={a} />
                           <h3 className="mt-3 text-xl font-bold text-primary">{a.name} in actie</h3>
+                          <p className="mt-2 text-muted-foreground">{a.intro}</p>
+                          <div className="mt-4 flex flex-wrap items-center gap-3">
+                            <ActRequestButton act={a} label="Vraag deze act aan" />
+                            <Button variant="link" asChild>
+                              <Link to="/acts/$slug" params={{ slug: a.slug }}>
+                                Ontdek deze act <ArrowRight />
+                              </Link>
+                            </Button>
+                          </div>
                         </article>
                       ))}
                   </div>

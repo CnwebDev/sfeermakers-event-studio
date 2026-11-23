@@ -1,0 +1,78 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { acts, findAct, homepageActCategories, relatedActs } from "@/content/acts";
+import { CATEGORIES } from "@/components/site/data";
+import { MultiStepForm } from "@/components/site/MultiStepForm";
+
+afterEach(cleanup);
+
+describe("two existing request routes", () => {
+  it("opens the wizard for the explicit event route", () => {
+    render(<MultiStepForm preset={{ events: [], nonce: 1, request: "event" }} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+  });
+
+  it("preselects the requested act and transfers entered values between modes", () => {
+    render(
+      <MultiStepForm
+        preset={{ events: [], nonce: 1, request: "act", choice: "act:butler-piet-positief" }}
+      />,
+    );
+    expect(screen.getByLabelText("Act of categorie *")).toHaveValue("act:butler-piet-positief");
+    fireEvent.change(screen.getByLabelText("Naam *"), { target: { value: "Robin" } });
+    fireEvent.change(screen.getByLabelText("Type evenement *"), {
+      target: { value: "bedrijfsfeest" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Stel jouw evenement samen" }));
+    expect(screen.getByRole("checkbox", { name: "Bedrijfsfeest" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Alleen een act aanvragen" }));
+    expect(screen.getByLabelText("Naam *")).toHaveValue("Robin");
+    expect(screen.getByLabelText("Act of categorie *")).toHaveValue("act:butler-piet-positief");
+  });
+});
+
+describe("approved homepage and act presentation", () => {
+  it("presents business entertainment once and includes care institutions", () => {
+    expect(homepageActCategories.filter((c) => c.slug === "bedrijfsentertainment")).toHaveLength(1);
+    expect(homepageActCategories.some((c) => c.slug === "zorginstellingen")).toBe(true);
+    expect(new Set(homepageActCategories.map((c) => c.slug)).size).toBe(
+      homepageActCategories.length,
+    );
+  });
+  it("keeps all nine event categories and uses the authentic Ballonnenclown", () => {
+    expect(CATEGORIES).toHaveLength(9);
+    expect(CATEGORIES.find((c) => c.title === "Kinderclown")?.image).toBe(
+      findAct("ballonnenclown")?.images[0]?.url,
+    );
+    expect(CATEGORIES.find((c) => c.title === "Kinderclown")?.imageSource).toBe(
+      "https://www.stephanwust.nl/wp-content/uploads/2023/03/Ballonnenclown-3.jpg",
+    );
+  });
+  it("keeps the magician, foodtruck and bouncy castle images separate from partner acts", () => {
+    for (const title of ["Goochelaar op een kinderfeest", "Foodtruck-events", "Springkussens"]) {
+      const category = CATEGORIES.find((c) => c.title === title);
+      expect(category).toBeDefined();
+      expect(category?.imageSource).toBeUndefined();
+      expect(acts.some((a) => a.images.some((i) => i.url === category?.image))).toBe(false);
+    }
+  });
+  it("shows at most three existing, distinct related acts without the current act", () => {
+    for (const act of acts) {
+      const related = relatedActs(act);
+      expect(related.length).toBeLessThanOrEqual(3);
+      expect(related.some((a) => a.slug === act.slug)).toBe(false);
+      expect(related.every((a) => acts.includes(a))).toBe(true);
+      expect(new Set(related.map((a) => a.slug)).size).toBe(related.length);
+    }
+    const butler = findAct("butler-piet-positief");
+    if (!butler) throw new Error("Approved Butler missing");
+    expect(relatedActs(butler).map((a) => a.slug)).toEqual([
+      "ober-stuntel",
+      "fotograaf-freek-flits",
+      "gladde-gerrit",
+    ]);
+  });
+});

@@ -1,4 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
+import { findAct } from "@/content/acts";
 import {
   Armchair,
   Briefcase,
@@ -33,14 +34,8 @@ import {
   TentIcon,
   ToastIcon,
 } from "./brand-icons";
-import wedding from "@/assets/wedding.jpg";
-import party from "@/assets/party.jpg";
-import corporate from "@/assets/corporate.jpg";
 import foodtruck from "@/assets/foodtruck.jpg";
-import festival from "@/assets/festival.jpg";
-import braderie from "@/assets/braderie.jpg";
 import magician from "@/assets/magician.jpg";
-import childrenClown from "@/assets/children-clown.jpg";
 import bouncyCastle from "@/assets/bouncy-castle.jpg";
 
 export type Icon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
@@ -98,31 +93,50 @@ export type Category = {
   title: string;
   text: string;
   image: string;
+  imageAlt?: string;
+  imageFit?: "contain" | "cover";
+  imageSource?: string;
+  imageCredit?: string;
   icon: Icon;
   preselect: string[];
   servicePreset?: string[];
   notePreset?: string;
 };
 
+const partnerPhoto = (
+  slug: string,
+  photo = 0,
+): Pick<Category, "image" | "imageAlt" | "imageFit" | "imageSource" | "imageCredit"> => {
+  const image = findAct(slug)?.images[photo];
+  if (!image) throw new Error(`Missing verified category photo: ${slug}`);
+  return {
+    image: image.url,
+    imageAlt: image.alt,
+    imageFit: "contain",
+    imageSource: image.source,
+    imageCredit: "Foto: Stephan Wüst Entertainment",
+  };
+};
+
 export const CATEGORIES: Category[] = [
   {
     title: "Bruiloften",
-    text: "Een gezellig trouwfeest in de tuin of feesttent, met alles wat je nodig hebt.",
-    image: wedding,
+    text: "Een vrolijke ontvangst of fotoact als aanvulling op jouw trouwfeest.",
+    ...partnerPhoto("fotograaf-freek-flits", 1),
     icon: RingsIcon,
     preselect: ["bruiloft"],
   },
   {
     title: "Feesten & partijen",
-    text: "Verjaardag, kinderfeestje of tuinfeest: wij zorgen dat het écht een feest wordt.",
-    image: party,
+    text: "Een komisch typetje of extra feestonderdelen voor jouw verjaardag of tuinfeest.",
+    ...partnerPhoto("ober-stuntel"),
     icon: ToastIcon,
     preselect: ["verjaardag"],
   },
   {
     title: "Bedrijfsevenementen",
-    text: "Personeelsborrel, BBQ of open dag: gezellig samen, zonder gedoe.",
-    image: corporate,
+    text: "Een ontvangst met humor voor jouw personeelsborrel, bedrijfsfeest of open dag.",
+    ...partnerPhoto("butler-piet-positief"),
     icon: Building2,
     preselect: ["bedrijfsfeest"],
   },
@@ -135,15 +149,15 @@ export const CATEGORIES: Category[] = [
   },
   {
     title: "Festivals & muziek",
-    text: "Dorpsfeest, buurtoptreden of lokaal muziekfeest, met licht en geluid erbij.",
-    image: festival,
+    text: "Straattheater tussen het publiek, aangevuld met jouw wensen voor muziek en techniek.",
+    ...partnerPhoto("allesverkoper-kees-kniep"),
     icon: FireworkIcon,
     preselect: ["festival"],
   },
   {
     title: "Maatwerk & bijzondere evenementen",
-    text: "Braderie, verenigingsfeest of eigen idee? We denken graag mee.",
-    image: braderie,
+    text: "Een bijzonder personage of aanvullende onderdelen bij jouw thema of eigen idee.",
+    ...partnerPhoto("steltenlakei"),
     icon: Wand2,
     preselect: ["anders"],
   },
@@ -158,8 +172,8 @@ export const CATEGORIES: Category[] = [
   },
   {
     title: "Kinderclown",
-    text: "Samen lachen, spelen en plezier maken met een vrolijke clown op jouw feestje.",
-    image: childrenClown,
+    text: "Ballonfiguren en vrolijke interactie met de Ballonnenclown van Stephan Wüst.",
+    ...partnerPhoto("ballonnenclown"),
     icon: PartyPopper,
     preselect: ["verjaardag"],
     servicePreset: ["kinderen"],

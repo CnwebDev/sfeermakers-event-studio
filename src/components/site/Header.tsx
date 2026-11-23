@@ -15,6 +15,7 @@ import logo from "@/assets/logo-sfeermakers.png";
 
 const NAV = [
   { to: "/", label: "Home" },
+  { to: "/acts", label: "Sfeeracts" },
   { to: "/diensten", label: "Diensten" },
   { to: "/acts-in-beeld", label: "Acts in beeld" },
   { to: "/zakelijk-samenwerken", label: "Zakelijk" },
@@ -54,7 +55,7 @@ export function Header({ onCta, solid = false }: { onCta?: () => void; solid?: b
             className="h-11 w-auto sm:h-14"
           />
         </Link>
-        <nav aria-label="Hoofdmenu" className="hidden items-center gap-4 xl:gap-6 xl:flex">
+        <nav aria-label="Hoofdmenu" className="hidden items-center gap-3 xl:flex">
           {NAV.map((n) =>
             n.to === "/diensten" ? (
               <div key={n.label} className="flex items-center">

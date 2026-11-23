@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Check,
   HeartHandshake,
-  MapPin,
   Music2,
   Play,
   Share2,
@@ -20,6 +19,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import {
   acts,
   actCategories,
+  homepageActCategories,
+  relatedActs,
   findAct,
   nationwide,
   requestChoiceLabel,
@@ -111,19 +112,8 @@ export function ActCard({ act }: { act: Act }) {
 }
 
 export function CategoryCards({ homepage = false }: { homepage?: boolean }) {
-  const categories = homepage
-    ? actCategories.filter((c) => !["zorginstellingen", "op-maat"].includes(c.slug))
-    : actCategories;
+  const categories = homepage ? homepageActCategories : actCategories;
   const entries = categories.map((c) => ({ category: c, title: c.name, featured: c.featured }));
-  if (homepage) {
-    const business = actCategories.find((c) => c.slug === "bedrijfsentertainment");
-    if (business)
-      entries.splice(4, 0, {
-        category: business,
-        title: "Ontvangst- en entreeacts",
-        featured: "fotograaf-freek-flits",
-      });
-  }
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {entries.map(({ category, title, featured }) => {
@@ -183,7 +173,11 @@ export function AtmosphereActs() {
               Bekijk alle acts <ArrowRight />
             </Link>
           </Button>
-          <ActRequestButton label="Hulp nodig bij het kiezen?" />
+          <Button variant="link" size="xl" asChild>
+            <Link to="/" hash="aanvraag" search={{ request: "act" }}>
+              Help mij de juiste act kiezen <ArrowRight />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
@@ -199,13 +193,13 @@ const audiences = [
   },
   {
     name: "Bedrijfsfeesten en personeel",
-    text: "Breek het ijs met een komische ontvangst of interactieve act.",
+    text: "Butler Piet Positief, Ober Stuntel of Freek Flits als komische ontvangst.",
     category: "bedrijfsentertainment",
     icon: Building2,
   },
   {
     name: "Festivals, braderieën en winkelcentra",
-    text: "Personages die contact maken tussen het publiek.",
+    text: "Kees Kniep en Gladde Gerrit maken contact tussen het publiek.",
     category: "straattheater",
     icon: Store,
   },
@@ -217,7 +211,7 @@ const audiences = [
   },
   {
     name: "Gemeenten en publieksactiviteiten",
-    text: "Opvallend entertainment dat aansluit op jouw evenement en bezoekers.",
+    text: "Steltenpersonages of straattheater als aanvulling op een publieksactiviteit.",
     category: "steltenacts",
     icon: Landmark,
   },
@@ -261,6 +255,13 @@ export function AudienceSection() {
               </Button>
             </div>
           ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Button variant="brand" size="xl" asChild>
+            <Link to="/zakelijk-samenwerken">
+              Bespreek de mogelijkheden <ArrowRight />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
@@ -343,6 +344,14 @@ export function ActVideo({ act }: { act: Act }) {
                 onError={() => setFailed(true)}
               />
             ))}
+          <div className="flex flex-wrap gap-3">
+            <ActRequestButton act={act} label="Vraag deze act aan" />
+            <Button variant="link" asChild>
+              <Link to="/acts/$slug" params={{ slug: act.slug }}>
+                Bekijk de act <ArrowRight />
+              </Link>
+            </Button>
+          </div>
           <a
             href={act.source}
             target="_blank"
@@ -359,7 +368,7 @@ export function ActVideo({ act }: { act: Act }) {
 
 export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: string }) {
   return (
-    <section className="bg-cream py-16 sm:py-24">
+    <section id="sfeer" className="bg-cream py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro
           eyebrow="Entertainment in actie"
@@ -374,11 +383,14 @@ export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: 
                 <ActVideo act={a} />
                 <h3 className="mt-4 text-2xl font-bold text-primary">{a.name}</h3>
                 <p className="mt-2 text-muted-foreground">{a.intro}</p>
-                <Button variant="link" asChild className="mt-2 px-0">
-                  <Link to="/acts/$slug" params={{ slug: a.slug }}>
-                    Ontdek deze act <ArrowRight />
-                  </Link>
-                </Button>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <ActRequestButton act={a} label="Vraag deze act aan" />
+                  <Button variant="link" asChild className="px-0">
+                    <Link to="/acts/$slug" params={{ slug: a.slug }}>
+                      Ontdek deze act <ArrowRight />
+                    </Link>
+                  </Button>
+                </div>
               </article>
             ))}
         </div>
@@ -449,13 +461,15 @@ export function ActDetailPage({ act }: { act: Act }) {
             <span>/</span>
             <span aria-current="page">{act.name}</span>
           </nav>
-          <p className="eyebrow mt-8 text-violet">{nationwide}</p>
-          <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">{act.name}</h1>
+          <p className="eyebrow mt-8 text-violet">{category?.name ?? "Sfeeract"}</p>
+          <h1 className="mt-3 text-4xl font-extrabold text-primary [overflow-wrap:anywhere] sm:text-6xl">
+            {act.name}
+          </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             {act.intro}
           </p>
           <div className="my-8 flex flex-wrap gap-3">
-            <ActRequestButton act={act} label="Deze act aanvragen" />
+            <ActRequestButton act={act} label="Vraag deze act aan" />
             <ShareAct act={act} />
           </div>
           <div className="grid gap-8 pb-16 lg:grid-cols-2">
@@ -475,11 +489,11 @@ export function ActDetailPage({ act }: { act: Act }) {
               </figure>
             )}
             <div className="py-4">
-              <h2 className="text-3xl font-bold text-primary">Een ontmoeting met karakter</h2>
+              <h2 className="text-3xl font-bold text-primary">Wat kunnen bezoekers verwachten?</h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
                 {act.description}
               </p>
-              <h2 className="mt-8 text-2xl font-bold text-primary">Past bij jouw evenement</h2>
+              <h2 className="mt-8 text-2xl font-bold text-primary">Voor welke evenementen?</h2>
               <ul className="mt-4 space-y-3">
                 {act.events.map((e) => (
                   <li key={e} className="flex items-start gap-3">
@@ -492,10 +506,6 @@ export function ActDetailPage({ act }: { act: Act }) {
                 Deze act van samenwerkingspartner Stephan Wüst kun je via Sfeermaker aanvragen.
                 Vertel ons waar en wanneer jouw evenement plaatsvindt; de invulling en mogelijkheden
                 stemmen we persoonlijk af.
-              </p>
-              <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
-                <MapPin className="h-4 w-4 text-violet" />
-                {nationwide}
               </p>
             </div>
           </div>
@@ -532,12 +542,9 @@ export function ActDetailPage({ act }: { act: Act }) {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <h2 className="mb-8 text-3xl font-bold text-primary">Meer acts die hierbij passen</h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {acts
-                .filter((a) => a.category === act.category && a.slug !== act.slug)
-                .slice(0, 3)
-                .map((a) => (
-                  <ActCard key={a.slug} act={a} />
-                ))}
+              {relatedActs(act).map((a) => (
+                <ActCard key={a.slug} act={a} />
+              ))}
             </div>
           </div>
         </section>
@@ -545,7 +552,7 @@ export function ActDetailPage({ act }: { act: Act }) {
           <div className="mx-auto max-w-3xl px-4">
             <h2 className="text-3xl font-bold">{act.name} op jouw evenement?</h2>
             <p className="mt-4">Vertel ons je plannen en bespreek de mogelijkheden.</p>
-            <ActRequestButton act={act} label="Deze act aanvragen" className="mt-8" />
+            <ActRequestButton act={act} label="Vraag deze act aan" className="mt-8" />
           </div>
         </section>
       </main>
@@ -570,7 +577,7 @@ export function CategoryPage({ category }: { category: ActCategory }) {
             <Link to="/diensten">Diensten</Link> / <span aria-current="page">{category.name}</span>
           </nav>
           <p className="eyebrow mt-8 text-violet">{nationwide}</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-extrabold text-primary sm:text-6xl">
+          <h1 className="mt-3 max-w-4xl text-4xl font-extrabold text-primary [overflow-wrap:anywhere] sm:text-6xl">
             {category.title}
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
@@ -669,7 +676,7 @@ export function BusinessPage() {
               href="#zakelijke-aanvraag"
               onClick={() => window.__lovableEvents?.track?.("project.business_request_clicked")}
             >
-              Bespreek een samenwerking <ArrowRight />
+              Bespreek de mogelijkheden <ArrowRight />
             </a>
           </Button>
           <div className="mt-14 grid gap-8 md:grid-cols-3">
@@ -693,6 +700,43 @@ export function BusinessPage() {
               </div>
             ))}
           </div>
+          <section className="mt-14 border-t border-border pt-8">
+            <h2 className="text-3xl font-bold text-primary">Mogelijkheden voor jouw organisatie</h2>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  title: "Bedrijven en personeelsverenigingen",
+                  text: "Piet Positief bij de ontvangst, Ober Stuntel tussen tafelgezelschappen of Freek Flits voor een vrolijk fotomoment.",
+                  category: "bedrijfsentertainment",
+                },
+                {
+                  title: "Winkelcentra en gemeenten",
+                  text: "Interactieve typetjes zoals Kees Kniep en Gladde Gerrit tussen winkelend publiek of bezoekers van een markt.",
+                  category: "straattheater",
+                },
+                {
+                  title: "Festivals en eventbureaus",
+                  text: "Mobiel straattheater en opvallende steltenpersonages als aanvulling op jouw programma.",
+                  category: "steltenacts",
+                },
+              ].map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-xl font-bold text-primary">{item.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
+                  <Button variant="link" asChild className="mt-3 px-0">
+                    <Link to="/diensten/$category" params={{ category: item.category }}>
+                      Bekijk passende acts <ArrowRight />
+                    </Link>
+                  </Button>
+                </div>
+              ))}
+            </div>
+            <Button variant="link" asChild className="mt-5 px-0">
+              <Link to="/entertainment-zorginstellingen">
+                Entertainment voor zorginstellingen <ArrowRight />
+              </Link>
+            </Button>
+          </section>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {acts
               .filter((a) => a.category === "bedrijfsentertainment")

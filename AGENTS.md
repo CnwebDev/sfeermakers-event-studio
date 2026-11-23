@@ -20,3 +20,6 @@
 - Sitemap paths derive from required route staticData decisions and the router; omit timestamps without authoritative page-specific content dates.
 - Reviews and projects publish only from owner-approved, verifiable collections; archive illustrative content separately so it cannot become a public testimonial.
 - Unverified contact fields and legal drafts remain centrally configurable but hidden until approved, avoiding fabricated public business information.
+
+- Homepage uses the unique category projection and shared partner-photo metadata; keep event cards and services aligned without expanding the approved act catalog.
+- Explicit homepage request search modes select the existing compact form or wizard; both share browser-only state and preserve entered values when switching.

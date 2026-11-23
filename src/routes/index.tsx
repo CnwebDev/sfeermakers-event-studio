@@ -1,4 +1,3 @@
-import { LocalSection } from "@/components/site/ContentPages";
 import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
@@ -6,15 +5,8 @@ import { useCallback, useState, useEffect } from "react";
 import { type Category, EVENT_TYPES, SERVICES_NEEDED } from "@/components/site/data";
 import { Reviews } from "@/components/site/Reviews";
 import { Header } from "@/components/site/Header";
-import { Hero } from "@/components/site/Hero";
-import {
-  CTASection,
-  Features,
-  Footer,
-  Gallery,
-  ProcessSteps,
-  Services,
-} from "@/components/site/Sections";
+import { Hero, HeroBenefits } from "@/components/site/Hero";
+import { CTASection, Footer, ProcessSteps, Services } from "@/components/site/Sections";
 import { MultiStepForm } from "@/components/site/MultiStepForm";
 import { AtmosphereActs, AudienceSection, ActsInAction } from "@/components/site/ActPages";
 import { findAct, findActCategory } from "@/content/acts";
@@ -28,7 +20,7 @@ export const Route = createFileRoute("/")({
     note?: string | undefined;
     act?: string | undefined;
     category?: string | undefined;
-    request?: "act" | "business" | undefined;
+    request?: "act" | "business" | "event" | undefined;
   } => ({
     event:
       typeof search["event"] === "string" && EVENT_TYPES.some((e) => e.id === search["event"])
@@ -46,7 +38,9 @@ export const Route = createFileRoute("/")({
         ? search["category"]
         : undefined,
     request:
-      search["request"] === "act" || search["request"] === "business"
+      search["request"] === "act" ||
+      search["request"] === "business" ||
+      search["request"] === "event"
         ? search["request"]
         : undefined,
   }),
@@ -67,7 +61,7 @@ function Index() {
     services: string[];
     notes: string;
     nonce: number;
-    request?: "act" | "business";
+    request?: "act" | "business" | "event";
     choice?: string;
   }>({ events: [], services: [], notes: "", nonce: 0 });
   useEffect(() => {
@@ -97,6 +91,16 @@ function Index() {
     document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
   }, []);
   const cta = () => openForm();
+  const eventCta = () => {
+    setPreset((p) => ({
+      events: [],
+      services: [],
+      notes: "",
+      nonce: p.nonce + 1,
+      request: "event",
+    }));
+    document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
+  };
   const selectCategory = (c: Category) => {
     setPreset((p) => ({
       events: c.preselect,
@@ -111,18 +115,16 @@ function Index() {
     <div className="min-h-screen">
       <Header onCta={cta} />
       <main>
-        <Hero onCta={cta} />
-        <ProcessSteps />
+        <Hero onCta={eventCta} />
+        <HeroBenefits />
         <AtmosphereActs />
         <AudienceSection />
         <ActsInAction />
-        <Services onSelect={selectCategory} onCta={cta} />
-        <Gallery onCta={cta} />
+        <Services onSelect={selectCategory} onCta={eventCta} />
         <Reviews />
+        <ProcessSteps />
         <MultiStepForm preset={preset} />
         <CTASection onCta={cta} />
-        <LocalSection />
-        <Features onCta={cta} />
       </main>
       <Footer />
     </div>

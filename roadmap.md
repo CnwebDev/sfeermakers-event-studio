@@ -1,4 +1,7 @@
 # Homepage additions
+- [x] UX-opdracht: twee routes, homepagevolgorde, negen kaarten met passende partnerfoto’s en duidelijke aanvragen.
+- [x] Actdetails, zakelijke voorbeelden en videoverwijzingen verbeteren zonder P1-aanpassingen.
+- [x] Partnerbronnen/reviews controleren; aanvraagflows, media en schermformaten testen; opleveroverzicht vastleggen.
 - [x] Landelijke entertainmentpositionering en bestaande content bijwerken zonder diensten te verwijderen.
 - [x] Zeven categorieën, veertien geselecteerde acts en gekoppelde overzichtspagina's toevoegen.
 - [x] Partnerbronnen en video's controleren en toegestane beelden importeren; eigenaar bevestigde toestemming voor herpublicatie.

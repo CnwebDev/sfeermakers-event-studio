@@ -198,7 +198,7 @@ export function MultiStepForm({
     nonce: number;
     services?: string[];
     notes?: string;
-    request?: "act" | "business";
+    request?: "act" | "business" | "event";
     choice?: string;
   };
 }) {
@@ -215,7 +215,7 @@ export function MultiStepForm({
 
   useEffect(() => {
     if (preset.nonce === 0) return;
-    setCompact(!!preset.request);
+    setCompact(preset.request === "act" || preset.request === "business");
     setChoice(preset.choice ?? "");
     setS((p) => ({
       ...p,
@@ -319,11 +319,12 @@ export function MultiStepForm({
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <p className="eyebrow text-violet">Vrijblijvend aanvragen</p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-primary sm:text-5xl">
-            Vraag entertainment aan
+            {compact ? "Vraag vrijblijvend een sfeeract aan" : "Stel jouw evenement samen"}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Kies een act of laat ons meedenken. Vertel ons waar en wanneer jouw evenement
-            plaatsvindt.
+            {compact
+              ? "Vertel ons welke act je zoekt, waar je evenement plaatsvindt en wanneer. Wij denken met je mee over de mogelijkheden."
+              : "Kies de onderdelen die bij jouw feest passen. Van entertainment tot extra feestvoorzieningen."}
           </p>
         </div>
 

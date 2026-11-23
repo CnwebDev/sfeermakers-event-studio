@@ -1,5 +1,5 @@
 import { serviceLinks } from "@/content/local-services";
-import { actCategories } from "@/content/acts";
+import { actCategories, findAct } from "@/content/acts";
 import { siteConfig } from "@/lib/site-config";
 import {
   ArrowRight,
@@ -84,14 +84,14 @@ export function ServiceCard({
 }) {
   const content = (
     <>
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <img
           src={c.image}
-          alt={c.title}
+          alt={c.imageAlt ?? c.title}
           loading="lazy"
           width={1024}
           height={768}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className={`h-full w-full ${c.imageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 motion-safe:group-hover:scale-105`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent" />
         <div className="absolute bottom-4 left-4">
@@ -100,16 +100,17 @@ export function ServiceCard({
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-xl font-bold text-primary">{c.title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
+        <p className="mt-3 min-h-4 text-xs text-muted-foreground">{c.imageCredit ?? ""}</p>
         <span className="mt-5 inline-flex items-center gap-1.5 font-display text-sm font-bold text-violet">
-          Stel samen{" "}
+          Ontdek de mogelijkheden{" "}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>
     </>
   );
   const classes =
-    "group relative flex h-auto flex-col items-stretch justify-start gap-0 whitespace-normal overflow-hidden rounded-3xl bg-card p-0 text-left shadow-card ring-1 ring-border transition-all duration-300 hover:-translate-y-1 hover:bg-card hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet";
+    "group relative flex h-auto flex-1 flex-col items-stretch justify-start gap-0 whitespace-normal overflow-hidden rounded-3xl bg-card p-0 text-left shadow-card ring-1 ring-border transition-all duration-300 hover:-translate-y-1 hover:bg-card hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet";
   return onSelect ? (
     <Button variant="ghost" onClick={onSelect} className={classes}>
       {content}
@@ -149,8 +150,8 @@ export function Services({
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro
           eyebrow="Onze mogelijkheden"
-          title="Voor ieder moment de perfecte sfeer"
-          intro="Of je nu een buurtfeest, verjaardag of personeelsborrel organiseert: wij denken met je mee en zorgen voor de juiste invulling."
+          title="Meer mogelijkheden voor jouw evenement"
+          intro="Van een bijzondere sfeeract tot een compleet feest. Ontdek welke extra mogelijkheden bij jouw evenement passen."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {CATEGORIES.map((c) => {
@@ -296,7 +297,7 @@ const STEPS = [
   {
     icon: Lightbulb,
     title: "Vertel ons je plannen",
-    text: "Kies jouw evenement en gewenste onderdelen.",
+    text: "Kies een sfeeract of stel de onderdelen van jouw evenement samen.",
   },
   {
     icon: MessagesSquare,
@@ -362,8 +363,8 @@ export function CTASection({ onCta }: { onCta: () => void }) {
         <div className="relative order-1 min-h-56 lg:order-2">
           <Balloons count={1} className="absolute right-4 top-3 z-10 w-16 sm:w-20" />
           <img
-            src={gardenLights}
-            alt="Gezellig tuinfeest met lichtsnoeren"
+            src={findAct("allesverkoper-kees-kniep")?.images[0]?.url}
+            alt="Allesverkoper Kees Kniep van Stephan Wüst in gesprek met bezoekers"
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
           />

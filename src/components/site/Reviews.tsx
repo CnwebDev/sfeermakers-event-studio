@@ -34,21 +34,23 @@ export const archivedExampleReviews: Review[] = [
 ];
 
 export function Reviews() {
-  const reviews = verifiedReviews.filter(r => r.publicationApproved && r.sourceUrl.startsWith("https://"));
+  const reviews = verifiedReviews.filter(
+    (r) => r.publicationApproved && r.sourceUrl.startsWith("https://"),
+  );
   if (!reviews.length) return null;
   return (
     <section className="bg-background py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro
           eyebrow="Ervaringen"
-          title="Een feestje om op terug te kijken"
-          intro="Wat anderen zeggen over hun feestje met De Sfeermakers."
+          title="Wat bezoekers en opdrachtgevers ervaren"
+          intro="Controleerbare ervaringen, met vermelding van de bron en de beoordeelde organisatie."
         />
-        <div className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-          {reviews.map((review) => (
+        <div className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+          {reviews.slice(0, 3).map((review) => (
             <figure
               key={`${review.name}-${review.event}`}
-              className="flex min-w-[17rem] snap-start flex-col rounded-3xl border border-border bg-card p-6 shadow-[0_1px_2px_oklch(0.37_0.17_293/0.04),0_12px_28px_-20px_oklch(0.37_0.17_293/0.28)] sm:min-w-0"
+              className="flex min-w-[17rem] snap-start flex-col rounded-3xl border border-border bg-card p-6 shadow-sm sm:min-w-0"
             >
               <Quote aria-hidden="true" className="h-7 w-7 text-violet" />
               <div
@@ -65,7 +67,14 @@ export function Reviews() {
               <figcaption className="mt-5 text-sm">
                 <span className="font-semibold text-primary">{review.name}</span>
                 <span className="block text-muted-foreground">{review.event}</span>
-                <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-violet underline">Bekijk de bron</a>
+                <a
+                  href={review.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-violet underline"
+                >
+                  Bekijk de bron
+                </a>
               </figcaption>
             </figure>
           ))}

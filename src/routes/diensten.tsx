@@ -1,10 +1,10 @@
 import { ServiceLinkList } from "@/components/site/ContentPages";
 import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
-import { Footer, IconBadge, ServiceCard } from "@/components/site/Sections";
+import { Footer, Gallery, IconBadge, ServiceCard } from "@/components/site/Sections";
 import { CATEGORIES, FEATURES } from "@/components/site/data";
 import { MiniBunting } from "@/components/site/Decorations";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,7 @@ export const Route = createFileRoute("/diensten")({
 });
 
 function Diensten() {
+  const navigate = useNavigate();
   return (
     <>
       <Header solid />
@@ -30,7 +31,9 @@ function Diensten() {
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <MiniBunting />
             <p className="eyebrow mt-3 text-violet">De mogelijkheden</p>
-            <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">Diensten</h1>
+            <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">
+              Sfeeracts en feestmogelijkheden
+            </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               Bijzondere sfeeracts en persoonlijk entertainment voor jong en oud. Voor
               particulieren, bedrijven en publieksactiviteiten. Vanuit ons hoofdkantoor in Zwolle
@@ -41,8 +44,8 @@ function Diensten() {
           <CategoryCards />
           <h2 className="mb-8 mt-16 text-3xl font-bold text-primary">Ook voor jouw feest</h2>
           <p className="mb-6 text-muted-foreground">
-            De bestaande negen evenementcategorieën en feestdiensten blijven behouden. Kies alleen
-            wat bij jouw wensen past.
+            Combineer entertainment met extra feestvoorzieningen. Kies een gelegenheid om jouw
+            evenement samen te stellen.
           </p>
           <div className="mb-10">
             <ServiceLinkList />
@@ -68,13 +71,16 @@ function Diensten() {
             </ul>
             <div className="mt-12 text-center">
               <Button variant="gold" size="xl" asChild>
-                <Link to="/" hash="aanvraag">
+                <Link to="/" hash="aanvraag" search={{ request: "event" }}>
                   Stel jouw evenement samen <ArrowRight />
                 </Link>
               </Button>
             </div>
           </div>
         </section>
+        <Gallery
+          onCta={() => void navigate({ to: "/", hash: "aanvraag", search: { request: "event" } })}
+        />
       </main>
       <Footer />
     </>
