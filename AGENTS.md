@@ -11,9 +11,11 @@
 
 - Homepage is a frontend-only demo: sections live in src/components/site, form uses local state only (no backend/API calls) because the client asked for a pure UI demo.
 - Public content pages reuse the site Header, Footer and ServiceCard; category data is shared so the homepage and services overview stay aligned.
-- Service links use validated homepage search presets and the existing form options, preserving the form's service taxonomy while recording a specific entertainment request in notes.
+- Existing service links retain validated homepage presets; act/category links add validated catalog slugs to open a compact local request within the same homepage form, preserving the full five-step flow and transferring entered fields between modes.
 - Party effects are bounded CSS-only decorations and hidden under reduced motion, avoiding animation libraries and input interference.
-- Shared content-page components and a typed local-service collection drive the detail pages; existing homepage form search presets remain the only request entry point to avoid duplicated form logic.
+- Typed local catalogs drive existing service pages and unnested dynamic category/act routes; shared compact request fields and validation serve homepage act requests and the B2B inquiry without backend submission.
+- Partner media stays in CDN asset pointers with per-act source attribution; video players mount only after an explicit click and show a source fallback on failure.
+- Static catalog detail routes validate slugs in beforeLoad; sitemap expands catalog slugs against router matching, preventing unknown or duplicate detail URLs.
 - SEO metadata and indexability use central configuration; indexing requires an approved non-demo HTTPS production origin, preventing accidental demo indexing.
 - Sitemap paths derive from required route staticData decisions and the router; omit timestamps without authoritative page-specific content dates.
 - Reviews and projects publish only from owner-approved, verifiable collections; archive illustrative content separately so it cannot become a public testimonial.

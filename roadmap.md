@@ -1,4 +1,12 @@
 # Homepage additions
+- [x] Landelijke entertainmentpositionering en bestaande content bijwerken zonder diensten te verwijderen.
+- [x] Zeven categorieën, veertien geselecteerde acts en gekoppelde overzichtspagina's toevoegen.
+- [x] Partnerbronnen en video's controleren en toegestane beelden importeren; eigenaar bevestigde toestemming voor herpublicatie.
+- [x] Compacte actaanvraag en zakelijke aanvraag toevoegen met behoud van lokaal formulier en bestaande vijf stappen.
+- [x] Zakelijke samenwerking, zorginstellingen, navigatie en SEO uitbreiden.
+- [x] Lovable bezoekersstatistieken behouden en vijf anonieme gebeurtenissen registreren; afronden blijft lokale demo, geen verzending.
+- [x] Tests, desktop/mobiel en aanvraagflow controleren; bronrapport opleveren.
+- [ ] Officiële sociale accounts tonen: wacht op URL's van opdrachtgever; lege centrale collectie blijft verborgen.
 - [x] Add three matching children's entertainment cards and generated images.
 - [x] Add subtle hero and successful form-transition confetti, respecting reduced motion.
 - [x] Verify source reviews; prepare section without unverified testimonials. No verifiable reviews found; section stays hidden.

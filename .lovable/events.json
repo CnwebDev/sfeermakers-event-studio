@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.act_request_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor starts an inquiry for an act, category or help selecting entertainment.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "selection",
+          "kind"
+        ],
+        "properties": {
+          "selection": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "act",
+              "category",
+              "help"
+            ]
+          }
+        }
+      }
+    },
+    "project.act_video_opened": {
+      "event_schema_version": 1,
+      "description": "A visitor explicitly opens the verified act video player.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "act"
+        ],
+        "properties": {
+          "act": {
+            "type": "string",
+            "enum": [
+              "clochard",
+              "fotograaf-freek-flits"
+            ]
+          }
+        }
+      }
+    },
+    "project.act_video_played": {
+      "event_schema_version": 1,
+      "description": "A visitor starts or resumes playing a verified act video.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "act"
+        ],
+        "properties": {
+          "act": {
+            "type": "string",
+            "enum": [
+              "clochard",
+              "fotograaf-freek-flits"
+            ]
+          }
+        }
+      }
+    },
+    "project.business_request_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor opens the targeted business cooperation inquiry.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    "project.request_completed": {
+      "event_schema_version": 1,
+      "description": "A local act, business or full request was completed; no request is sent.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "flow",
+          "sent"
+        ],
+        "properties": {
+          "flow": {
+            "type": "string",
+            "enum": [
+              "act",
+              "business",
+              "full"
+            ]
+          },
+          "sent": {
+            "type": "boolean",
+            "const": false
+          }
+        }
+      }
+    }
+  }
+}
