@@ -9,8 +9,6 @@ import { Hero, HeroBenefits } from "@/components/site/Hero";
 import { CTASection, Footer, ProcessSteps, Services } from "@/components/site/Sections";
 import { MultiStepForm } from "@/components/site/MultiStepForm";
 import {
-  AtmosphereActs,
-  AudienceSection,
   ActsInAction,
   BusinessSpotlight,
 } from "@/components/site/ActPages";
@@ -140,11 +138,9 @@ function Index() {
       <main>
         <Hero onCta={cta} />
         <HeroBenefits />
-        <AtmosphereActs />
-        <AudienceSection />
+        <Services onSelect={selectCategory} onCta={eventCta} />
         <BusinessSpotlight />
         <ActsInAction />
-        <Services onSelect={selectCategory} onCta={eventCta} />
         <Reviews />
         <ProcessSteps />
         <MultiStepForm preset={preset} />

@@ -25,6 +25,11 @@
 - [x] Add Diensten and Hoe het werkt pages with shared navigation and footer.
 - [x] Verify desktop/mobile, form flow, and tests.
 
+# Homepage-indeling: mogelijkheden boven, two act sections out
+- [x] 'Onze mogelijkheden' direct onder de hero plaatsen.
+- [x] Secties 'Theater dat mensen verbindt' en 'Voor jong en oud' van de homepage verwijderen.
+- [x] Tests, typecheck en desktop/mobiel controleren.
+
 # Lokale website-uitbreiding
 - [x] Homepage en bestaande pagina’s optimaliseren voor Zwolle zonder het formulier te wijzigen.
 - [x] Bedrijfspagina’s en vier dienstenpagina’s toevoegen; navigatie en footer uitbreiden.

@@ -3,16 +3,10 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Check,
-  HeartHandshake,
   Music2,
   Play,
   Share2,
   Sparkles,
-  Users,
-  Building2,
-  Store,
-  Landmark,
-  PartyPopper,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -192,146 +186,6 @@ export function CategoryCards({ homepage = false }: { homepage?: boolean }) {
         );
       })}
     </div>
-  );
-}
-
-export function AtmosphereActs() {
-  return (
-    <section id="sfeeracts" className="bg-cream py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionIntro
-          eyebrow="Theater dat mensen verbindt"
-          title="Ontdek sfeeracts en mogelijkheden"
-          intro="Van een theatrale ontvangst tot humor tussen het publiek. Laat je inspireren door deze illustratieve sfeerbeelden en ontdek voorbeelden uit ons aanbod."
-        />
-        <CategoryCards homepage />
-        <div className="mt-8 grid overflow-hidden rounded-3xl bg-night text-night-foreground shadow-soft lg:grid-cols-2">
-          <div className="relative min-h-64">
-            <img
-              src={theatricalSurprise}
-              alt="Sfeerimpressie van paarse theatergordijnen die opengaan voor een feestelijke verrassing"
-              width={1536}
-              height={1024}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent lg:bg-gradient-to-r" />
-          </div>
-          <div className="flex flex-col items-start justify-center p-7 sm:p-10">
-            <p className="eyebrow text-gold">Persoonlijk en op maat</p>
-            <h3 className="mt-3 text-3xl font-extrabold">Nog geen act gekozen? Verras me maar.</h3>
-            <p className="mt-4 leading-relaxed text-night-foreground/80">
-              Vertel ons wie er komen, waar je viert en welke sfeer je zoekt. Wij denken mee over
-              een verrassende act of een theatrale invulling die bij jouw evenement past.
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ActRequestButton surprise label="Verras me maar" />
-              <Button variant="glass" size="xl" asChild>
-                <Link to="/diensten/$category" params={{ category: "op-maat" }}>
-                  Ontdek maatwerk <ArrowRight />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Button variant="brand" size="xl" asChild>
-            <Link to="/acts">
-              Bekijk voorbeelden van acts <ArrowRight />
-            </Link>
-          </Button>
-          <Button variant="link" size="xl" asChild>
-            <Link to="/" hash="aanvraag" search={{ request: "act", choice: "help" }}>
-              Vraag persoonlijk advies <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const audiences = [
-  {
-    name: "Kinderfeestjes en particuliere feesten",
-    text: "Vrolijke momenten voor families, verjaardagen en feestgezelschappen.",
-    category: "kinderentertainment",
-    icon: PartyPopper,
-  },
-  {
-    name: "Bedrijfsfeesten en personeel",
-    text: "Een theatrale ontvangst, een komisch typetje of een verrassend moment voor je gasten.",
-    category: "bedrijfsentertainment",
-    icon: Building2,
-  },
-  {
-    name: "Festivals, braderieën en winkelcentra",
-    text: "Theatrale typetjes maken contact en brengen het publiek in de juiste stemming.",
-    category: "straattheater",
-    icon: Store,
-  },
-  {
-    name: "Zorginstellingen en ouderen",
-    text: "Persoonlijke aandacht en een passend, herkenbaar entertainmentmoment.",
-    category: "zorginstellingen",
-    icon: HeartHandshake,
-  },
-  {
-    name: "Gemeenten en publieksactiviteiten",
-    text: "Een karaktervol typetje of thema-act als aanvulling op een publieksactiviteit.",
-    category: "straattheater",
-    icon: Landmark,
-  },
-  {
-    name: "Organisatoren en zakelijke partners",
-    text: "Sfeeracts als aanvulling op een groter programma.",
-    category: "op-maat",
-    icon: Users,
-  },
-] as const;
-
-export function AudienceSection() {
-  return (
-    <section className="bg-background py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionIntro
-          eyebrow="Voor jong en oud"
-          title="Voor ieder evenement de juiste sfeer"
-          intro="Van een persoonlijke ontmoeting tot levendig entertainment tussen het publiek. Welk evenement organiseer jij?"
-        />
-        <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {audiences.map((a) => (
-            <div key={a.name} className="border-t border-border pt-5">
-              <a.icon className="h-7 w-7 text-violet" />
-              <h3 className="mt-4 text-xl font-bold text-primary">{a.name}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{a.text}</p>
-              <Button variant="link" asChild className="mt-3 px-0">
-                {a.category === "op-maat" ? (
-                  <Link to="/zakelijk-samenwerken">
-                    Zakelijk samenwerken <ArrowRight />
-                  </Link>
-                ) : a.category === "zorginstellingen" ? (
-                  <Link to="/entertainment-zorginstellingen">
-                    Ontdek de mogelijkheden <ArrowRight />
-                  </Link>
-                ) : (
-                  <Link to="/diensten/$category" params={{ category: a.category }}>
-                    Ontdek de mogelijkheden <ArrowRight />
-                  </Link>
-                )}
-              </Button>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10 text-center">
-          <Button variant="brand" size="xl" asChild>
-            <Link to="/zakelijk-samenwerken">
-              Bespreek de mogelijkheden <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </section>
   );
 }
 
