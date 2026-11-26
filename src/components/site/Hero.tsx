@@ -1,7 +1,7 @@
 import { ArrowRight, HeartHandshake, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TentIcon } from "./brand-icons";
-import hero from "@/assets/garden-lights.jpg";
+import hero from "@/assets/straatfeest-hero.jpg";
 import { Link } from "@tanstack/react-router";
 import { Bunting } from "./Decorations";
 import { PartyConfetti } from "./PartyConfetti";
@@ -20,11 +20,11 @@ export function Hero({ onCta }: { onCta: () => void }) {
     >
       <img
         src={hero}
-        alt="Sfeerimpressie van een gezellig tuinfeest met warme lichtjes"
-        width={1024}
-        height={768}
+        alt="Gezellig straatfeest met een theatrale sfeeract, een kleine foodtruck op de achtergrond en vlaggetjes boven de straat"
+        width={1536}
+        height={1024}
         fetchPriority="high"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center]"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[78%_center] lg:object-[62%_center]"
       />
       <div className="absolute inset-0 -z-10 bg-hero-overlay sm:bg-hero-side" />
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-40 bg-gradient-to-t from-night to-transparent sm:block" />

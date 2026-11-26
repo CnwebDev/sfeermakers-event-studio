@@ -32,6 +32,10 @@
 - [x] Secties 'Theater dat mensen verbindt' en 'Voor jong en oud' van de homepage verwijderen.
 - [x] Tests, typecheck en desktop/mobiel controleren.
 
+# Hero-foto: gezellig straatfeest
+- [x] Nieuwe sfeerfoto genereren: straatfeest met theatrale acteur, kleine foodtruck op de achtergrond en vlaggetjes.
+- [x] Hero-foto, alt-tekst en mobiele framing bijwerken; desktop/tablet/mobiel controleren.
+
 # Lokale website-uitbreiding
 - [x] Homepage en bestaande pagina’s optimaliseren voor Zwolle zonder het formulier te wijzigen.
 - [x] Bedrijfspagina’s en vier dienstenpagina’s toevoegen; navigatie en footer uitbreiden.
