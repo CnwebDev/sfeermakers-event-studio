@@ -582,7 +582,7 @@ export function CategoryPage({ category }: { category: ActCategory }) {
           {category.slug === "kinderentertainment" && (
             <Button variant="link" asChild className="mt-6 px-0">
               <Link to="/kinderfeestje-organiseren-zwolle">
-                Ook goochelen, kinderclowns en springkussens <ArrowRight />
+                Meer over entertainment op een kinderfeest <ArrowRight />
               </Link>
             </Button>
           )}
@@ -660,7 +660,7 @@ export function BusinessPage() {
             {[
               {
                 title: "Entertainment als aanvulling",
-                text: "Typetjes, ontvangstacts en mobiel entertainment binnen een groter evenement. Niet automatisch de volledige organisatie.",
+                text: "Typetjes, ontvangstacts en mobiel entertainment binnen een groter evenement. Onze specialisatie is sfeer en entertainment, niet de volledige organisatie.",
               },
               {
                 title: "Afgestemd op jouw evenement",

@@ -2,18 +2,23 @@ import { describe, expect, it } from "vitest";
 import { BUDGETS, CATEGORIES, EVENT_TYPES, SERVICES_NEEDED } from "@/components/site/data";
 
 describe("new entertainment requests", () => {
-  it("extends the six existing categories to nine", () => {
-    expect(CATEGORIES).toHaveLength(9);
+  it("retains eight entertainment occasions without rental cards", () => {
+    expect(CATEGORIES).toHaveLength(8);
   });
   it.each([
-    ["Goochelaar op een kinderfeest", "Ik heb interesse in een goochelaar op een kinderfeest.", "kinderen"],
-    ["Kinderclown", "Ik heb interesse in een kinderclown.", "kinderen"],
-    ["Springkussens", "Ik heb interesse in springkussens.", "springkussen"],
+    ["Goochelaar op een kinderfeest", "Ik heb interesse in een goochelaar op een kinderfeest.", "interactie"],
+    ["Kinderclown", "Ik heb interesse in een kinderclown.", "interactie"],
   ])("keeps the requested %s in the form preset", (title, notes, service) => {
     const category = CATEGORIES.find((c) => c.title === title);
-    expect(category?.preselect).toEqual(["verjaardag"]);
+    expect(category?.preselect).toEqual(["kinderfeest"]);
     expect(category?.servicePreset).toEqual([service]);
     expect(category?.notePreset).toBe(notes);
+  });
+  it.each(["foodtrucks", "catering", "bar", "dj", "liveband", "geluid", "tent", "meubilair", "decoratie", "locatie", "fotografie", "springkussen", "kinderen", "spellen", "organisatie"])("does not offer the removed %s provision", (id) => {
+    expect(SERVICES_NEEDED.map((service) => service.id)).not.toContain(id);
+  });
+  it("does not offer bouncy castle rental through occasion cards", () => {
+    expect(CATEGORIES.some((category) => category.servicePreset?.includes("springkussen"))).toBe(false);
   });
   it("offers buurtfeest as event type", () => { expect(EVENT_TYPES.some((e) => e.id === "buurtfeest")).toBe(true); });
   it("offers kinderfeest as event type", () => { expect(EVENT_TYPES.some((e) => e.id === "kinderfeest")).toBe(true); });

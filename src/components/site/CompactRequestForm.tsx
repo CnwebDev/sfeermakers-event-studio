@@ -287,7 +287,7 @@ export function CompactRequestForm({
             className="h-auto whitespace-normal"
             onClick={() => onExpand(s)}
           >
-            Stel jouw evenement samen
+            Stel jouw entertainment samen
           </Button>
         )}
         <Button variant="gold" size="xl" type="submit">

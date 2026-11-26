@@ -1,12 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { LocalServicePage } from "@/components/site/ContentPages";
-import { localServices } from "@/content/local-services";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
-import { siteIndexable } from "@/lib/site-config";
-const page = localServices[2];
+
 export const Route = createFileRoute("/feestverhuur-zwolle")({
-  staticData: { sitemap: siteIndexable },
-  head: () => pageHead(page.path, page.seoTitle, page.description, { service: page.title, breadcrumb: page.label }),
-  component: ServicePage,
+  staticData: { sitemap: false },
+  beforeLoad: () => { throw redirect({ to: "/diensten", replace: true }); },
+  head: () => pageHead("/feestverhuur-zwolle", "Sfeeracts en entertainment | De Sfeermakers", "Ontdek sfeeracts en persoonlijk entertainment op maat bij De Sfeermakers."),
 });
-function ServicePage() { return <LocalServicePage page={page} />; }

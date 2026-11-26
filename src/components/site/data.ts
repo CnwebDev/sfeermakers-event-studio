@@ -1,41 +1,11 @@
 import type { ComponentType, SVGProps } from "react";
 import {
-  Armchair,
-  Briefcase,
-  Building2,
-  Cake,
-  Camera,
-  Compass,
-  Gamepad2,
-  GlassWater,
-  Lightbulb,
-  MapPin,
-  Mic2,
-  Music,
-  PartyPopper,
-  Puzzle,
-  Sparkles,
-  Store,
-  Utensils,
-  Baby,
-  Wand2,
-  ClipboardList,
-  Flower2,
-  HeartHandshake,
+  Briefcase, Building2, Cake, HeartHandshake, Lightbulb,
+  MessagesSquare, PartyPopper, Sparkles, Store, Wand2,
 } from "lucide-react";
-import {
-  BuntingIcon,
-  FireworkIcon,
-  FoodtruckIcon,
-  RingsIcon,
-  SpeakerIcon,
-  StageIcon,
-  TentIcon,
-  ToastIcon,
-} from "./brand-icons";
+import { BuntingIcon, FireworkIcon, FoodtruckIcon, RingsIcon, TentIcon, ToastIcon } from "./brand-icons";
 import foodtruck from "@/assets/foodtruck.jpg";
 import magician from "@/assets/magician.jpg";
-import bouncyCastle from "@/assets/bouncy-castle.jpg";
 import wedding from "@/assets/wedding.jpg";
 import party from "@/assets/party.jpg";
 import childrenClown from "@/assets/children-clown.jpg";
@@ -64,21 +34,11 @@ export const EVENT_TYPES: Option[] = [
 ];
 
 export const SERVICES_NEEDED: Option[] = [
-  { id: "foodtrucks", label: "Foodtrucks", icon: FoodtruckIcon },
-  { id: "catering", label: "Catering / buffet", icon: Utensils },
-  { id: "bar", label: "Bar / drankjes", icon: GlassWater },
-  { id: "dj", label: "DJ", icon: Music },
-  { id: "liveband", label: "Liveband / artiest", icon: Mic2 },
-  { id: "geluid", label: "Geluid / licht", icon: SpeakerIcon },
-  { id: "tent", label: "Tent / overkapping", icon: TentIcon },
-  { id: "meubilair", label: "Meubilair", icon: Armchair },
-  { id: "decoratie", label: "Decoratie / styling", icon: BuntingIcon },
-  { id: "locatie", label: "Locatie zoeken", icon: MapPin },
-  { id: "fotografie", label: "Fotografie / video", icon: Camera },
-  { id: "springkussen", label: "Springkussen(s)", icon: Puzzle },
-  { id: "kinderen", label: "Goochelaar / kinderclown", icon: Baby },
-  { id: "spellen", label: "Spellen / activiteiten", icon: Gamepad2 },
-  { id: "organisatie", label: "Volledige organisatie", icon: ClipboardList },
+  { id: "straattheater", label: "Straattheater / typetjes", icon: Sparkles },
+  { id: "ontvangst", label: "Ontvangst- / entreeact", icon: HeartHandshake },
+  { id: "thema", label: "Seizoens- / thema-act", icon: PartyPopper },
+  { id: "interactie", label: "Persoonlijk interactief entertainment", icon: MessagesSquare },
+  { id: "maatwerk", label: "Sfeeract op maat", icon: Wand2 },
 ];
 
 export const GUESTS = ["Tot 25", "25–50", "50–100", "100–250", "250+", "Nog onbekend"];
@@ -119,7 +79,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     title: "Feesten & partijen",
-    text: "Een komisch typetje of extra feestonderdelen voor jouw verjaardag of tuinfeest.",
+    text: "Een komisch typetje en persoonlijke interactie voor jouw verjaardag of tuinfeest.",
     image: party,
     imageAlt: "Sfeerimpressie van een gezellig verjaardagsfeest",
     icon: ToastIcon,
@@ -135,15 +95,15 @@ export const CATEGORIES: Category[] = [
   },
   {
     title: "Foodtruck-events",
-    text: "Eén of een paar leuke foodtrucks op je buurtfeest, plein of grasveld.",
+    text: "Interactief entertainment tussen bezoekers van jouw foodtruck-event.",
     image: foodtruck,
     imageAlt: "Sfeerimpressie van een foodtruck op een gezellig buurtfeest",
     icon: FoodtruckIcon,
     preselect: ["foodtruckfestival"],
   },
   {
-    title: "Festivals & muziek",
-    text: "Straattheater tussen het publiek, aangevuld met jouw wensen voor muziek en techniek.",
+    title: "Festivals & straattheater",
+    text: "Karaktervolle acts en verrassende ontmoetingen tussen festivalbezoekers.",
     image: theatricalStreet,
     imageAlt: "Sfeerimpressie van interactief straattheater op een Nederlandse markt",
     icon: FireworkIcon,
@@ -163,8 +123,8 @@ export const CATEGORIES: Category[] = [
     image: magician,
     imageAlt: "Sfeerimpressie van een goochelaar op een kinderfeest",
     icon: Wand2,
-    preselect: ["verjaardag"],
-    servicePreset: ["kinderen"],
+    preselect: ["kinderfeest"],
+    servicePreset: ["interactie"],
     notePreset: "Ik heb interesse in een goochelaar op een kinderfeest.",
   },
   {
@@ -173,35 +133,11 @@ export const CATEGORIES: Category[] = [
     image: childrenClown,
     imageAlt: "Sfeerimpressie van een kinderclown met ballonnen",
     icon: PartyPopper,
-    preselect: ["verjaardag"],
-    servicePreset: ["kinderen"],
+    preselect: ["kinderfeest"],
+    servicePreset: ["interactie"],
     notePreset: "Ik heb interesse in een kinderclown.",
   },
-  {
-    title: "Springkussens",
-    text: "Lekker springen en spelen op een kleurrijk springkussen bij je kinderfeest of buurtfeest.",
-    image: bouncyCastle,
-    imageAlt: "Sfeerimpressie van een springkussen op een kinderfeest",
-    icon: Gamepad2,
-    preselect: ["verjaardag"],
-    servicePreset: ["springkussen"],
-    notePreset: "Ik heb interesse in springkussens.",
-  },
-];
 
-export const FEATURES: { label: string; icon: Icon }[] = [
-  { label: "Tenten & overkappingen", icon: TentIcon },
-  { label: "Meubilair & inrichting", icon: Armchair },
-  { label: "Catering & foodtrucks", icon: FoodtruckIcon },
-  { label: "Bars & drankvoorzieningen", icon: GlassWater },
-  { label: "DJ's & livemuziek", icon: Music },
-  { label: "Licht & geluid", icon: SpeakerIcon },
-  { label: "Podia & techniek", icon: StageIcon },
-  { label: "Decoratie & styling", icon: Flower2 },
-  { label: "Fotografie & video", icon: Camera },
-  { label: "Kinderentertainment", icon: PartyPopper },
-  { label: "Spellen & activiteiten", icon: Puzzle },
-  { label: "Complete evenementorganisatie", icon: Compass },
 ];
 
 export const STEP_ICONS = { idea: Lightbulb };

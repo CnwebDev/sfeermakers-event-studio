@@ -13,16 +13,16 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
-import { CATEGORIES, FEATURES, type Icon } from "./data";
+import { CATEGORIES, type Icon } from "./data";
 import logo from "@/assets/logo-sfeermakers.png";
 import streetParty from "@/assets/street-party.jpg";
 import kidsParty from "@/assets/kids-party.jpg";
-import foodtruck from "@/assets/foodtruck.jpg";
+import theatricalWelcome from "@/assets/theatrical-welcome.jpg";
 import braderie from "@/assets/braderie.jpg";
 import gardenLights from "@/assets/garden-lights.jpg";
 import corporate from "@/assets/corporate.jpg";
-import familyTent from "@/assets/family-tent.jpg";
-import festival from "@/assets/festival.jpg";
+import theatricalStreet from "@/assets/theatrical-street.jpg";
+import theatricalBusiness from "@/assets/theatrical-business.jpg";
 import theatricalSurprise from "@/assets/theatrical-surprise.jpg";
 import { Balloons, Bunting, Confetti, MiniBunting } from "./Decorations";
 
@@ -133,7 +133,6 @@ const categoryDetails = {
   "Feesten & partijen": "/kinderfeestje-organiseren-zwolle",
   "Goochelaar op een kinderfeest": "/kinderfeestje-organiseren-zwolle",
   Kinderclown: "/kinderfeestje-organiseren-zwolle",
-  Springkussens: "/springkussens-huren-zwolle",
   "Maatwerk & bijzondere evenementen": "/buurtfeest-organiseren-zwolle",
 } as const;
 
@@ -152,7 +151,7 @@ export function Services({
         <SectionIntro
           eyebrow="Onze mogelijkheden"
           title="Meer mogelijkheden voor jouw evenement"
-          intro="Van een bijzondere sfeeract tot extra feestvoorzieningen. De sfeerfoto’s zijn illustratief en helpen je mogelijkheden te ontdekken; we stemmen de invulling persoonlijk af."
+          intro="Sfeeracts, typetjes en persoonlijk entertainment voor jouw gelegenheid. De sfeerfoto’s zijn illustratief; ieder feest is anders en de invulling stemmen we samen op maat af."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {CATEGORIES.map((c) => {
@@ -174,7 +173,7 @@ export function Services({
         </div>
         <div className="mt-12 text-center">
           <Button variant="brand" size="xl" onClick={onCta}>
-            Stel jouw evenement samen <ArrowRight />
+            Stel jouw entertainment samen <ArrowRight />
           </Button>
         </div>
       </div>
@@ -193,32 +192,6 @@ export function IconCard({ icon, label }: { icon: Icon; label: string }) {
   );
 }
 
-export function Features({ onCta }: { onCta: () => void }) {
-  return (
-    <section className="relative overflow-hidden bg-gradient-night py-20 sm:py-28">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-violet/30 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionIntro
-          dark
-          eyebrow="Wat kunnen wij verzorgen?"
-          title="Meer mogelijkheden voor jouw feest"
-          intro="Entertainment staat centraal. Ook onze bestaande feestdiensten blijven beschikbaar als wensen voor jouw aanvraag; de invulling bespreken we persoonlijk."
-        />
-        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-          {FEATURES.map((f) => (
-            <IconCard key={f.label} {...f} />
-          ))}
-        </ul>
-        <div className="mt-12 text-center">
-          <Button variant="gold" size="xl" onClick={onCta}>
-            Vertel ons jouw plannen <ArrowRight />
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const PHOTOS = [
   {
     src: streetParty,
@@ -226,7 +199,7 @@ const PHOTOS = [
     cls: "col-span-2 row-span-2",
   },
   { src: kidsParty, alt: "Kinderfeest met ballonnen en zaklopen in de tuin", cls: "lg:row-span-2" },
-  { src: foodtruck, alt: "Frietwagen met bezoekers op een dorpsplein", cls: "" },
+  { src: theatricalWelcome, alt: "Illustratieve theatrale ontmoeting tussen gasten", cls: "" },
   { src: braderie, alt: "Kleine braderie met marktkraampjes en vlaggetjes", cls: "" },
   {
     src: gardenLights,
@@ -234,8 +207,8 @@ const PHOTOS = [
     cls: "lg:row-span-2",
   },
   {
-    src: festival,
-    alt: "Dorpsfeest met lokale band en dansende buren",
+    src: theatricalStreet,
+    alt: "Illustratief straattheater tussen bezoekers",
     cls: "col-span-2 row-span-2",
   },
   {
@@ -244,8 +217,8 @@ const PHOTOS = [
     cls: "col-span-2 lg:col-span-1",
   },
   {
-    src: familyTent,
-    alt: "Familiefeest met taart onder een feesttent",
+    src: theatricalBusiness,
+    alt: "Illustratieve sfeeract op een bedrijfsborrel",
     cls: "col-span-2 lg:col-span-1",
   },
 ];
@@ -286,7 +259,7 @@ export function Gallery({ onCta }: { onCta: () => void }) {
         </div>
         <div className="mt-12 text-center">
           <Button variant="brand" size="xl" onClick={onCta}>
-            Stel jouw evenement samen <ArrowRight />
+            Stel jouw entertainment samen <ArrowRight />
           </Button>
         </div>
       </div>
@@ -298,7 +271,7 @@ const STEPS = [
   {
     icon: Lightbulb,
     title: "Vertel ons je plannen",
-    text: "Kies een sfeeract of stel de onderdelen van jouw evenement samen.",
+    text: "Kies een sfeeract of vertel welke sfeer en beleving je zoekt.",
   },
   {
     icon: MessagesSquare,
@@ -472,7 +445,7 @@ export function Footer() {
             {(
               [
                 ["sfeer", "Sfeerimpressie"],
-                ["aanvraag", "Evenement samenstellen"],
+                ["aanvraag", "Entertainment samenstellen"],
               ] as const
             ).map(([h, l]) => (
               <li key={h}>

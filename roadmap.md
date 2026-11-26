@@ -1,5 +1,6 @@
 
 # Vervolgpunten sfeer, theater en maatwerk
+- [x] Fullservice-aanbod en feestvoorzieningen verwijderen uit pagina’s, navigatie en formulier; site richten op sfeer en entertainment, daarna testen.
 - [x] Maatwerk direct benadrukken op acts-, typetjes-, categorie- en beeldpagina’s; voorbeelden duidelijk als inspiratie presenteren en controleren.
 - [x] Gezellige tuinfeestfoto terugzetten; H1 en hero richten op sfeer en persoonlijke begeleiding.
 - [x] Stephan minder dominant maken; AI-sfeerbeelden en een theatrale, zakelijke presentatie versterken.

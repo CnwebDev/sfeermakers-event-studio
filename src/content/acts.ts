@@ -159,7 +159,7 @@ export const acts: Act[] = [
     category: "bedrijfsentertainment",
     intro: "Freek zet gasten niet alleen op de foto, maar vooral aan het lachen.",
     description:
-      "Deze energieke fotoact draait om het contact met de gasten. Freek maakt van poseren een grappige belevenis en betrekt mensen bij het moment. Hij is een entertainer in de rol van fotograaf; professionele eventfotografie is een andere dienst.",
+      "Deze energieke fotoact draait om het contact met de gasten. Freek maakt van poseren een grappige belevenis en betrekt mensen bij het moment. Hij is een entertainer in de rol van fotograaf; hij wordt niet aangeboden als professionele eventfotograaf.",
     events: ["Bedrijfsfeesten", "Ontvangsten en feestelijke bijeenkomsten", "Particuliere feesten"],
     source: "https://www.stephanwust.nl/bedrijfsfeest/",
     images: [
@@ -299,7 +299,7 @@ export const actCategories: ActCategory[] = [
     intro: "Ballonnen, humor, avontuur en verwondering voor kinderen en families.",
     featured: "ballonnenclown",
     context:
-      "Kies entertainment dat past bij de leeftijd, interesses en grootte van de groep. De ballonnenclown en piraat maken kinderen onderdeel van de belevenis. Ook de bestaande goochelaar, kinderclown en springkussens blijven onderdeel van het dienstenoverzicht.",
+      "Kies entertainment dat past bij de leeftijd, interesses en grootte van de groep. De ballonnenclown en piraat maken kinderen onderdeel van de belevenis. We stemmen het personage en de interactie persoonlijk af op jouw feest.",
   },
   {
     slug: "bedrijfsentertainment",

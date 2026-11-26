@@ -28,7 +28,7 @@ const steps = [
   {
     icon: ClipboardList,
     title: "Doe een aanvraag",
-    text: "Vraag een act gericht aan. Je keuze staat alvast klaar; geef het type evenement, de datum, plaats en je contactgegevens door. Meer onderdelen nodig? Het uitgebreide formulier blijft beschikbaar.",
+    text: "Vraag een act gericht aan. Je keuze staat alvast klaar; geef het type evenement, de datum, plaats en je contactgegevens door. Wil je jouw entertainmentwensen uitgebreider toelichten? Gebruik dan de vijf stappen.",
   },
   {
     icon: MessagesSquare,
@@ -110,7 +110,7 @@ function HoeHetWerkt() {
             </p>
             <Button variant="gold" size="xl" className="mt-8" asChild>
               <Link to="/" hash="aanvraag" search={{ request: "event" }}>
-                Stel jouw evenement samen <ArrowRight />
+                Stel jouw entertainment samen <ArrowRight />
               </Link>
             </Button>
           </div>

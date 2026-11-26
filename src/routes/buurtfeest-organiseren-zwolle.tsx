@@ -3,7 +3,7 @@ import { LocalServicePage } from "@/components/site/ContentPages";
 import { localServices } from "@/content/local-services";
 import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
-const page = localServices[3];
+const page = localServices[1];
 export const Route = createFileRoute("/buurtfeest-organiseren-zwolle")({
   staticData: { sitemap: siteIndexable },
   head: () => pageHead(page.path, page.seoTitle, page.description, { service: page.title, breadcrumb: page.label }),

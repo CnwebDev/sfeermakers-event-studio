@@ -29,7 +29,7 @@ export function RequestButton({
           ...(service ? {} : { request: "act" as const }),
         }}
       >
-        {service ? "Stel je feest samen" : "Vraag entertainment aan"} <ArrowRight />
+        {service ? "Stel je entertainment samen" : "Vraag entertainment aan"} <ArrowRight />
       </Link>
     </Button>
   );
@@ -237,8 +237,8 @@ export function LocalSection() {
         <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
           Bijzondere acts, straattheater en interactief entertainment voor feesten, bedrijven en
           publieksactiviteiten. Ons hoofdkantoor staat in Zwolle, maar we brengen sfeer en beleving
-          naar evenementen door heel Nederland. Ook onze bestaande feestdiensten blijven beschikbaar
-          als wensen voor jouw aanvraag.
+          naar evenementen door heel Nederland. We zijn gespecialiseerd in sfeer en entertainment,
+          niet in verhuur of volledige evenementorganisatie.
         </p>
         <div className="mt-6">
           <ServiceLinkList />
@@ -271,7 +271,7 @@ export function AboutPage() {
             <SectionIntro
               eyebrow="Aangenaam"
               title="Alles begint met jouw idee"
-              intro="De Sfeermakers brengt sfeer en beleving naar particuliere en zakelijke evenementen. Van straattheater en thema-acts tot ontvangstacts en persoonlijk maatwerk. Entertainment staat centraal: we zijn niet automatisch de volledige organisator van jouw evenement."
+              intro="De Sfeermakers brengt sfeer en beleving naar particuliere en zakelijke evenementen. Van straattheater en thema-acts tot ontvangstacts en persoonlijk maatwerk. We zijn specialist in sfeer en entertainment, niet in verhuur of volledige evenementorganisatie."
             />
             <div className="grid gap-8 md:grid-cols-3">
               {[
@@ -285,7 +285,7 @@ export function AboutPage() {
                 },
                 {
                   title: "Veel mogelijkheden",
-                  text: "Tenten, meubilair, catering, muziek, aankleding en kinderentertainment staan in het bestaande dienstenoverzicht.",
+                  text: "Straattheater, ontvangstacts, karaktervolle typetjes en thema-acts geven jouw evenement een eigen sfeer.",
                 },
               ].map((x) => (
                 <div key={x.title} className="border-t-2 border-gold pt-5">
@@ -301,7 +301,7 @@ export function AboutPage() {
             <h2 className="text-3xl font-bold text-primary">Ontdek wat bij jouw feest past</h2>
             <p className="mt-5 text-muted-foreground">
               Laat je inspireren door voorbeelden van sfeeracts, ontdek de entertainmentcategorieën
-              en bekijk alle negen bestaande evenementcategorieën.
+              en ontdek wat bij jouw gelegenheid past.
             </p>
             <Button variant="brand" size="xl" className="mt-6" asChild>
               <Link to="/diensten">
@@ -341,8 +341,8 @@ export function ContactPage() {
             <h2 className="text-3xl font-bold text-primary">Een gerichte entertainmentaanvraag</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               Kies een act of categorie en geef je naam, e-mailadres, het evenement, de datum en
-              plaats door. Een telefoonnummer en aanvullende wensen zijn optioneel. Voor meer
-              onderdelen blijft het uitgebreide formulier beschikbaar.
+              plaats door. Een telefoonnummer en aanvullende wensen zijn optioneel. Wil je jouw
+              entertainmentwensen uitgebreider toelichten? Gebruik dan de vijf stappen.
             </p>
             <RequestButton className="mt-8" />
             {siteConfig.contact.phoneVerified && (

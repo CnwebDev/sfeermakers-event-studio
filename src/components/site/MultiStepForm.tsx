@@ -58,7 +58,7 @@ export const emptyForm = (): FormState => ({
   contactPref: "",
 });
 
-export const STEP_LABELS = ["Evenement", "Diensten", "Details", "Budget", "Contact"];
+export const STEP_LABELS = ["Evenement", "Entertainment", "Details", "Budget", "Contact"];
 
 export function validateStep(step: number, s: FormState): Errs {
   const e: Errs = {};
@@ -290,7 +290,7 @@ export function MultiStepForm({
       step: 0,
     },
     {
-      label: "Gewenste diensten",
+      label: "Gewenst entertainment",
       value: s.unsure
         ? "Ik weet het nog niet, denk met mij mee" +
           (s.services.length ? ` · ${labelOf(SERVICES_NEEDED, s.services)}` : "")
@@ -319,12 +319,12 @@ export function MultiStepForm({
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <p className="eyebrow text-violet">Vrijblijvend aanvragen</p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-primary sm:text-5xl">
-            {compact ? "Vraag vrijblijvend een sfeeract aan" : "Stel jouw evenement samen"}
+            {compact ? "Vraag vrijblijvend een sfeeract aan" : "Stel jouw entertainment samen"}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             {compact
               ? "Vertel ons welke act je zoekt, waar je evenement plaatsvindt en wanneer. Wij denken met je mee over de mogelijkheden."
-              : "Kies de onderdelen die bij jouw feest passen. Van entertainment tot extra feestvoorzieningen."}
+              : "Vertel welke sfeeracts en interactie bij jouw feest passen. We stemmen het entertainment persoonlijk op maat af."}
           </p>
         </div>
 
@@ -458,7 +458,7 @@ export function MultiStepForm({
                           className="text-2xl font-bold text-primary sm:text-3xl"
                           style={{ fontFamily: "var(--font-display)" }}
                         >
-                          Wat mogen we voor je verzorgen?
+                          Welk entertainment spreekt je aan?
                         </legend>
                         <p className="mt-2 text-muted-foreground">
                           Kies alles wat je aanspreekt. Je mag deze stap ook overslaan.

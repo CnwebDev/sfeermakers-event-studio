@@ -35,7 +35,7 @@ describe("two existing request routes", () => {
     fireEvent.change(screen.getByLabelText("Type evenement *"), {
       target: { value: "bedrijfsfeest" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Stel jouw evenement samen" }));
+    fireEvent.click(screen.getByRole("button", { name: "Stel jouw entertainment samen" }));
     expect(screen.getByRole("checkbox", { name: "Bedrijfsfeest" })).toHaveAttribute(
       "aria-checked",
       "true",
@@ -55,15 +55,15 @@ describe("approved homepage and act presentation", () => {
       homepageActCategories.length,
     );
   });
-  it("keeps all nine event categories without partner photography on the homepage cards", () => {
-    expect(CATEGORIES).toHaveLength(9);
+  it("keeps eight entertainment occasion categories without partner photography on the homepage cards", () => {
+    expect(CATEGORIES).toHaveLength(8);
     expect(CATEGORIES.every((category) => category.imageSource === undefined)).toBe(true);
     expect(CATEGORIES.find((c) => c.title === "Kinderclown")?.image).not.toBe(
       findAct("ballonnenclown")?.images[0]?.url,
     );
   });
-  it("keeps the magician, foodtruck and bouncy castle images separate from partner acts", () => {
-    for (const title of ["Goochelaar op een kinderfeest", "Foodtruck-events", "Springkussens"]) {
+  it("keeps the magician and foodtruck occasion images separate from partner acts", () => {
+    for (const title of ["Goochelaar op een kinderfeest", "Foodtruck-events"]) {
       const category = CATEGORIES.find((c) => c.title === title);
       expect(category).toBeDefined();
       expect(category?.imageSource).toBeUndefined();
