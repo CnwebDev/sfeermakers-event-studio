@@ -16,7 +16,7 @@ export const Route = createFileRoute("/diensten")({
     pageHead(
       "/diensten",
       "Sfeeracts, straattheater & entertainment | De Sfeermakers",
-      "Ontdek straattheater, ontvangstacts, thema-entertainment, persoonlijke sfeeracts en bestaande feestdiensten. Vanuit Zwolle, door heel Nederland.",
+      "Sfeeracts, typetjes en feestmogelijkheden op maat. Laat je inspireren door voorbeelden en ontdek samen met De Sfeermakers de juiste sfeer voor jouw evenement.",
     ),
   component: Diensten,
 });
@@ -35,9 +35,10 @@ function Diensten() {
               Sfeeracts en feestmogelijkheden
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Bijzondere sfeeracts en persoonlijk entertainment voor jong en oud. Voor
-              particulieren, bedrijven en publieksactiviteiten. Vanuit ons hoofdkantoor in Zwolle
-              werken we door heel Nederland.
+              Ieder feest is anders. Daarom stemmen we sfeeracts en feestmogelijkheden persoonlijk
+              op maat af. De voorbeelden geven inspiratie; jouw gasten, ideeën en wensen bepalen
+              de richting. Samen komen we tot een invulling die bij jouw evenement past,
+              overal in Nederland.
             </p>
           </div>
           <h2 className="mb-8 text-3xl font-bold text-primary">Sfeeracts en entertainment</h2>

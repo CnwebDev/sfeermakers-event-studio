@@ -1,5 +1,6 @@
 
 # Vervolgpunten sfeer, theater en maatwerk
+- [x] Maatwerk direct benadrukken op acts-, typetjes-, categorie- en beeldpagina’s; voorbeelden duidelijk als inspiratie presenteren en controleren.
 - [x] Gezellige tuinfeestfoto terugzetten; H1 en hero richten op sfeer en persoonlijke begeleiding.
 - [x] Stephan minder dominant maken; AI-sfeerbeelden en een theatrale, zakelijke presentatie versterken.
 - [x] Steltenacts als onderdeel en aanvraagkeuze volledig verwijderen; gekoppelde routes en metadata bijwerken.

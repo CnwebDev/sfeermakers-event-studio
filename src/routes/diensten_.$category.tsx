@@ -15,7 +15,7 @@ export const Route = createFileRoute("/diensten_/$category")({
       ? pageHead(
           `/diensten/${c.slug}`,
           `${c.title} | De Sfeermakers`,
-          `${c.intro} Vanuit Zwolle, door heel Nederland.`,
+          `${c.intro} Laat je inspireren: samen stemmen we de invulling op maat af op jouw evenement.`,
           { service: c.name, image: actShareImages[c.featured] },
         )
       : {

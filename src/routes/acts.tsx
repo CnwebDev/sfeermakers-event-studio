@@ -18,7 +18,7 @@ export const Route = createFileRoute("/acts")({
     pageHead(
       "/acts",
       "Sfeeracts en entertainment boeken | De Sfeermakers",
-      "Ontdek straattheater, ontvangstacts, thema-entertainment en persoonlijke sfeeracts voor particuliere en zakelijke evenementen. Vanuit Zwolle, door heel Nederland.",
+      "Ontdek sfeeracts, straattheater en typetjes als inspiratie voor jouw evenement. Ieder feest is anders: samen stemmen we het entertainment persoonlijk op maat af.",
     ),
   component: ActsOverview,
 });
@@ -35,8 +35,9 @@ function ActsOverview() {
             Ontdek onze acts
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            Personages met karakter, bijzondere kostuums en echte ontmoetingen. Laat je inspireren
-            door deze voorbeelden of vraag een persoonlijk voorstel op maat.
+            <strong className="font-semibold text-primary">Ieder feest is anders. Daarom stemmen we alles persoonlijk op maat af.</strong>{" "}
+            De acts hieronder zijn voorbeelden ter inspiratie, geen vaste pakketten. Vertel ons
+            over jouw gasten, wensen en gelegenheid; samen komen we tot de juiste sfeer voor jouw evenement.
           </p>
           <nav aria-label="Actcategorieën" className="my-8 flex flex-wrap gap-2">
             <Button variant={!category ? "brand" : "soft"} asChild>

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/acts_/$slug")({
       ? pageHead(
           `/acts/${act.slug}`,
           `${act.name} aanvragen | De Sfeermakers`,
-          `${act.intro} Via Sfeermaker: vanuit Zwolle, door heel Nederland.`,
+          `${act.intro} Ter inspiratie voor jouw feest: samen stemmen we deze sfeeract persoonlijk op maat af.`,
           { service: act.name, image: actShareImages[act.slug] },
         )
       : {

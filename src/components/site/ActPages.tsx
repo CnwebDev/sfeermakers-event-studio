@@ -341,7 +341,7 @@ export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: 
         <SectionIntro
           eyebrow="Entertainment in actie"
           title={title}
-          intro="Bekijk twee echte voorbeelden uit ons actaanbod en ontdek hoe een personage sfeer en beleving toevoegt."
+          intro="Deze beelden van onze samenwerkingspartner laten acts en eerdere optredens zien, ter inspiratie voor jouw feest. Iedere aanvraag is anders: samen stemmen we het personage, de interactie en de sfeer af op jouw gasten en wensen."
         />
         <div className="grid gap-8 md:grid-cols-2">
           {acts
@@ -436,6 +436,12 @@ export function ActDetailPage({ act }: { act: Act }) {
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             {act.intro}
           </p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+            <strong className="font-semibold text-primary">Jouw feest, jouw invulling.</strong>{" "}
+            Dit personage geeft een indruk van de mogelijkheden, geen vast programma.
+            Iedere aanvraag is anders. We luisteren naar jouw ideeën en stemmen de act samen
+            op maat af op de gasten, gelegenheid en sfeer die jij voor ogen hebt.
+          </p>
           <div className="my-8 flex flex-wrap gap-3">
             <ActRequestButton act={act} label="Vraag deze act aan" />
             <ShareAct act={act} />
@@ -519,7 +525,7 @@ export function ActDetailPage({ act }: { act: Act }) {
         <section className="bg-night py-16 text-center text-night-foreground">
           <div className="mx-auto max-w-3xl px-4">
             <h2 className="text-3xl font-bold">{act.name} op jouw evenement?</h2>
-            <p className="mt-4">Vertel ons je plannen en bespreek de mogelijkheden.</p>
+            <p className="mt-4">Deel jouw ideeën. Samen maken we een persoonlijk voorstel dat bij jouw feest past.</p>
             <ActRequestButton act={act} label="Vraag deze act aan" className="mt-8" />
           </div>
         </section>
@@ -547,6 +553,12 @@ export function CategoryPage({ category }: { category: ActCategory }) {
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             {category.intro}
+          </p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+            <strong className="font-semibold text-primary">Geen feest is hetzelfde. Alles stemmen we persoonlijk op maat af.</strong>{" "}
+            De voorbeelden op deze pagina zijn ter inspiratie, niet om je keuze te beperken.
+            Vertel ons wat je wilt beleven; samen zoeken we het personage, de invulling en de sfeer
+            die bij jouw evenement passen.
           </p>
           <ActRequestButton category={category} className="mt-8" />
           <h2 className="mt-14 text-3xl font-bold text-primary">De mogelijkheden</h2>
