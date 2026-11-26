@@ -126,7 +126,7 @@ export function Header({ onCta, solid = false }: { onCta?: () => void; solid?: b
             </>
           ) : (
             <Button variant="gold" size="pill" asChild>
-              <Link to="/" hash="aanvraag" search={{ request: "act" }}>
+              <Link to="/" hash="aanvraag" search={{ request: "act", choice: "help" }}>
                 <span className="hidden sm:inline">Vraag entertainment aan</span>
                 <span className="sm:hidden">Aanvragen</span>
                 <ArrowRight className="hidden sm:block" />

@@ -463,13 +463,20 @@ export function MultiStepForm({
                         <p className="mt-2 text-muted-foreground">
                           Kies alles wat je aanspreekt. Je mag deze stap ook overslaan.
                         </p>
-                        <div className="mt-6">
+                        <div className="mt-6 grid gap-3 sm:grid-cols-2">
                           <FormOptionCard
                             compact
                             label="Ik weet het nog niet, denk met mij mee"
                             icon={Sparkles}
                             selected={s.unsure}
                             onToggle={() => set("unsure", !s.unsure)}
+                          />
+                          <FormOptionCard
+                            compact
+                            label="Verras me maar"
+                            icon={Sparkles}
+                            selected={choice === "surprise"}
+                            onToggle={() => setChoice(choice === "surprise" ? "" : "surprise")}
                           />
                         </div>
                         <div className="mt-3 grid gap-3 sm:grid-cols-3">

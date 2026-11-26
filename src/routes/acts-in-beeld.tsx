@@ -13,7 +13,7 @@ export const Route = createFileRoute("/acts-in-beeld")({
     pageHead(
       "/acts-in-beeld",
       "Acts in beeld: echte foto's en video's | De Sfeermakers",
-      "Bekijk echte foto's en video's van de geselecteerde Stephan Wüst-acts. Ontdek personages, kostuums en entertainment via Sfeermaker, landelijk vanuit Zwolle.",
+      "Bekijk echte foto's en video's van geselecteerde sfeeracts. Ontdek personages, kostuums en entertainment via Sfeermaker, landelijk vanuit Zwolle.",
     ),
   component: MediaPage,
 });
@@ -26,9 +26,8 @@ function MediaPage() {
           <p className="eyebrow text-violet">Echte personages, echte optredens</p>
           <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">Acts in beeld</h1>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            Bekijk kostuums en ontmoetingen met het publiek. Deze echte foto’s en video’s tonen de
-            geselecteerde acts van samenwerkingspartner Stephan Wüst. Welke act past bij jouw
-            evenement?
+            Bekijk kostuums en ontmoetingen met het publiek. Deze echte foto’s en video’s tonen
+            voorbeelden uit ons aanbod. Welke sfeer past bij jouw evenement?
           </p>
           {actCategories.map((c) => {
             const items = acts.filter((a) => a.category === c.slug);

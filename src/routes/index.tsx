@@ -8,7 +8,12 @@ import { Header } from "@/components/site/Header";
 import { Hero, HeroBenefits } from "@/components/site/Hero";
 import { CTASection, Footer, ProcessSteps, Services } from "@/components/site/Sections";
 import { MultiStepForm } from "@/components/site/MultiStepForm";
-import { AtmosphereActs, AudienceSection, ActsInAction } from "@/components/site/ActPages";
+import {
+  AtmosphereActs,
+  AudienceSection,
+  ActsInAction,
+  BusinessSpotlight,
+} from "@/components/site/ActPages";
 import { findAct, findActCategory } from "@/content/acts";
 
 export const Route = createFileRoute("/")({
@@ -21,6 +26,7 @@ export const Route = createFileRoute("/")({
     act?: string | undefined;
     category?: string | undefined;
     request?: "act" | "business" | "event" | undefined;
+    choice?: "help" | "surprise" | undefined;
   } => ({
     event:
       typeof search["event"] === "string" && EVENT_TYPES.some((e) => e.id === search["event"])
@@ -43,13 +49,17 @@ export const Route = createFileRoute("/")({
       search["request"] === "event"
         ? search["request"]
         : undefined,
+    choice:
+      search["choice"] === "help" || search["choice"] === "surprise"
+        ? search["choice"]
+        : undefined,
   }),
   staticData: { sitemap: siteIndexable },
   head: () =>
     pageHead(
       "/",
       "Sfeeracts & entertainment door heel Nederland | De Sfeermakers Zwolle",
-      "Bijzondere acts, straattheater, steltenacts en interactief entertainment voor particuliere en zakelijke evenementen. Vanuit Zwolle, door heel Nederland.",
+      "De juiste sfeer voor jouw evenement met theatrale acts, straattheater en interactief entertainment op maat. Persoonlijk advies, vanuit Zwolle door heel Nederland.",
     ),
   component: Index,
 });
@@ -71,7 +81,8 @@ function Index() {
       services: search.service ? [search.service] : [],
       notes: search.note ?? "",
       nonce: p.nonce + 1,
-      ...(search.request ? { request: search.request } : {}),
+      request: search.request ?? "event",
+      choice: search.choice ?? "",
       ...(search.act
         ? { choice: `act:${search.act}`, request: "act" as const }
         : search.category
@@ -79,14 +90,23 @@ function Index() {
           : {}),
     }));
     document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
-  }, [search.event, search.service, search.note, search.act, search.category, search.request]);
+  }, [
+    search.event,
+    search.service,
+    search.note,
+    search.act,
+    search.category,
+    search.request,
+    search.choice,
+  ]);
   const openForm = useCallback((events: string[] = []) => {
     setPreset((p) => ({
       events,
       services: [],
       notes: "",
       nonce: p.nonce + 1,
-      ...(events.length ? {} : { request: "act" as const }),
+      request: events.length ? "event" : "act",
+      choice: events.length ? "" : "help",
     }));
     document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
   }, []);
@@ -98,6 +118,7 @@ function Index() {
       notes: "",
       nonce: p.nonce + 1,
       request: "event",
+      choice: "",
     }));
     document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -107,6 +128,8 @@ function Index() {
       services: c.servicePreset ?? [],
       notes: c.notePreset ?? "",
       nonce: p.nonce + 1,
+      request: "event",
+      choice: "",
     }));
     document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -115,10 +138,11 @@ function Index() {
     <div className="min-h-screen">
       <Header onCta={cta} />
       <main>
-        <Hero onCta={eventCta} />
+        <Hero onCta={cta} />
         <HeroBenefits />
         <AtmosphereActs />
         <AudienceSection />
+        <BusinessSpotlight />
         <ActsInAction />
         <Services onSelect={selectCategory} onCta={eventCta} />
         <Reviews />

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/acts")({
     pageHead(
       "/acts",
       "Sfeeracts en entertainment boeken | De Sfeermakers",
-      "Ontdek straattheater, steltenacts, kinderentertainment en ontvangstacts van Stephan Wüst via Sfeermaker. Vanuit Zwolle, door heel Nederland.",
+      "Ontdek straattheater, ontvangstacts, thema-entertainment en persoonlijke sfeeracts voor particuliere en zakelijke evenementen. Vanuit Zwolle, door heel Nederland.",
     ),
   component: ActsOverview,
 });
@@ -35,8 +35,8 @@ function ActsOverview() {
             Ontdek onze acts
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            Personages met karakter, bijzondere kostuums en echte ontmoetingen. Bekijk de eerste
-            selectie acts van samenwerkingspartner Stephan Wüst.
+            Personages met karakter, bijzondere kostuums en echte ontmoetingen. Laat je inspireren
+            door deze voorbeelden of vraag een persoonlijk voorstel op maat.
           </p>
           <nav aria-label="Actcategorieën" className="my-8 flex flex-wrap gap-2">
             <Button variant={!category ? "brand" : "soft"} asChild>

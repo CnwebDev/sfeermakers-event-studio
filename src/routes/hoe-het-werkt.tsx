@@ -23,7 +23,7 @@ const steps = [
   {
     icon: Compass,
     title: "Ontdek de mogelijkheden",
-    text: "Bekijk straattheater, steltenacts, kinderentertainment en ontvangstacts. Ook de bestaande feestdiensten blijven beschikbaar. Kies een personage of laat ons meedenken.",
+    text: "Bekijk straattheater, thema-acts, ontvangstacts en andere sfeermogelijkheden. Kies een voorbeeld, laat ons meedenken of kies voor een verrassend voorstel op maat.",
   },
   {
     icon: ClipboardList,
@@ -83,7 +83,7 @@ function HoeHetWerkt() {
                 )}
                 {i === 1 && (
                   <Button variant="link" className="mt-4 h-auto p-0 text-violet" asChild>
-                    <Link to="/" hash="aanvraag">
+                    <Link to="/" hash="aanvraag" search={{ request: "event" }}>
                       Stel je aanvraag samen <ArrowRight />
                     </Link>
                   </Button>
@@ -109,7 +109,7 @@ function HoeHetWerkt() {
               Vertel ons jouw plannen. Klein of groot, we maken er samen iets gezelligs van.
             </p>
             <Button variant="gold" size="xl" className="mt-8" asChild>
-              <Link to="/" hash="aanvraag">
+              <Link to="/" hash="aanvraag" search={{ request: "event" }}>
                 Stel jouw evenement samen <ArrowRight />
               </Link>
             </Button>

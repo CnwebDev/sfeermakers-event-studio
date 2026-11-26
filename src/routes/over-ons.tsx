@@ -8,7 +8,7 @@ export const Route = createFileRoute("/over-ons")({
     pageHead(
       "/over-ons",
       "Over De Sfeermakers | Entertainment vanuit Zwolle",
-      "Sfeermaker brengt persoonlijke sfeeracts en entertainment naar jong en oud. Hoofdkantoor Zwolle, landelijk actief met onder meer samenwerkingspartner Stephan Wüst.",
+      "Sfeermaker brengt theatrale sfeeracts, persoonlijke aandacht en entertainment op maat naar jong en oud. Hoofdkantoor Zwolle, landelijk actief.",
     ),
   component: AboutPage,
 });

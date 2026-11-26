@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { acts, actCategories, catalogPaths, isRequestChoice } from "@/content/acts";
+import {
+  acts,
+  actCategories,
+  catalogPaths,
+  isRequestChoice,
+  requestChoiceLabel,
+} from "@/content/acts";
 import { siteConfig } from "@/lib/site-config";
 import { emptyRequest, validateRequest } from "@/lib/request";
 
@@ -8,14 +14,16 @@ describe("landelijke entertainmentregels", () => {
     expect(siteConfig.headquarters).toBe("Zwolle");
     expect(siteConfig.area).toBe("Nederland");
   });
-  it("publiceert precies de veertien geselecteerde partneracts", () => {
-    expect(acts).toHaveLength(14);
-    expect(new Set(acts.map((a) => a.slug)).size).toBe(14);
+  it("publiceert tien voorbeeldacts zonder steltenacts", () => {
+    expect(acts).toHaveLength(10);
+    expect(new Set(acts.map((a) => a.slug)).size).toBe(10);
+    expect(acts.some((a) => a.slug.includes("stelten"))).toBe(false);
     expect(acts.map((a) => a.name)).toContain("Fotograaf Freek Flits");
     expect(acts.map((a) => a.name)).toContain("Allesverkoper Kees Kniep");
   });
-  it("maakt zeven categorieën zonder onbevestigde zorgartiesten", () => {
-    expect(actCategories).toHaveLength(7);
+  it("maakt zes categorieën zonder steltenacts of onbevestigde zorgartiesten", () => {
+    expect(actCategories).toHaveLength(6);
+    expect(actCategories.some((c) => c.slug === "steltenacts")).toBe(false);
     expect(actCategories.some((c) => c.slug === "zorginstellingen")).toBe(true);
     expect(acts.filter((a) => a.category === "zorginstellingen")).toEqual([]);
   });
@@ -31,8 +39,11 @@ describe("landelijke entertainmentregels", () => {
   });
   it("valideert alleen bekende acts, categorieën en hulpkeuze", () => {
     expect(isRequestChoice("act:ballonnenclown")).toBe(true);
-    expect(isRequestChoice("category:steltenacts")).toBe(true);
+    expect(isRequestChoice("category:steltenacts")).toBe(false);
+    expect(isRequestChoice("act:steltenlakei")).toBe(false);
     expect(isRequestChoice("help")).toBe(true);
+    expect(isRequestChoice("surprise")).toBe(true);
+    expect(requestChoiceLabel("surprise")).toBe("Verras me maar");
     expect(isRequestChoice("act:verzonnen-act")).toBe(false);
   });
   it("vraagt naam, geldig e-mailadres, evenement en act; telefoon blijft optioneel", () => {
@@ -53,8 +64,9 @@ describe("landelijke entertainmentregels", () => {
     expect(validateRequest({ ...valid, choice: "act:onbekend" }).choice).toBeDefined();
   });
   it("levert een unieke sitemaproute voor alle categorieën en acts", () => {
-    expect(catalogPaths()).toHaveLength(21);
-    expect(new Set(catalogPaths()).size).toBe(21);
+    expect(catalogPaths()).toHaveLength(16);
+    expect(new Set(catalogPaths()).size).toBe(16);
+    expect(catalogPaths()).not.toContain("/diensten/steltenacts");
     expect(catalogPaths()).toContain("/acts/kerstfiets");
     expect(catalogPaths()).toContain("/diensten/straattheater");
   });

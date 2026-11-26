@@ -31,6 +31,6 @@ export function validateRequest(s: EntertainmentRequest) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim()))
     errors.email = "Vul een geldig e-mailadres in.";
   if (!EVENT_TYPES.some((e) => e.id === s.event)) errors.event = "Kies het type evenement.";
-  if (!isRequestChoice(s.choice)) errors.choice = "Kies een act, categorie of hulp bij het kiezen.";
+  if (!isRequestChoice(s.choice)) errors.choice = "Kies een act, categorie of laat ons meedenken.";
   return errors;
 }

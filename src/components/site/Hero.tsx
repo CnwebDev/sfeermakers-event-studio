@@ -1,8 +1,7 @@
 import { ArrowRight, HeartHandshake, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TentIcon } from "./brand-icons";
-import hero from "@/assets/acts/entertainment-hero.webp.asset.json";
-import mobileHero from "@/assets/acts/steltenlakei-0.webp.asset.json";
+import hero from "@/assets/garden-lights.jpg";
 import { Link } from "@tanstack/react-router";
 import { Bunting } from "./Decorations";
 import { PartyConfetti } from "./PartyConfetti";
@@ -19,17 +18,14 @@ export function Hero({ onCta }: { onCta: () => void }) {
       id="top"
       className="relative isolate flex min-h-[570px] items-end overflow-hidden bg-night text-night-foreground sm:min-h-[720px] sm:items-center"
     >
-      <picture className="absolute inset-0 -z-20">
-        <source media="(max-width: 639px)" srcSet={mobileHero.url} />
-        <img
-          src={hero.url}
-          alt="Echte sfeeracts van Stephan Wüst: butler, allesverkoper, steltenclown en magiër"
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-          className="h-full w-full object-cover object-center"
-        />
-      </picture>
+      <img
+        src={hero}
+        alt="Sfeerimpressie van een gezellig tuinfeest met warme lichtjes"
+        width={1024}
+        height={768}
+        fetchPriority="high"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center]"
+      />
       <div className="absolute inset-0 -z-10 bg-hero-overlay sm:bg-hero-side" />
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-40 bg-gradient-to-t from-night to-transparent sm:block" />
       <PartyConfetti />
@@ -41,13 +37,13 @@ export function Hero({ onCta }: { onCta: () => void }) {
             <span className="h-px w-8 bg-gold" /> De Sfeermakers Evenementen
           </p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">
-            Bijzondere sfeeracts.
+            De juiste sfeer voor
             <br />
-            <span className="text-gold-shine">Door heel Nederland.</span>
+            <span className="text-gold-shine">jouw evenement.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-night-foreground/85 sm:text-lg">
-            Straattheater en persoonlijk entertainment voor jong en oud. Vanuit Zwolle brengen we
-            karakter en plezier naar jouw feest of evenement.
+            Theatrale sfeeracts, verrassende ontmoetingen en entertainment dat bij jouw gasten
+            past. Laat je inspireren en ontvang persoonlijk advies voor een voorstel op maat.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button
@@ -57,11 +53,11 @@ export function Hero({ onCta }: { onCta: () => void }) {
               className="hero-primary-cta ring-2 ring-gold-soft/60 ring-offset-4 ring-offset-night"
             >
               <Link to="/acts">
-                Bekijk onze sfeeracts <ArrowRight />
+                Ontdek onze sfeeracts <ArrowRight />
               </Link>
             </Button>
             <Button variant="glass" size="xl" onClick={onCta}>
-              Stel jouw evenement samen <ArrowRight />
+              Vraag persoonlijk advies <ArrowRight />
             </Button>
           </div>
         </div>

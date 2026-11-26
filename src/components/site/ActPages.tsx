@@ -22,6 +22,7 @@ import {
   homepageActCategories,
   relatedActs,
   findAct,
+  findActCategory,
   nationwide,
   requestChoiceLabel,
   type Act,
@@ -32,28 +33,40 @@ import { Footer, SectionIntro } from "./Sections";
 import { CompactRequestForm } from "./CompactRequestForm";
 import { emptyRequest } from "@/lib/request";
 import { siteOrigin } from "@/lib/site-config";
+import theatricalWelcome from "@/assets/theatrical-welcome.jpg";
+import theatricalStreet from "@/assets/theatrical-street.jpg";
+import theatricalBusiness from "@/assets/theatrical-business.jpg";
+import theatricalSurprise from "@/assets/theatrical-surprise.jpg";
+import kidsParty from "@/assets/kids-party.jpg";
 
 export function ActRequestButton({
   act,
   category,
   label = "Vraag vrijblijvend entertainment aan",
   className = "",
+  surprise = false,
 }: {
   act?: Act | undefined;
   category?: ActCategory | undefined;
   label?: string;
   className?: string;
+  surprise?: boolean;
 }) {
   return (
     <Button variant="gold" size="xl" className={className} asChild>
       <Link
         to="/"
         hash="aanvraag"
-        search={{ act: act?.slug, category: category?.slug, request: "act" }}
+        search={{
+          ...(act ? { act: act.slug } : {}),
+          ...(category ? { category: category.slug } : {}),
+          ...(!act && !category ? { choice: surprise ? ("surprise" as const) : ("help" as const) } : {}),
+          request: "act",
+        }}
         onClick={() =>
           window.__lovableEvents?.track?.("project.act_request_clicked", {
-            selection: act?.slug ?? category?.slug ?? "help",
-            kind: act ? "act" : category ? "category" : "help",
+            selection: act?.slug ?? category?.slug ?? (surprise ? "surprise" : "help"),
+            kind: act ? "act" : category ? "category" : surprise ? "surprise" : "help",
           })
         }
       >
@@ -111,13 +124,38 @@ export function ActCard({ act }: { act: Act }) {
   );
 }
 
+const homepageCategoryImages: Record<string, { url: string; alt: string }> = {
+  straattheater: {
+    url: theatricalStreet,
+    alt: "Sfeerimpressie van interactief straattheater op een Nederlandse markt",
+  },
+  kinderentertainment: {
+    url: kidsParty,
+    alt: "Sfeerimpressie van een vrolijk kinderfeest in de tuin",
+  },
+  bedrijfsentertainment: {
+    url: theatricalBusiness,
+    alt: "Sfeerimpressie van een theatrale act tijdens een informele bedrijfsborrel",
+  },
+  seizoensacts: {
+    url: theatricalSurprise,
+    alt: "Sfeerimpressie van een theatraal themamoment met paarse gordijnen",
+  },
+  zorginstellingen: {
+    url: theatricalWelcome,
+    alt: "Sfeerimpressie van een persoonlijke theatrale ontmoeting tussen gasten",
+  },
+};
+
 export function CategoryCards({ homepage = false }: { homepage?: boolean }) {
   const categories = homepage ? homepageActCategories : actCategories;
   const entries = categories.map((c) => ({ category: c, title: c.name, featured: c.featured }));
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {entries.map(({ category, title, featured }) => {
-        const image = findAct(featured)?.images[0];
+        const image = homepage
+          ? homepageCategoryImages[category.slug]
+          : findAct(featured)?.images[0];
         return (
           <Link
             key={title}
@@ -133,7 +171,7 @@ export function CategoryCards({ homepage = false }: { homepage?: boolean }) {
                   width={800}
                   height={600}
                   loading="lazy"
-                  className="h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                  className={`h-full w-full ${homepage ? "object-cover" : "object-contain"} transition-transform duration-500 motion-safe:group-hover:scale-[1.03]`}
                 />
               ) : (
                 <div className="grid h-full place-items-center bg-accent text-primary">
@@ -162,20 +200,49 @@ export function AtmosphereActs() {
     <section id="sfeeracts" className="bg-cream py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionIntro
-          eyebrow="Personages met karakter"
-          title="Ontdek onze sfeeracts"
-          intro="Humor, verwondering en echte ontmoetingen. Entertainment voor jong en oud, voor particuliere én zakelijke evenementen."
+          eyebrow="Theater dat mensen verbindt"
+          title="Ontdek sfeeracts en mogelijkheden"
+          intro="Van een theatrale ontvangst tot humor tussen het publiek. Laat je inspireren door deze illustratieve sfeerbeelden en ontdek voorbeelden uit ons aanbod."
         />
         <CategoryCards homepage />
+        <div className="mt-8 grid overflow-hidden rounded-3xl bg-night text-night-foreground shadow-soft lg:grid-cols-2">
+          <div className="relative min-h-64">
+            <img
+              src={theatricalSurprise}
+              alt="Sfeerimpressie van paarse theatergordijnen die opengaan voor een feestelijke verrassing"
+              width={1536}
+              height={1024}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent lg:bg-gradient-to-r" />
+          </div>
+          <div className="flex flex-col items-start justify-center p-7 sm:p-10">
+            <p className="eyebrow text-gold">Persoonlijk en op maat</p>
+            <h3 className="mt-3 text-3xl font-extrabold">Nog geen act gekozen? Verras me maar.</h3>
+            <p className="mt-4 leading-relaxed text-night-foreground/80">
+              Vertel ons wie er komen, waar je viert en welke sfeer je zoekt. Wij denken mee over
+              een verrassende act of een theatrale invulling die bij jouw evenement past.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ActRequestButton surprise label="Verras me maar" />
+              <Button variant="glass" size="xl" asChild>
+                <Link to="/diensten/$category" params={{ category: "op-maat" }}>
+                  Ontdek maatwerk <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Button variant="brand" size="xl" asChild>
             <Link to="/acts">
-              Bekijk alle acts <ArrowRight />
+              Bekijk voorbeelden van acts <ArrowRight />
             </Link>
           </Button>
           <Button variant="link" size="xl" asChild>
-            <Link to="/" hash="aanvraag" search={{ request: "act" }}>
-              Help mij de juiste act kiezen <ArrowRight />
+            <Link to="/" hash="aanvraag" search={{ request: "act", choice: "help" }}>
+              Vraag persoonlijk advies <ArrowRight />
             </Link>
           </Button>
         </div>
@@ -193,13 +260,13 @@ const audiences = [
   },
   {
     name: "Bedrijfsfeesten en personeel",
-    text: "Butler Piet Positief, Ober Stuntel of Freek Flits als komische ontvangst.",
+    text: "Een theatrale ontvangst, een komisch typetje of een verrassend moment voor je gasten.",
     category: "bedrijfsentertainment",
     icon: Building2,
   },
   {
     name: "Festivals, braderieën en winkelcentra",
-    text: "Kees Kniep en Gladde Gerrit maken contact tussen het publiek.",
+    text: "Theatrale typetjes maken contact en brengen het publiek in de juiste stemming.",
     category: "straattheater",
     icon: Store,
   },
@@ -211,8 +278,8 @@ const audiences = [
   },
   {
     name: "Gemeenten en publieksactiviteiten",
-    text: "Steltenpersonages of straattheater als aanvulling op een publieksactiviteit.",
-    category: "steltenacts",
+    text: "Een karaktervol typetje of thema-act als aanvulling op een publieksactiviteit.",
+    category: "straattheater",
     icon: Landmark,
   },
   {
@@ -268,6 +335,55 @@ export function AudienceSection() {
   );
 }
 
+export function BusinessSpotlight() {
+  return (
+    <section className="bg-night py-16 text-night-foreground sm:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <div className="relative min-h-72 overflow-hidden rounded-3xl">
+          <img
+            src={theatricalBusiness}
+            alt="Sfeerimpressie van een theatrale ontvangst tijdens een informele zakelijke borrel"
+            width={1536}
+            height={1024}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <span className="absolute bottom-3 left-3 rounded-full bg-night/80 px-3 py-1 text-xs text-night-foreground">
+            Sfeerimpressie
+          </span>
+        </div>
+        <div>
+          <p className="eyebrow text-gold">Zakelijk met karakter</p>
+          <h2 className="mt-3 text-3xl font-extrabold sm:text-5xl">
+            Entertainment dat jouw gasten samenbrengt
+          </h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-night-foreground/80">
+            Voor een bedrijfsfeest, personeelsborrel, open dag of zakelijk programma. Kies een
+            voorbeeldact of laat Sfeermaker een theatrale invulling op maat voorstellen.
+          </p>
+          <ul className="mt-6 space-y-3 text-night-foreground/85">
+            {["Eén persoonlijk aanspreekpunt", "Afgestemd op gasten en gewenste sfeer", "Entertainment als aanvulling op jouw programma"].map(
+              (item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <Check className="h-5 w-5 shrink-0 text-gold" /> {item}
+                </li>
+              ),
+            )}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <ActRequestButton category={findActCategory("bedrijfsentertainment")} label="Vraag zakelijk advies" />
+            <Button variant="glass" size="xl" asChild>
+              <Link to="/zakelijk-samenwerken">
+                Zakelijk samenwerken <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ActVideo({ act }: { act: Act }) {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -306,9 +422,7 @@ export function ActVideo({ act }: { act: Act }) {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[90svh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-lg">
           <DialogTitle>{act.name} in actie</DialogTitle>
-          <DialogDescription>
-            Entertainment van samenwerkingspartner Stephan Wüst.
-          </DialogDescription>
+          <DialogDescription>Een echt voorbeeld uit het actaanbod van Sfeermaker.</DialogDescription>
           {open &&
             (failed ? (
               <div className="rounded-lg bg-muted p-6">
@@ -373,7 +487,7 @@ export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: 
         <SectionIntro
           eyebrow="Entertainment in actie"
           title={title}
-          intro="Bekijk echte optredens van Stephan Wüst, samenwerkingspartner van Sfeermaker."
+          intro="Bekijk twee echte voorbeelden uit ons actaanbod en ontdek hoe een personage sfeer en beleving toevoegt."
         />
         <div className="grid gap-8 md:grid-cols-2">
           {acts
@@ -563,10 +677,7 @@ export function ActDetailPage({ act }: { act: Act }) {
 
 export function CategoryPage({ category }: { category: ActCategory }) {
   const selected = acts.filter(
-    (a) =>
-      a.category === category.slug ||
-      category.slug === "op-maat" ||
-      (category.slug === "seizoensacts" && a.slug === "steltenmagier"),
+    (a) => a.category === category.slug || category.slug === "op-maat",
   );
   return (
     <>
@@ -706,18 +817,18 @@ export function BusinessPage() {
               {[
                 {
                   title: "Bedrijven en personeelsverenigingen",
-                  text: "Piet Positief bij de ontvangst, Ober Stuntel tussen tafelgezelschappen of Freek Flits voor een vrolijk fotomoment.",
+                  text: "Een theatrale ontvangst, een komisch typetje of een vrolijk fotomoment, afgestemd op jouw gasten.",
                   category: "bedrijfsentertainment",
                 },
                 {
                   title: "Winkelcentra en gemeenten",
-                  text: "Interactieve typetjes zoals Kees Kniep en Gladde Gerrit tussen winkelend publiek of bezoekers van een markt.",
+                  text: "Interactieve typetjes tussen winkelend publiek of bezoekers van een markt, passend bij de gewenste sfeer.",
                   category: "straattheater",
                 },
                 {
                   title: "Festivals en eventbureaus",
-                  text: "Mobiel straattheater en opvallende steltenpersonages als aanvulling op jouw programma.",
-                  category: "steltenacts",
+                  text: "Mobiel straattheater en karaktervolle typetjes als aanvulling op jouw programma.",
+                  category: "straattheater",
                 },
               ].map((item) => (
                 <div key={item.title}>

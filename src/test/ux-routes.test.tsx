@@ -12,6 +12,18 @@ describe("two existing request routes", () => {
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
   });
 
+  it("offers Verras me maar in the full event flow", () => {
+    render(<MultiStepForm preset={{ events: [], nonce: 1, request: "event" }} />);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Bedrijfsfeest" }));
+    fireEvent.click(screen.getByRole("button", { name: "Volgende stap" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Verras me maar" }));
+    expect(screen.getByRole("checkbox", { name: "Verras me maar" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    expect(screen.getByLabelText("Specifieke act of categorie")).toHaveValue("surprise");
+  });
+
   it("preselects the requested act and transfers entered values between modes", () => {
     render(
       <MultiStepForm
@@ -38,17 +50,16 @@ describe("approved homepage and act presentation", () => {
   it("presents business entertainment once and includes care institutions", () => {
     expect(homepageActCategories.filter((c) => c.slug === "bedrijfsentertainment")).toHaveLength(1);
     expect(homepageActCategories.some((c) => c.slug === "zorginstellingen")).toBe(true);
+    expect(homepageActCategories.some((c) => c.slug === "steltenacts")).toBe(false);
     expect(new Set(homepageActCategories.map((c) => c.slug)).size).toBe(
       homepageActCategories.length,
     );
   });
-  it("keeps all nine event categories and uses the authentic Ballonnenclown", () => {
+  it("keeps all nine event categories without partner photography on the homepage cards", () => {
     expect(CATEGORIES).toHaveLength(9);
-    expect(CATEGORIES.find((c) => c.title === "Kinderclown")?.image).toBe(
+    expect(CATEGORIES.every((category) => category.imageSource === undefined)).toBe(true);
+    expect(CATEGORIES.find((c) => c.title === "Kinderclown")?.image).not.toBe(
       findAct("ballonnenclown")?.images[0]?.url,
-    );
-    expect(CATEGORIES.find((c) => c.title === "Kinderclown")?.imageSource).toBe(
-      "https://www.stephanwust.nl/wp-content/uploads/2023/03/Ballonnenclown-3.jpg",
     );
   });
   it("keeps the magician, foodtruck and bouncy castle images separate from partner acts", () => {

@@ -5,11 +5,6 @@ import butler_piet_positief_0 from "@/assets/acts/butler-piet-positief-0.webp.as
 import ober_stuntel_0 from "@/assets/acts/ober-stuntel-0.webp.asset.json";
 import freek_flits_0 from "@/assets/acts/freek-flits-0.webp.asset.json";
 import freek_flits_photo from "@/assets/acts/freek-flits-photo.webp.asset.json";
-import steltenballonnenclown_0 from "@/assets/acts/steltenballonnenclown-0.webp.asset.json";
-import steltenballonnenclown_1 from "@/assets/acts/steltenballonnenclown-1.webp.asset.json";
-import steltenmagier_0 from "@/assets/acts/steltenmagier-0.webp.asset.json";
-import steltenmagier_1 from "@/assets/acts/steltenmagier-1.webp.asset.json";
-import steltenlakei_0 from "@/assets/acts/steltenlakei-0.webp.asset.json";
 import ballonnenclown_0 from "@/assets/acts/ballonnenclown-0.webp.asset.json";
 import piraat_0 from "@/assets/acts/piraat-0.webp.asset.json";
 import lopende_kerstboom_0 from "@/assets/acts/lopende-kerstboom-0.webp.asset.json";
@@ -18,10 +13,8 @@ import lopende_kerstboom_2 from "@/assets/acts/lopende-kerstboom-2.webp.asset.js
 import kerstfiets_0 from "@/assets/acts/kerstfiets-0.webp.asset.json";
 import kerstfiets_1 from "@/assets/acts/kerstfiets-1.webp.asset.json";
 import kerstfiets_2 from "@/assets/acts/kerstfiets-2.webp.asset.json";
-import kerstman_op_stelten_0 from "@/assets/acts/kerstman-op-stelten-0.webp.asset.json";
 import freekVideo from "@/assets/acts/freek-flits.mp4.asset.json";
 import clochardVideo from "@/assets/acts/clochard.mp4.asset.json";
-import entertainmentHero from "@/assets/acts/entertainment-hero.webp.asset.json";
 
 export type ActImage = { url: string; alt: string; source: string };
 export type Act = {
@@ -43,9 +36,9 @@ export type ActCategory = {
   featured: string;
   context: string;
 };
-export const actHero = entertainmentHero.url;
 export const nationwide = "Vanuit Zwolle, door heel Nederland";
 export const helpChoice = "help";
+export const surpriseChoice = "surprise";
 export const acts: Act[] = [
   {
     slug: "allesverkoper-kees-kniep",
@@ -189,74 +182,6 @@ export const acts: Act[] = [
     },
   },
   {
-    slug: "steltenballonnenclown",
-    name: "Steltenballonnenclown",
-    category: "steltenacts",
-    intro: "Ballonfiguren, humor en een opvallende verschijning hoog boven het publiek.",
-    description:
-      "Deze clown combineert de uitstraling van stelten met het plezier van ballonkunst. Hij zoekt contact met kinderen en andere bezoekers, waardoor ook mensen om de act heen meegenieten. Bespreek de ruimte, het publiek en de locatie bij je aanvraag.",
-    events: ["Festivals en braderieën", "Winkelcentra en publieksdagen", "Familie-evenementen"],
-    source: "https://www.stephanwust.nl/stelten-acts/",
-    images: [
-      {
-        url: steltenballonnenclown_0.url,
-        alt: "Steltenballonnenclown van Stephan Wüst, kostuum en personage",
-        source:
-          "https://www.stephanwust.nl/wp-content/uploads/2023/02/Stelten-Ballonnenclown-2-1-1024x1534.jpg",
-      },
-      {
-        url: steltenballonnenclown_1.url,
-        alt: "Steltenballonnenclown van Stephan Wüst, kostuum en personage – foto 2",
-        source:
-          "https://www.stephanwust.nl/wp-content/uploads/2023/02/Stelten-ballonnenclown-1-1-1024x1534.jpg",
-      },
-    ],
-  },
-  {
-    slug: "steltenmagier",
-    name: "Steltenmagiër",
-    category: "steltenacts",
-    intro: "Een mysterieuze verschijning die direct sfeer geeft aan een thematisch evenement.",
-    description:
-      "Met zijn kostuum en karakter brengt de magiër een spannend accent tussen het publiek. Zijn uitstraling sluit aan op griezelige en historische thema’s. Geef de leeftijd van de bezoekers en de gewenste sfeer door, zodat we de invulling kunnen bespreken.",
-    events: [
-      "Halloween-evenementen",
-      "Historische themafeesten",
-      "Festivals met een mysterieus thema",
-    ],
-    source: "https://www.stephanwust.nl/stelten-acts/",
-    images: [
-      {
-        url: steltenmagier_0.url,
-        alt: "Steltenmagiër van Stephan Wüst, kostuum en personage",
-        source: "https://www.stephanwust.nl/wp-content/uploads/2023/02/Stelten-Magier-1-1.jpg",
-      },
-      {
-        url: steltenmagier_1.url,
-        alt: "Steltenmagiër van Stephan Wüst, kostuum en personage – foto 2",
-        source: "https://www.stephanwust.nl/wp-content/uploads/2023/02/Magier-2-1.jpg",
-      },
-    ],
-  },
-  {
-    slug: "steltenlakei",
-    name: "Steltenlakei",
-    category: "steltenacts",
-    intro: "Een statige verschijning op stelten, met ruimte voor een onverwachte knipoog.",
-    description:
-      "De lakei geeft een ontvangst of evenement een historisch karakter. Zijn opvallende kostuum en hoogte trekken de aandacht, terwijl het contact met bezoekers de humor toevoegt. Een bijzondere entreeact of mobiele aanvulling op een themadag.",
-    events: ["Historische evenementen", "Bijzondere ontvangsten", "Themafeesten en publieksdagen"],
-    source: "https://www.stephanwust.nl/stelten-acts/",
-    images: [
-      {
-        url: steltenlakei_0.url,
-        alt: "Steltenlakei van Stephan Wüst, kostuum en personage",
-        source:
-          "https://www.stephanwust.nl/wp-content/uploads/2023/02/Stelten-Lakei-1-1024x1707.jpg",
-      },
-    ],
-  },
-  {
     slug: "ballonnenclown",
     name: "Ballonnenclown",
     category: "kinderentertainment",
@@ -355,25 +280,6 @@ export const acts: Act[] = [
       },
     ],
   },
-  {
-    slug: "kerstman-op-stelten",
-    name: "Kerstman op stelten",
-    category: "seizoensacts",
-    intro:
-      "Een herkenbare kerstfiguur die boven de bezoekers uitsteekt en voor feestelijke ontmoetingen zorgt.",
-    description:
-      "De kerstman op stelten voegt een opvallend personage toe aan de kerstsfeer. Zijn verschijning is zichtbaar tussen het publiek en nodigt uit tot contact. Bespreek het terrein, het publiek en de gewenste invulling bij je aanvraag.",
-    events: ["Kerstmarkten", "Winkelcentra", "Feestelijke winterevenementen"],
-    source: "https://www.stephanwust.nl/kerstacts/",
-    images: [
-      {
-        url: kerstman_op_stelten_0.url,
-        alt: "Kerstman op stelten van Stephan Wüst, kostuum en personage",
-        source:
-          "https://www.stephanwust.nl/wp-content/uploads/2023/02/Kerstman-en-vrouw-op-stelten-1024x1365.jpg",
-      },
-    ],
-  },
 ];
 export const actCategories: ActCategory[] = [
   {
@@ -385,16 +291,6 @@ export const actCategories: ActCategory[] = [
     featured: "allesverkoper-kees-kniep",
     context:
       "Een ontmoeting hoeft niet lang te duren om bij te blijven. Onze typetjes reageren op bezoekers en geven een markt, plein of evenement een eigen verhaal. Bespreek de sfeer, looproutes en doelgroep; zo zoeken we een karakter dat aansluit.",
-  },
-  {
-    slug: "steltenacts",
-    name: "Steltenacts",
-    title: "Steltenact boeken",
-    intro:
-      "Opvallende personages die boven het publiek uitsteken, met kostuums en persoonlijk contact.",
-    featured: "steltenlakei",
-    context:
-      "Een steltenact voegt hoogte en karakter toe zonder een groot podium centraal te zetten. Van een statige lakei tot een mysterieuze magiër: de uitstraling sluit aan op het thema. Vermeld de ondergrond, doorgangen en beschikbare ruimte bij je aanvraag.",
   },
   {
     slug: "kinderentertainment",
@@ -423,7 +319,7 @@ export const actCategories: ActCategory[] = [
       "Karaktervolle acts voor kerst en thema-evenementen; voor andere seizoenen bespreken we je wensen.",
     featured: "lopende-kerstboom",
     context:
-      "De eerste selectie bevat drie echte kerstacts en een steltenmagiër voor mysterieuze thema’s. Zoek je entertainment voor Pasen, Halloween of een eigen thema? Leg je idee aan ons voor; een passend voorstel wordt afgestemd, niet vooraf beloofd.",
+      "De voorbeelden bevatten twee echte kerstacts. Zoek je entertainment voor Pasen, Halloween of een eigen thema? Leg je idee aan ons voor; we denken mee over een passend voorstel zonder mogelijkheden vooraf te beloven.",
   },
   {
     slug: "zorginstellingen",
@@ -449,14 +345,17 @@ export const findActCategory = (slug: string | undefined) =>
   actCategories.find((c) => c.slug === slug);
 export const isRequestChoice = (choice: string) =>
   choice === helpChoice ||
+  choice === surpriseChoice ||
   acts.some((a) => choice === `act:${a.slug}`) ||
   actCategories.some((c) => choice === `category:${c.slug}`);
 export const requestChoiceLabel = (choice: string) =>
   choice === helpChoice
     ? "Help mij de juiste act kiezen"
-    : choice.startsWith("act:")
-      ? (findAct(choice.slice(4))?.name ?? "")
-      : (findActCategory(choice.slice(9))?.name ?? "");
+    : choice === surpriseChoice
+      ? "Verras me maar"
+      : choice.startsWith("act:")
+        ? (findAct(choice.slice(4))?.name ?? "")
+        : (findActCategory(choice.slice(9))?.name ?? "");
 export const catalogPaths = () => [
   ...actCategories.map((c) => `/diensten/${c.slug}`),
   ...acts.map((a) => `/acts/${a.slug}`),

@@ -28,8 +28,9 @@ export function RequestChoiceSelect({
       onChange={(e) => onChange(e.target.value)}
       aria-invalid={invalid}
     >
-      <option value="">Kies een act of categorie</option>
+      <option value="">Kies een act, categorie of persoonlijke hulp</option>
       <option value="help">Help mij de juiste act kiezen</option>
+      <option value="surprise">Verras me maar</option>
       <optgroup label="Categorieën">
         {actCategories.map((c) => (
           <option key={c.slug} value={`category:${c.slug}`}>

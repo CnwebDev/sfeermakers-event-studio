@@ -271,7 +271,7 @@ export function AboutPage() {
             <SectionIntro
               eyebrow="Aangenaam"
               title="Alles begint met jouw idee"
-              intro="De Sfeermakers brengt sfeer en beleving naar particuliere en zakelijke evenementen. Van straattheater en steltenacts tot kinderentertainment en ontvangstacts. Entertainment staat centraal: we zijn niet automatisch de volledige organisator van jouw evenement."
+              intro="De Sfeermakers brengt sfeer en beleving naar particuliere en zakelijke evenementen. Van straattheater en thema-acts tot ontvangstacts en persoonlijk maatwerk. Entertainment staat centraal: we zijn niet automatisch de volledige organisator van jouw evenement."
             />
             <div className="grid gap-8 md:grid-cols-3">
               {[
@@ -300,8 +300,8 @@ export function AboutPage() {
           <div className="mx-auto max-w-4xl px-4 text-center">
             <h2 className="text-3xl font-bold text-primary">Ontdek wat bij jouw feest past</h2>
             <p className="mt-5 text-muted-foreground">
-              Ontdek de sfeeracts van samenwerkingspartner Stephan Wüst, de nieuwe
-              entertainmentcategorieën en alle negen bestaande evenementcategorieën.
+              Laat je inspireren door voorbeelden van sfeeracts, ontdek de entertainmentcategorieën
+              en bekijk alle negen bestaande evenementcategorieën.
             </p>
             <Button variant="brand" size="xl" className="mt-6" asChild>
               <Link to="/diensten">

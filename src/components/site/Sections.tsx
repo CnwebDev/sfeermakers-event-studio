@@ -1,5 +1,5 @@
 import { serviceLinks } from "@/content/local-services";
-import { actCategories, findAct } from "@/content/acts";
+import { actCategories } from "@/content/acts";
 import { siteConfig } from "@/lib/site-config";
 import {
   ArrowRight,
@@ -23,6 +23,7 @@ import gardenLights from "@/assets/garden-lights.jpg";
 import corporate from "@/assets/corporate.jpg";
 import familyTent from "@/assets/family-tent.jpg";
 import festival from "@/assets/festival.jpg";
+import theatricalSurprise from "@/assets/theatrical-surprise.jpg";
 import { Balloons, Bunting, Confetti, MiniBunting } from "./Decorations";
 
 export function SectionIntro({
@@ -151,7 +152,7 @@ export function Services({
         <SectionIntro
           eyebrow="Onze mogelijkheden"
           title="Meer mogelijkheden voor jouw evenement"
-          intro="Van een bijzondere sfeeract tot een compleet feest. Ontdek welke extra mogelijkheden bij jouw evenement passen."
+          intro="Van een bijzondere sfeeract tot extra feestvoorzieningen. De sfeerfoto’s zijn illustratief en helpen je mogelijkheden te ontdekken; we stemmen de invulling persoonlijk af."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {CATEGORIES.map((c) => {
@@ -363,9 +364,11 @@ export function CTASection({ onCta }: { onCta: () => void }) {
         <div className="relative order-1 min-h-56 lg:order-2">
           <Balloons count={1} className="absolute right-4 top-3 z-10 w-16 sm:w-20" />
           <img
-            src={findAct("allesverkoper-kees-kniep")?.images[0]?.url}
-            alt="Allesverkoper Kees Kniep van Stephan Wüst in gesprek met bezoekers"
+            src={theatricalSurprise}
+            alt="Sfeerimpressie van een theatrale verrassing met paarse gordijnen en warm licht"
             loading="lazy"
+            width={1536}
+            height={1024}
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent lg:bg-gradient-to-r" />
@@ -473,7 +476,12 @@ export function Footer() {
               ] as const
             ).map(([h, l]) => (
               <li key={h}>
-                <Link to="/" hash={h} className="inline-flex items-center gap-1 hover:text-gold">
+                <Link
+                  to="/"
+                  hash={h}
+                  search={h === "aanvraag" ? { request: "event" } : {}}
+                  className="inline-flex items-center gap-1 hover:text-gold"
+                >
                   {l} <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </li>

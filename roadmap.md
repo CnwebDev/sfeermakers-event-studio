@@ -1,3 +1,11 @@
+
+# Vervolgpunten sfeer, theater en maatwerk
+- [x] Gezellige tuinfeestfoto terugzetten; H1 en hero richten op sfeer en persoonlijke begeleiding.
+- [x] Stephan minder dominant maken; AI-sfeerbeelden en een theatrale, zakelijke presentatie versterken.
+- [x] Steltenacts als onderdeel en aanvraagkeuze volledig verwijderen; gekoppelde routes en metadata bijwerken.
+- [x] Maatwerk, persoonlijk advies en ‘Verras me maar’ in beide aanvraagflows toevoegen.
+- [x] Tests, routes, formulierflow en desktop/mobiel controleren.
+
 # Homepage additions
 - [x] UX-opdracht: twee routes, homepagevolgorde, negen kaarten met passende partnerfoto’s en duidelijke aanvragen.
 - [x] Actdetails, zakelijke voorbeelden en videoverwijzingen verbeteren zonder P1-aanpassingen.
