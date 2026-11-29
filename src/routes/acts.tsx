@@ -61,10 +61,12 @@ function ActsOverview() {
           </nav>
           {selected.length || ideas.length ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {selected.map((a) => (
-                <ActCard key={a.slug} act={a} />
-              ))}
-              {ideas.map((i) => (
+              {[
+                ...selected.map((a) => ({ name: a.name, act: a, idea: undefined })),
+                ...ideas.map((i) => ({ name: i.title, act: undefined, idea: i })),
+              ]
+                .sort((x, y) => x.name.localeCompare(y.name, "nl"))
+                .map(({ act, idea: i }) => act ? <ActCard key={act.slug} act={act} /> : i && (
                 <article key={i.title} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm">
                   <img src={i.image} alt={`Sfeerbeeld bij ${i.title}`} width={1024} height={768} loading="lazy" className="aspect-[4/5] w-full object-cover" />
                   <div className="flex flex-1 flex-col p-5">
