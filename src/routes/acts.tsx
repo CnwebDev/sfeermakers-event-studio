@@ -11,13 +11,10 @@ export const Route = createFileRoute("/acts")({
   staticData: { sitemap: siteIndexable },
   validateSearch: (
     search: Record<string, unknown>,
-  ): { category?: string | undefined; thema?: string | undefined } => ({
-    thema:
-      typeof search["thema"] === "string" && ideaThemes.some((t) => t.slug === search["thema"])
-        ? search["thema"]
-        : undefined,
+  ): { category?: string | undefined } => ({
     category:
-      typeof search["category"] === "string" && findActCategory(search["category"])
+      typeof search["category"] === "string" &&
+      (findActCategory(search["category"]) || ideaThemes.some((t) => t.slug === search["category"]))
         ? search["category"]
         : undefined,
   }),
@@ -30,9 +27,14 @@ export const Route = createFileRoute("/acts")({
   component: ActsOverview,
 });
 function ActsOverview() {
-  const { category, thema } = Route.useSearch();
-  const ideas = actIdeas.filter((i) => !thema || i.theme === thema);
-  const selected = acts.filter((a) => !category || a.category === category);
+  const { category } = Route.useSearch();
+  const isTheme = ideaThemes.some((t) => t.slug === category);
+  const selected = isTheme ? [] : acts.filter((a) => !category || a.category === category);
+  const ideas = category && !isTheme ? [] : actIdeas.filter((i) => !category || i.theme === category);
+  const filters = [
+    ...actCategories.filter((c) => acts.some((a) => a.category === c.slug)).map((c) => ({ slug: c.slug, name: c.name })),
+    ...ideaThemes.map((t) => ({ slug: t.slug, name: t.name })),
+  ];
   return (
     <>
       <Header solid />
@@ -44,29 +46,37 @@ function ActsOverview() {
           </h1>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
             <strong className="font-semibold text-primary">Ieder feest is anders. Daarom stemmen we alles persoonlijk op maat af.</strong>{" "}
-            De acts hieronder zijn voorbeelden ter inspiratie, geen vaste pakketten. Vertel ons
+            De acts en ideeën hieronder zijn voorbeelden ter inspiratie, geen vaste pakketten. Vertel ons
             over jouw gasten, wensen en gelegenheid; samen komen we tot de juiste sfeer voor jouw evenement.
           </p>
-          <nav aria-label="Actcategorieën" className="my-8 flex flex-wrap gap-2">
+          <nav aria-label="Categorieën" className="my-8 flex flex-wrap gap-2">
             <Button variant={!category ? "brand" : "soft"} asChild>
-              <Link to="/acts" search={(p) => ({ ...p, category: undefined })} resetScroll={false}>
-                Alle acts
-              </Link>
+              <Link to="/acts" search={{}} resetScroll={false}>Alles</Link>
             </Button>
-            {actCategories
-              .filter((c) => acts.some((a) => a.category === c.slug))
-              .map((c) => (
-                <Button key={c.slug} variant={category === c.slug ? "brand" : "soft"} asChild>
-                  <Link to="/acts" search={(p) => ({ ...p, category: c.slug })} resetScroll={false}>
-                    {c.name}
-                  </Link>
-                </Button>
-              ))}
+            {filters.map((c) => (
+              <Button key={c.slug} variant={category === c.slug ? "brand" : "soft"} asChild>
+                <Link to="/acts" search={{ category: c.slug }} resetScroll={false}>{c.name}</Link>
+              </Button>
+            ))}
           </nav>
-          {selected.length ? (
+          {selected.length || ideas.length ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {selected.map((a) => (
                 <ActCard key={a.slug} act={a} />
+              ))}
+              {ideas.map((i) => (
+                <article key={i.title} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+                  <img src={i.image} alt={`Sfeerbeeld bij ${i.title}`} width={1024} height={768} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                  <div className="flex flex-1 flex-col p-5">
+                    <h2 className="text-lg font-bold text-primary">{i.title}</h2>
+                    <p className="mt-2 text-sm text-muted-foreground">{i.text}</p>
+                    <ul className="mt-auto flex flex-wrap gap-1.5 pt-3" aria-label="Geschikt voor">
+                      {i.occasions.map((o) => (
+                        <li key={o} className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-primary">{o}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
               ))}
             </div>
           ) : (
@@ -74,52 +84,7 @@ function ActsOverview() {
               Voor deze categorie bespreken we graag jouw wensen.
             </p>
           )}
-          <section aria-labelledby="ideeen" className="mt-16 border-t border-border pt-12">
-            <p className="eyebrow text-violet">Inspiratie op maat</p>
-            <h2 id="ideeen" className="mt-2 text-3xl font-bold text-primary sm:text-4xl">
-              20 ideeën om jouw feest bijzonder te maken
-            </h2>
-            <p className="mt-3 max-w-3xl text-muted-foreground">
-              Geen vaste pakketten, maar ideeën om samen verder uit te werken. Kies een thema
-              en vertel ons wat jou aanspreekt; wij stemmen het af op jouw gasten en gelegenheid.
-            </p>
-            <nav aria-label="Inspiratiethema's" className="my-6 flex flex-wrap gap-2">
-              <Button variant={!thema ? "brand" : "soft"} asChild>
-                <Link to="/acts" search={(p) => ({ ...p, thema: undefined })} resetScroll={false}>Alle ideeën</Link>
-              </Button>
-              {ideaThemes.map((t) => (
-                <Button key={t.slug} variant={thema === t.slug ? "brand" : "soft"} asChild>
-                  <Link to="/acts" search={(p) => ({ ...p, thema: t.slug })} resetScroll={false}>{t.name}</Link>
-                </Button>
-              ))}
-            </nav>
-            {ideaThemes
-              .filter((t) => ideas.some((i) => i.theme === t.slug))
-              .map((t) => (
-                <div key={t.slug} className="mt-10">
-                  <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                    <div>
-                      <img src={t.image} alt={t.imageAlt} width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm" />
-                      <h3 className="mt-4 text-2xl font-bold text-primary">{t.name}</h3>
-                    </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {ideas.filter((i) => i.theme === t.slug).map((i) => (
-                        <article key={i.title} className="min-w-0 rounded-lg border border-border bg-card p-5 shadow-sm">
-                          <h4 className="text-lg font-bold text-primary">{i.title}</h4>
-                          <p className="mt-2 text-sm text-muted-foreground">{i.text}</p>
-                          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Geschikt voor">
-                            {i.occasions.map((o) => (
-                              <li key={o} className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-primary">{o}</li>
-                            ))}
-                          </ul>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            <p className="mt-6 text-xs text-muted-foreground">Sfeerbeelden zijn illustratief.</p>
-          </section>
+          <p className="mt-6 text-xs text-muted-foreground">Sfeerbeelden bij de ideeën zijn illustratief.</p>
           <div className="mt-12 text-center">
             <ActRequestButton label="Help mij de juiste act kiezen" />
           </div>
