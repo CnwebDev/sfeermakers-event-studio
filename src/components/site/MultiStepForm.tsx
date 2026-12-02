@@ -13,7 +13,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { BUDGETS, CONTACT_PREFS, EVENT_TYPES, GUESTS, SERVICES_NEEDED, type Icon } from "./data";
+import type { Icon } from "./data";
+import { useFormOptions } from "@/hooks/use-form-options";
+import { saveRequest } from "@/lib/save-request";
 import { FireworkIcon } from "./brand-icons";
 import { PartyConfetti } from "./PartyConfetti";
 import { CompactRequestForm, RequestChoiceSelect } from "./CompactRequestForm";
@@ -214,6 +216,9 @@ export function MultiStepForm({
   const [presetLabel, setPresetLabel] = useState("");
   const [compact, setCompact] = useState(true);
   const [choice, setChoice] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const { BUDGETS, CONTACT_PREFS, EVENT_TYPES, GUESTS, SERVICES_NEEDED } = useFormOptions();
 
   useEffect(() => {
     if (preset.nonce === 0) return;
@@ -258,8 +263,24 @@ export function MultiStepForm({
     setErrors(e);
     if (Object.values(e).some(Boolean)) return;
     if (step === 4) {
-      setDone(true);
-      window.__lovableEvents?.track?.("project.request_completed", { flow: "full", sent: false });
+      if (sending) return;
+      setSending(true);
+      setSendError("");
+      saveRequest({
+        flow: "wizard",
+        name: s.name,
+        email: s.email,
+        phone: s.phone,
+        details: Object.fromEntries(summary.map((r) => [r.label, r.value])),
+      })
+        .then(() => {
+          setDone(true);
+          window.__lovableEvents?.track?.("project.request_completed", { flow: "full", sent: true });
+        })
+        .catch((err: unknown) =>
+          setSendError(err instanceof Error ? err.message : "Versturen mislukt."),
+        )
+        .finally(() => setSending(false));
     } else {
       setCelebration((n) => n + 1);
       setStep(step + 1);
@@ -400,7 +421,7 @@ export function MultiStepForm({
                     samengesteld.
                   </h3>
                   <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-                    Hieronder zie je jouw samengestelde aanvraag. Er is niets verstuurd.
+                    Je aanvraag is ontvangen. We nemen persoonlijk contact met je op. Hieronder zie je wat je hebt doorgegeven.
                   </p>
                   <dl className="mx-auto mt-8 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
                     {summary.map((r) => (
@@ -737,6 +758,11 @@ export function MultiStepForm({
                     )}
                   </div>
 
+                  {sendError && (
+                    <p className="mt-6 text-sm text-destructive" role="alert">
+                      {sendError}
+                    </p>
+                  )}
                   <div className="mt-10 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
                     {step > 0 ? (
                       <Button variant="soft" size="xl" onClick={back}>
@@ -751,8 +777,18 @@ export function MultiStepForm({
                           Overslaan
                         </Button>
                       )}
-                      <Button variant={step === 4 ? "gold" : "brand"} size="xl" onClick={next}>
-                        {step === 4 ? "Rond mijn aanvraag af" : "Volgende stap"} <ArrowRight />
+                      <Button
+                        variant={step === 4 ? "gold" : "brand"}
+                        size="xl"
+                        onClick={next}
+                        disabled={sending}
+                      >
+                        {step === 4
+                          ? sending
+                            ? "Bezig met versturen…"
+                            : "Rond mijn aanvraag af"
+                          : "Volgende stap"}{" "}
+                        <ArrowRight />
                       </Button>
                     </div>
                   </div>

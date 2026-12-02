@@ -49,7 +49,7 @@ export function RequestModal({
             Vrijblijvend entertainment aanvragen
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
-            Vul je wensen in. Er wordt niets verstuurd.
+            Vul je wensen in; we nemen persoonlijk contact met je op.
           </DialogPrimitive.Description>
           <MultiStepForm preset={preset} variant="modal" />
           <DialogPrimitive.Close className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-muted text-primary transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-violet">

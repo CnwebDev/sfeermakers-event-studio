@@ -9,7 +9,9 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Homepage is a frontend-only demo: sections live in src/components/site, form uses local state only (no backend/API calls) because the client asked for a pure UI demo.
+- Homepage sections live in src/components/site; request forms keep local draft state and save the finished request to the Lovable Cloud `requests` table (anon insert only) because the owner asked for stored requests in an admin area.
+- Form options load from the `form_options` table via src/hooks/use-form-options.ts with src/content/request-options.ts as fallback, so admins can edit them without code changes.
+- Admin lives at /admin under the `_authenticated` gate; public sign-up is disabled and a trigger makes every owner-added account an admin, checked via has_role() in RLS.
 - Public content pages reuse the site Header, Footer and ServiceCard; category data is shared so the homepage and services overview stay aligned.
 - Existing service links retain validated homepage presets; act/category links add validated catalog slugs to open a compact local request within the same homepage form, preserving the full five-step flow and transferring entered fields between modes.
 - Party effects are bounded CSS-only decorations and hidden under reduced motion, avoiding animation libraries and input interference.

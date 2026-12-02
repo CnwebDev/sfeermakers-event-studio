@@ -1,5 +1,16 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render as rtlRender, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactElement } from "react";
+
+const render = (ui: ReactElement) =>
+  rtlRender(ui, {
+    wrapper: ({ children }) => (
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { enabled: false } } })}>
+        {children}
+      </QueryClientProvider>
+    ),
+  });
 import { acts, findAct, homepageActCategories, relatedActs } from "@/content/acts";
 import { CATEGORIES } from "@/components/site/data";
 import { MultiStepForm } from "@/components/site/MultiStepForm";

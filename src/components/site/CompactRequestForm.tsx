@@ -2,7 +2,8 @@ import { useState } from "react";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { acts, actCategories, requestChoiceLabel } from "@/content/acts";
-import { EVENT_TYPES } from "./data";
+import { useFormOptions } from "@/hooks/use-form-options";
+import { saveRequest } from "@/lib/save-request";
 import { emptyRequest, validateRequest, type EntertainmentRequest } from "@/lib/request";
 import { PartyConfetti } from "./PartyConfetti";
 
@@ -62,6 +63,9 @@ export function CompactRequestForm({
   const [errors, setErrors] = useState<Partial<Record<keyof EntertainmentRequest, string>>>({});
   const [done, setDone] = useState(false);
   const [celebration, setCelebration] = useState(0);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const { EVENT_TYPES } = useFormOptions();
   const set = <K extends keyof EntertainmentRequest>(key: K, value: EntertainmentRequest[K]) => {
     setS((p) => ({ ...p, [key]: value }));
     setErrors((p) => ({ ...p, [key]: undefined }));
@@ -81,7 +85,7 @@ export function CompactRequestForm({
           Jouw entertainmentaanvraag staat klaar
         </h3>
         <p className="mt-3 text-muted-foreground">
-          Je wensen zijn hieronder verzameld. Er is niets verstuurd.
+          Je aanvraag is ontvangen. We nemen persoonlijk contact met je op.
         </p>
         <dl className="mt-6 grid gap-3 text-left sm:grid-cols-2">
           {[
@@ -99,9 +103,6 @@ export function CompactRequestForm({
           ))}
         </dl>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button variant="soft" onClick={() => setDone(false)}>
-            Aanpassen
-          </Button>
           <Button
             variant="brand"
             onClick={() => {
@@ -118,16 +119,41 @@ export function CompactRequestForm({
   return (
     <form
       noValidate
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        const result = validateRequest(s);
+        if (sending) return;
+        const result = validateRequest(s, EVENT_TYPES.map((o) => o.id));
         setErrors(result);
         if (Object.keys(result).length) return;
+        setSending(true);
+        setSendError("");
+        try {
+          await saveRequest({
+            flow: "compact",
+            name: s.name,
+            email: s.email,
+            phone: s.phone,
+            details: {
+              Aanvraagtype: business ? "Zakelijk" : "Act",
+              "Act of categorie": requestChoiceLabel(s.choice),
+              Evenement: EVENT_TYPES.find((o) => o.id === s.event)?.label ?? s.event,
+              Datum: s.dateUnknown ? "Nog niet bekend" : s.date || "Niet ingevuld",
+              Plaats: s.place || "Niet ingevuld",
+              Wensen: s.notes || "Geen",
+              ...(business ? { Organisatie: s.company || "Niet ingevuld" } : {}),
+            },
+          });
+        } catch (err) {
+          setSendError(err instanceof Error ? err.message : "Versturen mislukt.");
+          setSending(false);
+          return;
+        }
+        setSending(false);
         setCelebration((n) => n + 1);
         setDone(true);
         window.__lovableEvents?.track?.("project.request_completed", {
           flow: business ? "business" : "act",
-          sent: false,
+          sent: true,
         });
       }}
     >
@@ -290,10 +316,15 @@ export function CompactRequestForm({
             Stel jouw entertainment samen
           </Button>
         )}
-        <Button variant="gold" size="xl" type="submit">
-          Rond mijn aanvraag af <ArrowRight />
+        <Button variant="gold" size="xl" type="submit" disabled={sending}>
+          {sending ? "Bezig met versturen…" : "Verstuur mijn aanvraag"} <ArrowRight />
         </Button>
       </div>
+      {sendError && (
+        <p className="mt-4 text-sm text-destructive" role="alert">
+          {sendError}
+        </p>
+      )}
     </form>
   );
 }

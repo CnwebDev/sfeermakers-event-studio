@@ -25,12 +25,15 @@ export const emptyRequest = (choice = ""): EntertainmentRequest => ({
   phone: "",
   company: "",
 });
-export function validateRequest(s: EntertainmentRequest) {
+export function validateRequest(
+  s: EntertainmentRequest,
+  eventIds: string[] = EVENT_TYPES.map((e) => e.id),
+) {
   const errors: Partial<Record<keyof EntertainmentRequest, string>> = {};
   if (!s.name.trim()) errors.name = "Vul je naam in.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim()))
     errors.email = "Vul een geldig e-mailadres in.";
-  if (!EVENT_TYPES.some((e) => e.id === s.event)) errors.event = "Kies het type evenement.";
+  if (!eventIds.includes(s.event)) errors.event = "Kies het type evenement.";
   if (!isRequestChoice(s.choice)) errors.choice = "Kies een act, categorie of laat ons meedenken.";
   return errors;
 }

@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ActsRouteImport } from './routes/acts'
 import { Route as ActsInBeeldRouteImport } from './routes/acts-in-beeld'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BuurtfeestOrganiserenZwolleRouteImport } from './routes/buurtfeest-organiseren-zwolle'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DienstenRouteImport } from './routes/diensten'
@@ -24,12 +26,17 @@ import { Route as ProjectenRouteImport } from './routes/projecten'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpringkussensHurenZwolleRouteImport } from './routes/springkussens-huren-zwolle'
 import { Route as ZakelijkSamenwerkenRouteImport } from './routes/zakelijk-samenwerken'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ActsSlugRouteImport } from './routes/acts_.$slug'
 import { Route as DienstenCategoryRouteImport } from './routes/diensten_.$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ActsRoute = ActsRouteImport.update({
@@ -40,6 +47,11 @@ const ActsRoute = ActsRouteImport.update({
 const ActsInBeeldRoute = ActsInBeeldRouteImport.update({
   id: '/acts-in-beeld',
   path: '/acts-in-beeld',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuurtfeestOrganiserenZwolleRoute =
@@ -106,6 +118,11 @@ const ZakelijkSamenwerkenRoute = ZakelijkSamenwerkenRouteImport.update({
   path: '/zakelijk-samenwerken',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ActsSlugRoute = ActsSlugRouteImport.update({
   id: '/acts_/$slug',
   path: '/acts/$slug',
@@ -121,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acts': typeof ActsRoute
   '/acts-in-beeld': typeof ActsInBeeldRoute
+  '/auth': typeof AuthRoute
   '/buurtfeest-organiseren-zwolle': typeof BuurtfeestOrganiserenZwolleRoute
   '/contact': typeof ContactRoute
   '/diensten': typeof DienstenRoute
@@ -133,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/springkussens-huren-zwolle': typeof SpringkussensHurenZwolleRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/acts/$slug': typeof ActsSlugRoute
   '/diensten/$category': typeof DienstenCategoryRoute
 }
@@ -140,6 +159,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acts': typeof ActsRoute
   '/acts-in-beeld': typeof ActsInBeeldRoute
+  '/auth': typeof AuthRoute
   '/buurtfeest-organiseren-zwolle': typeof BuurtfeestOrganiserenZwolleRoute
   '/contact': typeof ContactRoute
   '/diensten': typeof DienstenRoute
@@ -152,14 +172,17 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/springkussens-huren-zwolle': typeof SpringkussensHurenZwolleRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/acts/$slug': typeof ActsSlugRoute
   '/diensten/$category': typeof DienstenCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/acts': typeof ActsRoute
   '/acts-in-beeld': typeof ActsInBeeldRoute
+  '/auth': typeof AuthRoute
   '/buurtfeest-organiseren-zwolle': typeof BuurtfeestOrganiserenZwolleRoute
   '/contact': typeof ContactRoute
   '/diensten': typeof DienstenRoute
@@ -172,6 +195,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/springkussens-huren-zwolle': typeof SpringkussensHurenZwolleRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/acts_/$slug': typeof ActsSlugRoute
   '/diensten_/$category': typeof DienstenCategoryRoute
 }
@@ -181,6 +205,7 @@ export interface FileRouteTypes {
     | '/'
     | '/acts'
     | '/acts-in-beeld'
+    | '/auth'
     | '/buurtfeest-organiseren-zwolle'
     | '/contact'
     | '/diensten'
@@ -193,6 +218,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/springkussens-huren-zwolle'
     | '/zakelijk-samenwerken'
+    | '/admin'
     | '/acts/$slug'
     | '/diensten/$category'
   fileRoutesByTo: FileRoutesByTo
@@ -200,6 +226,7 @@ export interface FileRouteTypes {
     | '/'
     | '/acts'
     | '/acts-in-beeld'
+    | '/auth'
     | '/buurtfeest-organiseren-zwolle'
     | '/contact'
     | '/diensten'
@@ -212,13 +239,16 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/springkussens-huren-zwolle'
     | '/zakelijk-samenwerken'
+    | '/admin'
     | '/acts/$slug'
     | '/diensten/$category'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/acts'
     | '/acts-in-beeld'
+    | '/auth'
     | '/buurtfeest-organiseren-zwolle'
     | '/contact'
     | '/diensten'
@@ -231,14 +261,17 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/springkussens-huren-zwolle'
     | '/zakelijk-samenwerken'
+    | '/_authenticated/admin'
     | '/acts_/$slug'
     | '/diensten_/$category'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ActsRoute: typeof ActsRoute
   ActsInBeeldRoute: typeof ActsInBeeldRoute
+  AuthRoute: typeof AuthRoute
   BuurtfeestOrganiserenZwolleRoute: typeof BuurtfeestOrganiserenZwolleRoute
   ContactRoute: typeof ContactRoute
   DienstenRoute: typeof DienstenRoute
@@ -264,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/acts': {
       id: '/acts'
       path: '/acts'
@@ -276,6 +316,13 @@ declare module '@tanstack/react-router' {
       path: '/acts-in-beeld'
       fullPath: '/acts-in-beeld'
       preLoaderRoute: typeof ActsInBeeldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buurtfeest-organiseren-zwolle': {
@@ -362,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZakelijkSamenwerkenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/acts_/$slug': {
       id: '/acts_/$slug'
       path: '/acts/$slug'
@@ -379,10 +433,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ActsRoute: ActsRoute,
   ActsInBeeldRoute: ActsInBeeldRoute,
+  AuthRoute: AuthRoute,
   BuurtfeestOrganiserenZwolleRoute: BuurtfeestOrganiserenZwolleRoute,
   ContactRoute: ContactRoute,
   DienstenRoute: DienstenRoute,
