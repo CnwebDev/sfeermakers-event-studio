@@ -237,3 +237,6 @@
 @keyframes party-drift { 0% { opacity: 0; transform: translateY(-30px) rotate(0); } 18%, 72% { opacity: .5; } 100% { opacity: 0; transform: translateY(420px) rotate(200deg); } }
 @media (max-width: 639px) { .party-confetti-ambient i:nth-child(n+11) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .party-confetti { display: none; } .hero-primary-cta:hover { transform: none; } }
+.floating-balloon { animation: balloon-bob 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes balloon-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .floating-balloon { animation: none; } }

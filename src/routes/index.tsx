@@ -8,6 +8,7 @@ import { Header } from "@/components/site/Header";
 import { Hero, HeroBenefits } from "@/components/site/Hero";
 import { CTASection, Footer, ProcessSteps, Services } from "@/components/site/Sections";
 import { RequestModal } from "@/components/site/RequestModal";
+import { FloatingBalloon } from "@/components/site/FloatingBalloon";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import {
@@ -169,6 +170,7 @@ function Index() {
         <CTASection onCta={cta} />
       </main>
       <Footer />
+      <FloatingBalloon onOpen={cta} hidden={open} />
       <RequestModal open={open} onOpenChange={setOpen} preset={preset} />
     </div>
   );
