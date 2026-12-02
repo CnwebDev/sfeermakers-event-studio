@@ -13,46 +13,22 @@ import theatricalBusiness from "@/assets/theatrical-business.jpg";
 import theatricalStreet from "@/assets/theatrical-street.jpg";
 import theatricalSurprise from "@/assets/theatrical-surprise.jpg";
 
+import { activeOptions, requestFormConfig, type ManagedOption } from "@/content/request-options";
+import { resolveIcon } from "./icon-registry";
+
 export type Icon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
 export type Option = { id: string; label: string; icon: Icon };
 
-export const EVENT_TYPES: Option[] = [
-  { id: "bruiloft", label: "Bruiloft", icon: RingsIcon },
-  { id: "verjaardag", label: "Verjaardagsfeest", icon: Cake },
-  { id: "kinderfeest", label: "Kinderfeest", icon: PartyPopper },
-  { id: "bedrijfsfeest", label: "Bedrijfsfeest", icon: Briefcase },
-  { id: "jubileum", label: "Jubileum", icon: ToastIcon },
-  { id: "tuinfeest", label: "Tuinfeest", icon: TentIcon },
-  { id: "festival", label: "Festival", icon: FireworkIcon },
-  { id: "buurtfeest", label: "Buurt- / straatfeest", icon: BuntingIcon },
-  { id: "foodtruckfestival", label: "Foodtruck-event", icon: FoodtruckIcon },
-  { id: "opendag", label: "Open dag", icon: Store },
-  { id: "anders", label: "Anders", icon: Sparkles },
-  { id: "winkelcentrum", label: "Winkelcentrum / winkelgebied", icon: Store },
-  { id: "zorginstelling", label: "Zorginstelling / activiteitenmiddag", icon: HeartHandshake },
-  { id: "publieksevenement", label: "Gemeente / publieksevenement", icon: Building2 },
-];
+const toOptions = (list: ManagedOption[]): Option[] =>
+  activeOptions(list).map((o) => ({ id: o.id, label: o.label, icon: resolveIcon(o.icon) }));
+const toLabels = (list: ManagedOption[]) => activeOptions(list).map((o) => o.label);
 
-export const SERVICES_NEEDED: Option[] = [
-  { id: "straattheater", label: "Straattheater / typetjes", icon: Sparkles },
-  { id: "ontvangst", label: "Ontvangst- / entreeact", icon: HeartHandshake },
-  { id: "thema", label: "Seizoens- / thema-act", icon: PartyPopper },
-  { id: "interactie", label: "Persoonlijk interactief entertainment", icon: MessagesSquare },
-  { id: "maatwerk", label: "Sfeeract op maat", icon: Wand2 },
-];
-
-export const GUESTS = ["Tot 25", "25–50", "50–100", "100–250", "250+", "Nog onbekend"];
-export const BUDGETS = [
-  "Tot €250",
-  "€250 – €500",
-  "€500 – €1.000",
-  "€1.000 – €2.500",
-  "€2.500 – €5.000",
-  "€5.000 – €10.000",
-  "€10.000+",
-  "Nog geen idee",
-];
-export const CONTACT_PREFS = ["WhatsApp", "E-mail", "Telefonisch"];
+// Afgeleid uit de beheerbare configuratie in src/content/request-options.ts.
+export const EVENT_TYPES: Option[] = toOptions(requestFormConfig.eventTypes);
+export const SERVICES_NEEDED: Option[] = toOptions(requestFormConfig.services);
+export const GUESTS = toLabels(requestFormConfig.guests);
+export const BUDGETS = toLabels(requestFormConfig.budgets);
+export const CONTACT_PREFS = toLabels(requestFormConfig.contactPrefs);
 
 export type Category = {
   title: string;

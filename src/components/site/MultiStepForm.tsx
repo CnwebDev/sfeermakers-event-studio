@@ -192,7 +192,9 @@ const labelOf = (opts: { id: string; label: string }[], ids: string[]) =>
 
 export function MultiStepForm({
   preset,
+  variant = "section",
 }: {
+  variant?: "section" | "modal";
   preset: {
     events: string[];
     nonce: number;
@@ -314,11 +316,20 @@ export function MultiStepForm({
   ];
 
   return (
-    <section id="aanvraag" className="bg-gradient-to-b from-cream to-background py-20 sm:py-28">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
+    <section
+      {...(variant === "section" ? { id: "aanvraag" } : {})}
+      className={
+        variant === "modal"
+          ? ""
+          : "bg-gradient-to-b from-cream to-background py-20 sm:py-28"
+      }
+    >
+      <div className={variant === "modal" ? "" : "mx-auto max-w-4xl px-4 sm:px-6"}>
+        <div className={`mx-auto max-w-2xl text-center ${variant === "modal" ? "mb-6 pr-8" : "mb-10"}`}>
           <p className="eyebrow text-violet">Vrijblijvend aanvragen</p>
-          <h2 className="mt-3 text-3xl font-extrabold leading-tight text-primary sm:text-5xl">
+          <h2
+            className={`mt-3 font-extrabold leading-tight text-primary ${variant === "modal" ? "text-2xl sm:text-4xl" : "text-3xl sm:text-5xl"}`}
+          >
             {compact ? "Vraag vrijblijvend een sfeeract aan" : "Stel jouw entertainment samen"}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -330,7 +341,11 @@ export function MultiStepForm({
 
         <div
           ref={topRef}
-          className="relative scroll-mt-24 rounded-[2rem] bg-card p-5 shadow-card ring-1 ring-border sm:p-10"
+          className={
+            variant === "modal"
+              ? "relative scroll-mt-4"
+              : "relative scroll-mt-24 rounded-[2rem] bg-card p-5 shadow-card ring-1 ring-border sm:p-10"
+          }
         >
           {compact ? (
             <CompactRequestForm

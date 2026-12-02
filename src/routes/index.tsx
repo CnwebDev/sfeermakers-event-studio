@@ -7,7 +7,9 @@ import { Reviews } from "@/components/site/Reviews";
 import { Header } from "@/components/site/Header";
 import { Hero, HeroBenefits } from "@/components/site/Hero";
 import { CTASection, Footer, ProcessSteps, Services } from "@/components/site/Sections";
-import { MultiStepForm } from "@/components/site/MultiStepForm";
+import { RequestModal } from "@/components/site/RequestModal";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Sparkles } from "lucide-react";
 import {
   ActsInAction,
   BusinessSpotlight,
@@ -72,6 +74,7 @@ function Index() {
     request?: "act" | "business" | "event";
     choice?: string;
   }>({ events: [], services: [], notes: "", nonce: 0 });
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!search.event && !search.act && !search.category && !search.request) return;
     setPreset((p) => ({
@@ -87,7 +90,7 @@ function Index() {
           ? { choice: `category:${search.category}`, request: "act" as const }
           : {}),
     }));
-    document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
+    setOpen(true);
   }, [
     search.event,
     search.service,
@@ -106,7 +109,7 @@ function Index() {
       request: events.length ? "event" : "act",
       choice: events.length ? "" : "help",
     }));
-    document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
+    setOpen(true);
   }, []);
   const cta = () => openForm();
   const eventCta = () => {
@@ -118,7 +121,7 @@ function Index() {
       request: "event",
       choice: "",
     }));
-    document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
+    setOpen(true);
   };
   const selectCategory = (c: Category) => {
     setPreset((p) => ({
@@ -129,7 +132,7 @@ function Index() {
       request: "event",
       choice: "",
     }));
-    document.getElementById("aanvraag")?.scrollIntoView({ behavior: "smooth" });
+    setOpen(true);
   };
 
   return (
@@ -143,10 +146,30 @@ function Index() {
         <ActsInAction />
         <Reviews />
         <ProcessSteps />
-        <MultiStepForm preset={preset} />
+        <section id="aanvraag" className="scroll-mt-24 bg-gradient-to-b from-cream to-background py-20 sm:py-24">
+          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+            <p className="eyebrow text-violet">Vrijblijvend aanvragen</p>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-primary sm:text-5xl">
+              Vertel ons wat je zoekt
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Vraag in een minuut één sfeeract aan, of stel in vijf korte stappen jouw entertainment
+              samen. We stemmen alles persoonlijk op maat af.
+            </p>
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <Button variant="gold" size="xl" onClick={cta}>
+                Vraag een sfeeract aan <ArrowRight />
+              </Button>
+              <Button variant="soft" size="xl" onClick={eventCta}>
+                <Sparkles /> Stel jouw evenement samen
+              </Button>
+            </div>
+          </div>
+        </section>
         <CTASection onCta={cta} />
       </main>
       <Footer />
+      <RequestModal open={open} onOpenChange={setOpen} preset={preset} />
     </div>
   );
 }

@@ -24,3 +24,5 @@
 - Homepage uses the unique category projection and shared partner-photo metadata; keep event cards and services aligned without expanding the approved act catalog.
 - Explicit homepage request search modes select the existing compact form or wizard; both share browser-only state and preserve entered values when switching.
 - Retired rental URLs redirect to the entertainment catalog and stay out of the sitemap; this preserves incoming links without advertising removed services.
+- Request form options live as plain serializable data in src/content/request-options.ts with string icon keys resolved by src/components/site/icon-registry.ts; this lets a future admin/database supply them without code changes.
+- Homepage request forms open in RequestModal (Radix modal={false} + forceMount + own overlay) so entered values survive closing; modal forceMount leaves the page aria-hidden.
