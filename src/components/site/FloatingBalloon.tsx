@@ -1,20 +1,23 @@
 import { useEffect, useState } from "react";
 import { PartyConfetti } from "./PartyConfetti";
 
+/** Time the big celebration stays on screen: longest delay + longest fall. */
+const BURST_MS = 3500;
+
 /** Zwevende ballon-CTA rechtsonder; opent het aanvraagformulier met confetti. */
 export function FloatingBalloon({ onOpen, hidden = false }: { onOpen: () => void; hidden?: boolean }) {
   const [burst, setBurst] = useState(0);
   useEffect(() => {
     if (!burst) return;
-    const t = window.setTimeout(() => setBurst(0), 1900);
+    const t = window.setTimeout(() => setBurst(0), BURST_MS);
     return () => window.clearTimeout(t);
   }, [burst]);
 
   return (
     <>
       {burst > 0 && (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[45vh]">
-          <PartyConfetti key={burst} burst />
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70]">
+          <PartyConfetti key={burst} burst big />
         </div>
       )}
       {!hidden && (
