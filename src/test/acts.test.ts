@@ -63,11 +63,10 @@ describe("landelijke entertainmentregels", () => {
     expect(validateRequest({ ...valid, email: "ongeldig" }).email).toBeDefined();
     expect(validateRequest({ ...valid, choice: "act:onbekend" }).choice).toBeDefined();
   });
-  it("levert een unieke sitemaproute voor alle categorieën en acts", () => {
-    expect(catalogPaths()).toHaveLength(16);
-    expect(new Set(catalogPaths()).size).toBe(16);
-    expect(catalogPaths()).not.toContain("/diensten/steltenacts");
+  it("levert een unieke sitemaproute voor iedere act zonder dienstenpagina's", () => {
+    expect(catalogPaths()).toHaveLength(10);
+    expect(new Set(catalogPaths()).size).toBe(10);
     expect(catalogPaths()).toContain("/acts/kerstfiets");
-    expect(catalogPaths()).toContain("/diensten/straattheater");
+    expect(catalogPaths().every((path) => path.startsWith("/acts/"))).toBe(true);
   });
 });

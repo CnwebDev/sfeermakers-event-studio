@@ -1,4 +1,3 @@
-import { serviceLinks } from "@/content/local-services";
 import { actCategories } from "@/content/acts";
 import { siteConfig } from "@/lib/site-config";
 import {
@@ -129,13 +128,6 @@ export function ServiceCard({
   );
 }
 
-const categoryDetails = {
-  "Feesten & partijen": "/kinderfeestje-organiseren-zwolle",
-  "Goochelaar op een kinderfeest": "/kinderfeestje-organiseren-zwolle",
-  Kinderclown: "/kinderfeestje-organiseren-zwolle",
-  "Maatwerk & bijzondere evenementen": "/buurtfeest-organiseren-zwolle",
-} as const;
-
 export function Services({
   onSelect,
   onCta,
@@ -154,22 +146,9 @@ export function Services({
           intro="Sfeeracts, typetjes en persoonlijk entertainment voor jouw gelegenheid. De sfeerfoto’s zijn illustratief; ieder feest is anders en de invulling stemmen we samen op maat af."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {CATEGORIES.map((c) => {
-            const detail = categoryDetails[c.title as keyof typeof categoryDetails];
-            return (
-              <div key={c.title} className="flex flex-col">
-                <ServiceCard c={c} onSelect={() => onSelect(c)} />
-                {detail && (
-                  <Link
-                    to={detail}
-                    className="mt-3 inline-flex min-h-11 items-center gap-2 px-2 text-sm font-semibold text-violet hover:underline"
-                  >
-                    Meer informatie <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-            );
-          })}
+          {CATEGORIES.map((c) => (
+            <ServiceCard key={c.title} c={c} onSelect={() => onSelect(c)} />
+          ))}
         </div>
         <div className="mt-12 text-center">
           <Button variant="brand" size="xl" onClick={onCta}>
@@ -366,36 +345,17 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h2 className="eyebrow text-gold">Diensten</h2>
+          <h2 className="eyebrow text-gold">Sfeeracts</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
-              <Link
-                to="/diensten"
-                className="inline-flex items-center gap-1 font-semibold hover:text-gold"
-              >
-                Alle diensten <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </li>
-            <li>
-              <Link to="/acts" className="hover:text-gold">
-                Alle acts
+              <Link to="/acts" className="inline-flex items-center gap-1 font-semibold hover:text-gold">
+                Alle sfeeracts <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </li>
             {actCategories.map((c) => (
               <li key={c.slug}>
-                <Link
-                  to="/diensten/$category"
-                  params={{ category: c.slug }}
-                  className="hover:text-gold"
-                >
+                <Link to="/acts" search={{ category: c.slug }} className="hover:text-gold">
                   {c.name}
-                </Link>
-              </li>
-            ))}
-            {serviceLinks.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="hover:text-gold">
-                  {l.label}
                 </Link>
               </li>
             ))}
@@ -465,18 +425,8 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/acts-in-beeld" className="hover:text-gold">
-                Acts in beeld
-              </Link>
-            </li>
-            <li>
               <Link to="/zakelijk-samenwerken" className="hover:text-gold">
                 Zakelijk samenwerken
-              </Link>
-            </li>
-            <li>
-              <Link to="/entertainment-zorginstellingen" className="hover:text-gold">
-                Entertainment voor ouderen
               </Link>
             </li>
             {siteConfig.socialLinks.map(link => <li key={link.url}><a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-gold">{link.label}<ArrowUpRight className="h-4 w-4" /></a></li>)}

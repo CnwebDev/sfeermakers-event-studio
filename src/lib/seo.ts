@@ -4,7 +4,7 @@ export function pageHead(
   path: string,
   title: string,
   description: string,
-  options?: { service?: string; breadcrumb?: string; image?: string | undefined },
+  options?: { service?: string; image?: string | undefined },
 ) {
   const url = new URL(path, siteOrigin).href;
   const schemas: Record<string, unknown>[] = [];
@@ -28,16 +28,6 @@ export function pageHead(
         name: siteConfig.name,
         "@id": `${siteOrigin}/#organization`,
       },
-    });
-  if (options?.breadcrumb)
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
-        { "@type": "ListItem", position: 2, name: "Diensten", item: `${siteOrigin}/diensten` },
-        { "@type": "ListItem", position: 3, name: options.breadcrumb, item: url },
-      ],
     });
   return {
     meta: [

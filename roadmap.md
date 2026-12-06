@@ -1,4 +1,10 @@
 
+# Dienstenpagina’s en Acts in beeld verwijderen
+- [x] Dienstenoverzicht, dienstcategorieën, lokale dienstpagina’s en Acts in beeld verwijderen.
+- [x] Homepage en gedeelde homepageonderdelen behouden; categorie-links omzetten naar filters op Sfeeracts.
+- [x] Menu, footer, broodkruimels, SEO-tests en sitemap bijwerken.
+- [x] Tests, typecheck en desktop/mobiel controleren.
+
 # Vervolgpunten sfeer, theater en maatwerk
 - [x] Fullservice-aanbod en feestvoorzieningen verwijderen uit pagina’s, navigatie en formulier; site richten op sfeer en entertainment, daarna testen.
 - [x] Maatwerk direct benadrukken op acts-, typetjes-, categorie- en beeldpagina’s; voorbeelden duidelijk als inspiratie presenteren en controleren.

@@ -356,10 +356,7 @@ export const requestChoiceLabel = (choice: string) =>
       : choice.startsWith("act:")
         ? (findAct(choice.slice(4))?.name ?? "")
         : (findActCategory(choice.slice(9))?.name ?? "");
-export const catalogPaths = () => [
-  ...actCategories.map((c) => `/diensten/${c.slug}`),
-  ...acts.map((a) => `/acts/${a.slug}`),
-];
+export const catalogPaths = () => acts.map((a) => `/acts/${a.slug}`);
 
 // Homepage shows each category once; the complete catalog remains unchanged.
 export const homepageActCategories = actCategories.filter((c) => c.slug !== "op-maat");

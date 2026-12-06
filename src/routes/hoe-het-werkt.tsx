@@ -76,8 +76,8 @@ function HoeHetWerkt() {
                 <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
                 {i === 0 && (
                   <Button variant="link" className="mt-4 h-auto p-0 text-violet" asChild>
-                    <Link to="/diensten">
-                      Bekijk de diensten <ArrowRight />
+                    <Link to="/acts">
+                      Bekijk de sfeeracts <ArrowRight />
                     </Link>
                   </Button>
                 )}

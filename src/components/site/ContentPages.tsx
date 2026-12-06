@@ -1,51 +1,34 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "./Header";
 import { Footer, SectionIntro } from "./Sections";
 import { Bunting } from "./Decorations";
 import { PartyConfetti } from "./PartyConfetti";
-import { localServices, serviceLinks, type LocalService } from "@/content/local-services";
 import { siteConfig } from "@/lib/site-config";
 import garden from "@/assets/garden-lights.jpg";
 import family from "@/assets/family-tent.jpg";
 
-export function RequestButton({
-  service,
-  className = "",
-}: {
-  service?: LocalService | undefined;
-  className?: string;
-}) {
+export function RequestButton({ className = "" }: { className?: string }) {
   return (
     <Button variant="gold" size="xl" className={className} asChild>
-      <Link
-        to="/"
-        hash="aanvraag"
-        search={{
-          event: service?.event,
-          service: service?.service,
-          note: service?.note,
-          ...(service ? {} : { request: "act" as const }),
-        }}
-      >
-        {service ? "Stel je entertainment samen" : "Vraag entertainment aan"} <ArrowRight />
+      <Link to="/" hash="aanvraag" search={{ request: "act", choice: "help" }}>
+        Vraag entertainment aan <ArrowRight />
       </Link>
     </Button>
   );
 }
+
 export function ContentHero({
   title,
   intro,
   image,
   alt,
-  service,
 }: {
   title: string;
   intro: string;
   image: string;
   alt: string;
-  service?: LocalService;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-night pb-16 pt-32 text-night-foreground sm:pb-20 sm:pt-40">
@@ -61,52 +44,18 @@ export function ContentHero({
       <PartyConfetti />
       <Bunting className="absolute right-0 top-20 -z-10 hidden w-80 md:block" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {service && (
-          <nav
-            aria-label="Broodkruimel"
-            className="mb-6 flex flex-wrap items-center gap-2 text-sm text-night-foreground/85"
-          >
-            <Link to="/" className="hover:text-gold">
-              Home
-            </Link>
-            <span>/</span>
-            <Link to="/diensten" className="hover:text-gold">
-              Diensten
-            </Link>
-            <span>/</span>
-            <span aria-current="page">{service.label}</span>
-          </nav>
-        )}
         <p className="eyebrow text-gold">De Sfeermakers · Vanuit Zwolle, door heel Nederland</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight sm:text-6xl">
           {title}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-night-foreground/90">{intro}</p>
-        <RequestButton service={service} className="mt-8" />
+        <RequestButton className="mt-8" />
       </div>
     </section>
   );
 }
-export function ServiceLinkList({ exclude }: { exclude?: string }) {
-  return (
-    <ul className="flex flex-wrap justify-center gap-x-8 gap-y-4">
-      {serviceLinks
-        .filter((l) => l.to !== exclude)
-        .map((l) => (
-          <li key={l.to}>
-            <Link
-              to={l.to}
-              className="inline-flex min-h-11 items-center gap-2 font-semibold text-violet underline-offset-4 hover:underline"
-            >
-              {l.label}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </li>
-        ))}
-    </ul>
-  );
-}
-export function FAQ({ items }: { items: LocalService["faq"] }) {
+
+export function FAQ({ items }: { items: { question: string; answer: string }[] }) {
   return (
     <section className="bg-cream py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -125,107 +74,7 @@ export function FAQ({ items }: { items: LocalService["faq"] }) {
     </section>
   );
 }
-export function LocalServicePage({ page }: { page: LocalService }) {
-  return (
-    <>
-      <Header solid />
-      <main>
-        <ContentHero
-          title={page.title}
-          intro={page.intro}
-          image={page.image}
-          alt={page.alt}
-          service={page}
-        />
-        <section className="bg-cream py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-2xl font-bold text-primary sm:text-3xl">
-              De mogelijkheden in het kort
-            </h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {page.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="flex items-center gap-3 rounded-xl bg-background p-4 font-semibold text-primary shadow-sm"
-                >
-                  <Check className="h-5 w-5 shrink-0 text-gold" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-            <div
-              className={`mt-8 grid grid-cols-2 gap-3 sm:gap-4 ${page.gallery.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}
-            >
-              {page.gallery.map((g, i) => (
-                <img
-                  key={g.alt}
-                  src={g.src}
-                  alt={g.alt}
-                  loading="lazy"
-                  width={600}
-                  height={450}
-                  className={`aspect-[4/3] w-full rounded-2xl object-cover ${page.gallery.length === 3 && i === 0 ? "col-span-2 md:col-span-1" : ""}`}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-        {page.sections.map((s, i) => (
-          <section
-            key={s.title}
-            className={`${i % 2 ? "bg-cream" : "bg-background"} py-14 sm:py-20`}
-          >
-            <div className="mx-auto max-w-5xl px-4 sm:px-6">
-              <h2 className="text-3xl font-bold text-primary sm:text-4xl">{s.title}</h2>
-              <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-                {s.text}
-              </p>
-              {s.items && (
-                <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {s.items.map((item) => (
-                    <div key={item.title} className="border-t-2 border-gold pt-5">
-                      <h3 className="text-xl font-bold text-primary">{item.title}</h3>
-                      <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {i === 3 && (
-                <Button variant="link" className="mt-5 p-0 text-violet" asChild>
-                  <Link to="/hoe-het-werkt">
-                    Meer over de aanvraag <ArrowRight />
-                  </Link>
-                </Button>
-              )}
-            </div>
-          </section>
-        ))}
-        <FAQ items={page.faq} />
-        <section className="bg-background py-16">
-          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-            <h2 className="mb-6 text-3xl font-bold text-primary">
-              Meer mogelijkheden voor jouw feest
-            </h2>
-            <ServiceLinkList exclude={page.path} />
-          </div>
-        </section>
-        <section className="bg-night py-16 text-center text-night-foreground">
-          <div className="mx-auto max-w-2xl px-4">
-            <h2 className="text-3xl font-bold">Wat gaan we vieren?</h2>
-            <p className="mt-4">Geef je wensen door en ontdek wat bij jouw plannen past.</p>
-            <RequestButton service={page} className="mt-8" />
-            <p className="mt-5">
-              <Link to="/contact" className="underline underline-offset-4 hover:text-gold">
-                Contact met De Sfeermakers
-              </Link>
-            </p>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
-}
+
 export function LocalSection() {
   return (
     <section className="bg-cream py-14 sm:py-20">
@@ -240,9 +89,11 @@ export function LocalSection() {
           naar evenementen door heel Nederland. We zijn gespecialiseerd in sfeer en entertainment,
           niet in verhuur of volledige evenementorganisatie.
         </p>
-        <div className="mt-6">
-          <ServiceLinkList />
-        </div>
+        <Button variant="brand" size="xl" className="mt-8" asChild>
+          <Link to="/acts">
+            Ontdek onze sfeeracts <ArrowRight />
+          </Link>
+        </Button>
         <p className="mt-6 flex justify-center gap-6">
           <Link to="/over-ons" className="font-semibold text-violet hover:underline">
             Over ons
@@ -255,6 +106,7 @@ export function LocalSection() {
     </section>
   );
 }
+
 export function AboutPage() {
   return (
     <>
@@ -300,12 +152,12 @@ export function AboutPage() {
           <div className="mx-auto max-w-4xl px-4 text-center">
             <h2 className="text-3xl font-bold text-primary">Ontdek wat bij jouw feest past</h2>
             <p className="mt-5 text-muted-foreground">
-              Laat je inspireren door voorbeelden van sfeeracts, ontdek de entertainmentcategorieën
-              en ontdek wat bij jouw gelegenheid past.
+              Laat je inspireren door voorbeelden van sfeeracts en ontdek welke sfeer bij jouw
+              gelegenheid past. Iedere invulling stemmen we persoonlijk op maat af.
             </p>
             <Button variant="brand" size="xl" className="mt-6" asChild>
-              <Link to="/diensten">
-                Bekijk alle diensten <ArrowRight />
+              <Link to="/acts">
+                Bekijk onze sfeeracts <ArrowRight />
               </Link>
             </Button>
           </div>
@@ -325,6 +177,7 @@ export function AboutPage() {
     </>
   );
 }
+
 export function ContactPage() {
   return (
     <>
@@ -367,7 +220,7 @@ export function ContactPage() {
                 to="/hoe-het-werkt"
                 className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-violet"
               >
-                Zo werkt het <ArrowRight className="h-4 w-4" />
+                Zo werkt het <ArrowRight />
               </Link>
             </div>
           </div>

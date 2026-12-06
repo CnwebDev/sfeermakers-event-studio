@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Check,
-  Music2,
   Play,
   Share2,
   Sparkles,
@@ -13,9 +12,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import {
   acts,
   actCategories,
-  homepageActCategories,
   relatedActs,
-  findAct,
   findActCategory,
   nationwide,
   requestChoiceLabel,
@@ -27,11 +24,7 @@ import { Footer, SectionIntro } from "./Sections";
 import { CompactRequestForm } from "./CompactRequestForm";
 import { emptyRequest } from "@/lib/request";
 import { siteOrigin } from "@/lib/site-config";
-import theatricalWelcome from "@/assets/theatrical-welcome.jpg";
-import theatricalStreet from "@/assets/theatrical-street.jpg";
 import theatricalBusiness from "@/assets/theatrical-business.jpg";
-import theatricalSurprise from "@/assets/theatrical-surprise.jpg";
-import kidsParty from "@/assets/kids-party.jpg";
 
 export function ActRequestButton({
   act,
@@ -115,77 +108,6 @@ export function ActCard({ act }: { act: Act }) {
         </Button>
       </div>
     </article>
-  );
-}
-
-const homepageCategoryImages: Record<string, { url: string; alt: string }> = {
-  straattheater: {
-    url: theatricalStreet,
-    alt: "Sfeerimpressie van interactief straattheater op een Nederlandse markt",
-  },
-  kinderentertainment: {
-    url: kidsParty,
-    alt: "Sfeerimpressie van een vrolijk kinderfeest in de tuin",
-  },
-  bedrijfsentertainment: {
-    url: theatricalBusiness,
-    alt: "Sfeerimpressie van een theatrale act tijdens een informele bedrijfsborrel",
-  },
-  seizoensacts: {
-    url: theatricalSurprise,
-    alt: "Sfeerimpressie van een theatraal themamoment met paarse gordijnen",
-  },
-  zorginstellingen: {
-    url: theatricalWelcome,
-    alt: "Sfeerimpressie van een persoonlijke theatrale ontmoeting tussen gasten",
-  },
-};
-
-export function CategoryCards({ homepage = false }: { homepage?: boolean }) {
-  const categories = homepage ? homepageActCategories : actCategories;
-  const entries = categories.map((c) => ({ category: c, title: c.name, featured: c.featured }));
-  return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {entries.map(({ category, title, featured }) => {
-        const image = homepage
-          ? homepageCategoryImages[category.slug]
-          : findAct(featured)?.images[0];
-        return (
-          <Link
-            key={title}
-            to="/diensten/$category"
-            params={{ category: category.slug }}
-            className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-shadow hover:shadow-soft"
-          >
-            <div className="aspect-[4/3] overflow-hidden bg-muted">
-              {image ? (
-                <img
-                  src={image.url}
-                  alt={image.alt}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  className={`h-full w-full ${homepage ? "object-cover" : "object-contain"} transition-transform duration-500 motion-safe:group-hover:scale-[1.03]`}
-                />
-              ) : (
-                <div className="grid h-full place-items-center bg-accent text-primary">
-                  <Music2 className="h-16 w-16" />
-                </div>
-              )}
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="text-xl font-bold text-primary">{title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {category.intro}
-              </p>
-              <span className="mt-4 inline-flex items-center gap-2 font-semibold text-violet">
-                Bekijk de mogelijkheden <ArrowRight className="h-4 w-4" />
-              </span>
-            </div>
-          </Link>
-        );
-      })}
-    </div>
   );
 }
 
@@ -364,8 +286,8 @@ export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: 
         </div>
         <div className="mt-10 text-center">
           <Button variant="brand" size="xl" asChild>
-            <Link to="/acts-in-beeld">
-              Alle foto's en video's <ArrowRight />
+            <Link to="/acts">
+              Ontdek alle sfeeracts <ArrowRight />
             </Link>
           </Button>
         </div>
@@ -419,12 +341,16 @@ export function ActDetailPage({ act }: { act: Act }) {
             className="flex flex-wrap items-center gap-2 text-sm text-violet"
             aria-label="Broodkruimel"
           >
-            <Link to="/diensten">Diensten</Link>
+            <Link to="/">Home</Link>
             <span>/</span>
+            <Link to="/acts">Sfeeracts</Link>
             {category && (
-              <Link to="/diensten/$category" params={{ category: category.slug }}>
-                {category.name}
-              </Link>
+              <>
+                <span>/</span>
+                <Link to="/acts" search={{ category: category.slug }}>
+                  {category.name}
+                </Link>
+              </>
             )}
             <span>/</span>
             <span aria-current="page">{act.name}</span>
@@ -535,87 +461,6 @@ export function ActDetailPage({ act }: { act: Act }) {
   );
 }
 
-export function CategoryPage({ category }: { category: ActCategory }) {
-  const selected = acts.filter(
-    (a) => a.category === category.slug || category.slug === "op-maat",
-  );
-  return (
-    <>
-      <Header solid />
-      <main className="bg-cream pt-28 sm:pt-36">
-        <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-          <nav aria-label="Broodkruimel" className="text-sm text-violet">
-            <Link to="/diensten">Diensten</Link> / <span aria-current="page">{category.name}</span>
-          </nav>
-          <p className="eyebrow mt-8 text-violet">{nationwide}</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-extrabold text-primary [overflow-wrap:anywhere] sm:text-6xl">
-            {category.title}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            {category.intro}
-          </p>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            <strong className="font-semibold text-primary">Geen feest is hetzelfde. Alles stemmen we persoonlijk op maat af.</strong>{" "}
-            De voorbeelden op deze pagina zijn ter inspiratie, niet om je keuze te beperken.
-            Vertel ons wat je wilt beleven; samen zoeken we het personage, de invulling en de sfeer
-            die bij jouw evenement passen.
-          </p>
-          <ActRequestButton category={category} className="mt-8" />
-          <h2 className="mt-14 text-3xl font-bold text-primary">De mogelijkheden</h2>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            {category.context}
-          </p>
-          {selected.length > 0 && (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {selected.map((a) => (
-                <ActCard key={a.slug} act={a} />
-              ))}
-            </div>
-          )}
-          {category.slug === "zorginstellingen" && (
-            <Button variant="brand" asChild className="mt-8">
-              <Link to="/entertainment-zorginstellingen">
-                Meer over entertainment voor ouderen <ArrowRight />
-              </Link>
-            </Button>
-          )}
-          {category.slug === "kinderentertainment" && (
-            <Button variant="link" asChild className="mt-6 px-0">
-              <Link to="/kinderfeestje-organiseren-zwolle">
-                Meer over entertainment op een kinderfeest <ArrowRight />
-              </Link>
-            </Button>
-          )}
-          <section className="mt-14 border-t border-border pt-10">
-            <h2 className="text-3xl font-bold text-primary">Wat helpt bij jouw aanvraag?</h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-              De datum, plaats, doelgroep en gewenste sfeer geven richting aan een passend voorstel.
-              Sfeermaker is gevestigd in Zwolle en levert entertainment door heel Nederland.
-              Prijzen, duur en beschikbaarheid worden voor jouw aanvraag besproken.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-4">
-              {actCategories
-                .filter((c) => c.slug !== category.slug)
-                .map((c) => (
-                  <Link
-                    key={c.slug}
-                    to="/diensten/$category"
-                    params={{ category: c.slug }}
-                    className="inline-flex min-h-11 items-center gap-2 font-semibold text-violet"
-                  >
-                    {c.name}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                ))}
-            </div>
-          </section>
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
-}
-
 export function ContentUnavailable() {
   return (
     <>
@@ -701,7 +546,7 @@ export function BusinessPage() {
                   <h3 className="text-xl font-bold text-primary">{item.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
                   <Button variant="link" asChild className="mt-3 px-0">
-                    <Link to="/diensten/$category" params={{ category: item.category }}>
+                    <Link to="/acts" search={{ category: item.category }}>
                       Bekijk passende acts <ArrowRight />
                     </Link>
                   </Button>
@@ -709,7 +554,7 @@ export function BusinessPage() {
               ))}
             </div>
             <Button variant="link" asChild className="mt-5 px-0">
-              <Link to="/entertainment-zorginstellingen">
+              <Link to="/acts" search={{ category: "zorginstellingen" }}>
                 Entertainment voor zorginstellingen <ArrowRight />
               </Link>
             </Button>
@@ -733,65 +578,6 @@ export function BusinessPage() {
             />
           </div>
         </section>
-      </main>
-      <Footer />
-    </>
-  );
-}
-
-export function CarePage() {
-  const category = actCategories.find((c) => c.slug === "zorginstellingen");
-  return (
-    <>
-      <Header solid />
-      <main className="bg-cream pt-28 sm:pt-36">
-        <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-          <p className="eyebrow text-violet">Aandacht voor elkaar</p>
-          <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">
-            Entertainment voor ouderen en zorginstellingen
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Een gezellig moment voor bewoners van verzorgingstehuizen, ouderencentra en zorgcentra.
-            Sfeermaker denkt mee over persoonlijke interactie en passende sfeer tijdens een
-            activiteitenmiddag. {nationwide}.
-          </p>
-          <ActRequestButton category={category} className="mt-8" label="Bespreek jouw wensen" />
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {[
-              {
-                title: "Nostalgie en herkenning",
-                text: "Liedjes uit grootmoeders tijd en herkenbare muziek kunnen richting geven aan je wens. Een specifieke muzikale act of artiest stemmen we eerst af.",
-              },
-              {
-                title: "Persoonlijke interactie",
-                text: "Vertel ons wat bewoners prettig vinden: rustig contact, samen meedoen of vooral luisteren en kijken. De groep en setting vormen het uitgangspunt.",
-              },
-              {
-                title: "Een passend moment",
-                text: "Geef het aantal deelnemers, de beschikbare ruimte en bijzondere aandachtspunten door. Zo bespreken we een voorstel dat aansluit op jouw activiteitenmiddag.",
-              },
-            ].map((i) => (
-              <div key={i.title} className="border-t border-border pt-5">
-                <Music2 className="h-7 w-7 text-violet" />
-                <h2 className="mt-4 text-2xl font-bold text-primary">{i.title}</h2>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{i.text}</p>
-              </div>
-            ))}
-          </div>
-          <section className="mt-14 border-t border-border pt-10">
-            <h2 className="text-3xl font-bold text-primary">Van wens naar voorstel</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Je hoeft nog geen artiest te kiezen. Beschrijf de bewoners, het gewenste thema en de
-              praktische mogelijkheden. We bespreken de invulling persoonlijk; concrete uitvoeringen
-              en beschikbaarheid worden niet vooraf beloofd.
-            </p>
-            <ActRequestButton
-              category={category}
-              label="Help ons passend entertainment kiezen"
-              className="mt-8"
-            />
-          </section>
-        </div>
       </main>
       <Footer />
     </>

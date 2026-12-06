@@ -12,23 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ActsRouteImport } from './routes/acts'
-import { Route as ActsInBeeldRouteImport } from './routes/acts-in-beeld'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as BuurtfeestOrganiserenZwolleRouteImport } from './routes/buurtfeest-organiseren-zwolle'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DienstenRouteImport } from './routes/diensten'
-import { Route as EntertainmentZorginstellingenRouteImport } from './routes/entertainment-zorginstellingen'
-import { Route as FeestverhuurZwolleRouteImport } from './routes/feestverhuur-zwolle'
 import { Route as HoeHetWerktRouteImport } from './routes/hoe-het-werkt'
-import { Route as KinderfeestjeOrganiserenZwolleRouteImport } from './routes/kinderfeestje-organiseren-zwolle'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as ProjectenRouteImport } from './routes/projecten'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SpringkussensHurenZwolleRouteImport } from './routes/springkussens-huren-zwolle'
 import { Route as ZakelijkSamenwerkenRouteImport } from './routes/zakelijk-samenwerken'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ActsSlugRouteImport } from './routes/acts_.$slug'
-import { Route as DienstenCategoryRouteImport } from './routes/diensten_.$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -44,41 +36,14 @@ const ActsRoute = ActsRouteImport.update({
   path: '/acts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ActsInBeeldRoute = ActsInBeeldRouteImport.update({
-  id: '/acts-in-beeld',
-  path: '/acts-in-beeld',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BuurtfeestOrganiserenZwolleRoute =
-  BuurtfeestOrganiserenZwolleRouteImport.update({
-    id: '/buurtfeest-organiseren-zwolle',
-    path: '/buurtfeest-organiseren-zwolle',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DienstenRoute = DienstenRouteImport.update({
-  id: '/diensten',
-  path: '/diensten',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EntertainmentZorginstellingenRoute =
-  EntertainmentZorginstellingenRouteImport.update({
-    id: '/entertainment-zorginstellingen',
-    path: '/entertainment-zorginstellingen',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const FeestverhuurZwolleRoute = FeestverhuurZwolleRouteImport.update({
-  id: '/feestverhuur-zwolle',
-  path: '/feestverhuur-zwolle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HoeHetWerktRoute = HoeHetWerktRouteImport.update({
@@ -86,12 +51,6 @@ const HoeHetWerktRoute = HoeHetWerktRouteImport.update({
   path: '/hoe-het-werkt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KinderfeestjeOrganiserenZwolleRoute =
-  KinderfeestjeOrganiserenZwolleRouteImport.update({
-    id: '/kinderfeestje-organiseren-zwolle',
-    path: '/kinderfeestje-organiseren-zwolle',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const OverOnsRoute = OverOnsRouteImport.update({
   id: '/over-ons',
   path: '/over-ons',
@@ -107,12 +66,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SpringkussensHurenZwolleRoute =
-  SpringkussensHurenZwolleRouteImport.update({
-    id: '/springkussens-huren-zwolle',
-    path: '/springkussens-huren-zwolle',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ZakelijkSamenwerkenRoute = ZakelijkSamenwerkenRouteImport.update({
   id: '/zakelijk-samenwerken',
   path: '/zakelijk-samenwerken',
@@ -128,164 +81,103 @@ const ActsSlugRoute = ActsSlugRouteImport.update({
   path: '/acts/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DienstenCategoryRoute = DienstenCategoryRouteImport.update({
-  id: '/diensten_/$category',
-  path: '/diensten/$category',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acts': typeof ActsRoute
-  '/acts-in-beeld': typeof ActsInBeeldRoute
   '/auth': typeof AuthRoute
-  '/buurtfeest-organiseren-zwolle': typeof BuurtfeestOrganiserenZwolleRoute
   '/contact': typeof ContactRoute
-  '/diensten': typeof DienstenRoute
-  '/entertainment-zorginstellingen': typeof EntertainmentZorginstellingenRoute
-  '/feestverhuur-zwolle': typeof FeestverhuurZwolleRoute
   '/hoe-het-werkt': typeof HoeHetWerktRoute
-  '/kinderfeestje-organiseren-zwolle': typeof KinderfeestjeOrganiserenZwolleRoute
   '/over-ons': typeof OverOnsRoute
   '/projecten': typeof ProjectenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/springkussens-huren-zwolle': typeof SpringkussensHurenZwolleRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/acts/$slug': typeof ActsSlugRoute
-  '/diensten/$category': typeof DienstenCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acts': typeof ActsRoute
-  '/acts-in-beeld': typeof ActsInBeeldRoute
   '/auth': typeof AuthRoute
-  '/buurtfeest-organiseren-zwolle': typeof BuurtfeestOrganiserenZwolleRoute
   '/contact': typeof ContactRoute
-  '/diensten': typeof DienstenRoute
-  '/entertainment-zorginstellingen': typeof EntertainmentZorginstellingenRoute
-  '/feestverhuur-zwolle': typeof FeestverhuurZwolleRoute
   '/hoe-het-werkt': typeof HoeHetWerktRoute
-  '/kinderfeestje-organiseren-zwolle': typeof KinderfeestjeOrganiserenZwolleRoute
   '/over-ons': typeof OverOnsRoute
   '/projecten': typeof ProjectenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/springkussens-huren-zwolle': typeof SpringkussensHurenZwolleRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/acts/$slug': typeof ActsSlugRoute
-  '/diensten/$category': typeof DienstenCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/acts': typeof ActsRoute
-  '/acts-in-beeld': typeof ActsInBeeldRoute
   '/auth': typeof AuthRoute
-  '/buurtfeest-organiseren-zwolle': typeof BuurtfeestOrganiserenZwolleRoute
   '/contact': typeof ContactRoute
-  '/diensten': typeof DienstenRoute
-  '/entertainment-zorginstellingen': typeof EntertainmentZorginstellingenRoute
-  '/feestverhuur-zwolle': typeof FeestverhuurZwolleRoute
   '/hoe-het-werkt': typeof HoeHetWerktRoute
-  '/kinderfeestje-organiseren-zwolle': typeof KinderfeestjeOrganiserenZwolleRoute
   '/over-ons': typeof OverOnsRoute
   '/projecten': typeof ProjectenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/springkussens-huren-zwolle': typeof SpringkussensHurenZwolleRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/acts_/$slug': typeof ActsSlugRoute
-  '/diensten_/$category': typeof DienstenCategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/acts'
-    | '/acts-in-beeld'
     | '/auth'
-    | '/buurtfeest-organiseren-zwolle'
     | '/contact'
-    | '/diensten'
-    | '/entertainment-zorginstellingen'
-    | '/feestverhuur-zwolle'
     | '/hoe-het-werkt'
-    | '/kinderfeestje-organiseren-zwolle'
     | '/over-ons'
     | '/projecten'
     | '/sitemap.xml'
-    | '/springkussens-huren-zwolle'
     | '/zakelijk-samenwerken'
     | '/admin'
     | '/acts/$slug'
-    | '/diensten/$category'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/acts'
-    | '/acts-in-beeld'
     | '/auth'
-    | '/buurtfeest-organiseren-zwolle'
     | '/contact'
-    | '/diensten'
-    | '/entertainment-zorginstellingen'
-    | '/feestverhuur-zwolle'
     | '/hoe-het-werkt'
-    | '/kinderfeestje-organiseren-zwolle'
     | '/over-ons'
     | '/projecten'
     | '/sitemap.xml'
-    | '/springkussens-huren-zwolle'
     | '/zakelijk-samenwerken'
     | '/admin'
     | '/acts/$slug'
-    | '/diensten/$category'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/acts'
-    | '/acts-in-beeld'
     | '/auth'
-    | '/buurtfeest-organiseren-zwolle'
     | '/contact'
-    | '/diensten'
-    | '/entertainment-zorginstellingen'
-    | '/feestverhuur-zwolle'
     | '/hoe-het-werkt'
-    | '/kinderfeestje-organiseren-zwolle'
     | '/over-ons'
     | '/projecten'
     | '/sitemap.xml'
-    | '/springkussens-huren-zwolle'
     | '/zakelijk-samenwerken'
     | '/_authenticated/admin'
     | '/acts_/$slug'
-    | '/diensten_/$category'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ActsRoute: typeof ActsRoute
-  ActsInBeeldRoute: typeof ActsInBeeldRoute
   AuthRoute: typeof AuthRoute
-  BuurtfeestOrganiserenZwolleRoute: typeof BuurtfeestOrganiserenZwolleRoute
   ContactRoute: typeof ContactRoute
-  DienstenRoute: typeof DienstenRoute
-  EntertainmentZorginstellingenRoute: typeof EntertainmentZorginstellingenRoute
-  FeestverhuurZwolleRoute: typeof FeestverhuurZwolleRoute
   HoeHetWerktRoute: typeof HoeHetWerktRoute
-  KinderfeestjeOrganiserenZwolleRoute: typeof KinderfeestjeOrganiserenZwolleRoute
   OverOnsRoute: typeof OverOnsRoute
   ProjectenRoute: typeof ProjectenRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  SpringkussensHurenZwolleRoute: typeof SpringkussensHurenZwolleRoute
   ZakelijkSamenwerkenRoute: typeof ZakelijkSamenwerkenRoute
   ActsSlugRoute: typeof ActsSlugRoute
-  DienstenCategoryRoute: typeof DienstenCategoryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -311,25 +203,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/acts-in-beeld': {
-      id: '/acts-in-beeld'
-      path: '/acts-in-beeld'
-      fullPath: '/acts-in-beeld'
-      preLoaderRoute: typeof ActsInBeeldRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/buurtfeest-organiseren-zwolle': {
-      id: '/buurtfeest-organiseren-zwolle'
-      path: '/buurtfeest-organiseren-zwolle'
-      fullPath: '/buurtfeest-organiseren-zwolle'
-      preLoaderRoute: typeof BuurtfeestOrganiserenZwolleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -339,39 +217,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/diensten': {
-      id: '/diensten'
-      path: '/diensten'
-      fullPath: '/diensten'
-      preLoaderRoute: typeof DienstenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/entertainment-zorginstellingen': {
-      id: '/entertainment-zorginstellingen'
-      path: '/entertainment-zorginstellingen'
-      fullPath: '/entertainment-zorginstellingen'
-      preLoaderRoute: typeof EntertainmentZorginstellingenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/feestverhuur-zwolle': {
-      id: '/feestverhuur-zwolle'
-      path: '/feestverhuur-zwolle'
-      fullPath: '/feestverhuur-zwolle'
-      preLoaderRoute: typeof FeestverhuurZwolleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/hoe-het-werkt': {
       id: '/hoe-het-werkt'
       path: '/hoe-het-werkt'
       fullPath: '/hoe-het-werkt'
       preLoaderRoute: typeof HoeHetWerktRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kinderfeestje-organiseren-zwolle': {
-      id: '/kinderfeestje-organiseren-zwolle'
-      path: '/kinderfeestje-organiseren-zwolle'
-      fullPath: '/kinderfeestje-organiseren-zwolle'
-      preLoaderRoute: typeof KinderfeestjeOrganiserenZwolleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/over-ons': {
@@ -395,13 +245,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/springkussens-huren-zwolle': {
-      id: '/springkussens-huren-zwolle'
-      path: '/springkussens-huren-zwolle'
-      fullPath: '/springkussens-huren-zwolle'
-      preLoaderRoute: typeof SpringkussensHurenZwolleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/zakelijk-samenwerken': {
       id: '/zakelijk-samenwerken'
       path: '/zakelijk-samenwerken'
@@ -423,13 +266,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/diensten_/$category': {
-      id: '/diensten_/$category'
-      path: '/diensten/$category'
-      fullPath: '/diensten/$category'
-      preLoaderRoute: typeof DienstenCategoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -448,22 +284,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ActsRoute: ActsRoute,
-  ActsInBeeldRoute: ActsInBeeldRoute,
   AuthRoute: AuthRoute,
-  BuurtfeestOrganiserenZwolleRoute: BuurtfeestOrganiserenZwolleRoute,
   ContactRoute: ContactRoute,
-  DienstenRoute: DienstenRoute,
-  EntertainmentZorginstellingenRoute: EntertainmentZorginstellingenRoute,
-  FeestverhuurZwolleRoute: FeestverhuurZwolleRoute,
   HoeHetWerktRoute: HoeHetWerktRoute,
-  KinderfeestjeOrganiserenZwolleRoute: KinderfeestjeOrganiserenZwolleRoute,
   OverOnsRoute: OverOnsRoute,
   ProjectenRoute: ProjectenRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  SpringkussensHurenZwolleRoute: SpringkussensHurenZwolleRoute,
   ZakelijkSamenwerkenRoute: ZakelijkSamenwerkenRoute,
   ActsSlugRoute: ActsSlugRoute,
-  DienstenCategoryRoute: DienstenCategoryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
