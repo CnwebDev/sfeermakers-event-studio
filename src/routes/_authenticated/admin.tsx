@@ -6,9 +6,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Beheer | De Sfeermakers" },
-      { name: "description", content: "Beheer aanvragen, formulieropties, sfeeracts en actcategorieën van De Sfeermakers." },
+      { name: "description", content: "Beheer homepagekaarten, afbeeldingen, formulieropties, aanvragen en sfeeracts van De Sfeermakers." },
       { property: "og:title", content: "Beheer | De Sfeermakers" },
-      { property: "og:description", content: "Beheer aanvragen, formulieropties, sfeeracts en actcategorieën van De Sfeermakers." },
+      { property: "og:description", content: "Beheer homepagekaarten, afbeeldingen, formulieropties, aanvragen en sfeeracts van De Sfeermakers." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },

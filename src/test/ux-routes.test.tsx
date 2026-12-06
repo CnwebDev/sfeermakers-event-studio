@@ -14,10 +14,22 @@ const render = (ui: ReactElement) =>
 import { acts, actCategories, findAct } from "@/content/acts";
 import { CATEGORIES } from "@/components/site/data";
 import { MultiStepForm } from "@/components/site/MultiStepForm";
+import { blankHomepageRequest } from "@/content/homepage-cards";
 
 afterEach(cleanup);
 
 describe("two existing request routes", () => {
+  it("homepage card resets previous choices and contact data before opening the icon-selection wizard", () => {
+    const view = render(<MultiStepForm preset={{ events: [], nonce: 1, request: "act", choice: "act:butler-piet-positief" }} />);
+    fireEvent.change(screen.getByLabelText("Naam *"), { target: { value: "Robin" } });
+    fireEvent.change(screen.getByLabelText("Type evenement *"), { target: { value: "bedrijfsfeest" } });
+    fireEvent.click(screen.getByRole("button", { name: "Stel jouw entertainment samen" }));
+    view.rerender(<MultiStepForm preset={blankHomepageRequest(2)} />);
+    expect(screen.getByRole("checkbox", { name: "Bedrijfsfeest" })).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(screen.getByRole("button", { name: "Alleen een act aanvragen" }));
+    expect(screen.getByLabelText("Naam *")).toHaveValue("");
+    expect(screen.getByLabelText("Act of categorie *")).toHaveValue("");
+  });
   it("opens the wizard for the explicit event route", () => {
     render(<MultiStepForm preset={{ events: [], nonce: 1, request: "event" }} />);
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");

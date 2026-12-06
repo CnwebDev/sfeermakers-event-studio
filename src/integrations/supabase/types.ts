@@ -147,6 +147,46 @@ export type Database = {
         }
         Relationships: []
       }
+      homepage_cards: {
+        Row: {
+          active: boolean
+          created_at: string
+          description: string
+          icon: string
+          id: string
+          image_alt: string
+          image_url: string
+          slug: string
+          sort_order: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          description?: string
+          icon?: string
+          id?: string
+          image_alt?: string
+          image_url?: string
+          slug: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          description?: string
+          icon?: string
+          id?: string
+          image_alt?: string
+          image_url?: string
+          slug?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
       requests: {
         Row: {
           created_at: string

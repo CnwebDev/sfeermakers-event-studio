@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { CATEGORIES, type Icon } from "./data";
+import { useHomepageCards } from "@/hooks/use-homepage-cards";
 import logo from "@/assets/logo-sfeermakers.png";
 import streetParty from "@/assets/street-party.jpg";
 import kidsParty from "@/assets/kids-party.jpg";
@@ -120,7 +121,7 @@ export function ServiceCard({
       <Link
         to="/"
         hash="aanvraag"
-        search={{ event: c.preselect[0], service: c.servicePreset?.[0], note: c.notePreset }}
+        search={{ request: "event" }}
       >
         {content}
       </Link>
@@ -132,9 +133,10 @@ export function Services({
   onSelect,
   onCta,
 }: {
-  onSelect: (category: (typeof CATEGORIES)[number]) => void;
+  onSelect: () => void;
   onCta: () => void;
 }) {
+  const { data: cards = CATEGORIES } = useHomepageCards();
   return (
     <section id="diensten" className="relative overflow-hidden bg-cream py-20 sm:py-28">
       <Balloons count={3} className="absolute -left-4 top-10 hidden w-28 lg:block xl:w-36" />
@@ -146,8 +148,8 @@ export function Services({
           intro="Sfeeracts, typetjes en persoonlijk entertainment voor jouw gelegenheid. De sfeerfoto’s zijn illustratief; ieder feest is anders en de invulling stemmen we samen op maat af."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {CATEGORIES.map((c) => (
-            <ServiceCard key={c.title} c={c} onSelect={() => onSelect(c)} />
+          {cards.map((c, index) => (
+            <ServiceCard key={`${c.title}-${index}`} c={c} onSelect={onSelect} />
           ))}
         </div>
         <div className="mt-12 text-center">

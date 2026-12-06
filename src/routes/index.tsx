@@ -2,7 +2,8 @@ import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useState, useEffect } from "react";
-import { type Category, EVENT_TYPES, SERVICES_NEEDED } from "@/components/site/data";
+import { EVENT_TYPES, SERVICES_NEEDED } from "@/components/site/data";
+import { blankHomepageRequest } from "@/content/homepage-cards";
 import { Reviews } from "@/components/site/Reviews";
 import { Header } from "@/components/site/Header";
 import { Hero, HeroBenefits } from "@/components/site/Hero";
@@ -74,6 +75,7 @@ function Index() {
     nonce: number;
     request?: "act" | "business" | "event";
     choice?: string;
+    reset?: boolean;
   }>({ events: [], services: [], notes: "", nonce: 0 });
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -124,15 +126,8 @@ function Index() {
     }));
     setOpen(true);
   };
-  const selectCategory = (c: Category) => {
-    setPreset((p) => ({
-      events: c.preselect,
-      services: c.servicePreset ?? [],
-      notes: c.notePreset ?? "",
-      nonce: p.nonce + 1,
-      request: "event",
-      choice: "",
-    }));
+  const selectCategory = () => {
+    setPreset((p) => blankHomepageRequest(p.nonce + 1));
     setOpen(true);
   };
 

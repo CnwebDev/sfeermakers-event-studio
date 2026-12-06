@@ -1,4 +1,10 @@
 
+# Beheerbare homepagekaarten en icoonkiezer
+- [x] Homepagekaarten opslaan en beheren, inclusief afbeeldingen uploaden, iconen, zichtbaarheid en volgorde.
+- [x] Alle bestaande icoonvelden in beheer vervangen door een visuele, doorzoekbare modal.
+- [x] Homepagekaarten openen een lege evenementenwizard met icoonkeuzes; overige aanvraagroutes behouden.
+- [x] Opslag, rechten, beheerflow en desktop/mobiel getest; 56 tests geslaagd, tijdelijke kaart en upload verwijderd.
+
 # Beheerbare Sfeeracts-catalogus
 - [x] Bestaande categorieën, acts en inspiratiekaarten als beheerde startcatalogus overnemen.
 - [x] Beheer voor categorieën en acts toevoegen, met een of meerdere categorieën per act.

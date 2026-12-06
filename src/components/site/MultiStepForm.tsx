@@ -204,6 +204,7 @@ export function MultiStepForm({
     notes?: string;
     request?: "act" | "business" | "event";
     choice?: string;
+    reset?: boolean;
   };
 }) {
   const [step, setStep] = useState(0);
@@ -225,10 +226,10 @@ export function MultiStepForm({
     setCompact(preset.request === "act" || preset.request === "business");
     setChoice(preset.choice ?? "");
     setS((p) => ({
-      ...p,
-      events: Array.from(new Set([...p.events, ...preset.events])),
-      services: Array.from(new Set([...p.services, ...(preset.services ?? [])])),
-      notes: preset.notes ? [p.notes, preset.notes].filter(Boolean).join("\n") : p.notes,
+      ...(preset.reset ? emptyForm() : p),
+      events: Array.from(new Set([...(preset.reset ? [] : p.events), ...preset.events])),
+      services: Array.from(new Set([...(preset.reset ? [] : p.services), ...(preset.services ?? [])])),
+      notes: preset.reset ? (preset.notes ?? "") : preset.notes ? [p.notes, preset.notes].filter(Boolean).join("\n") : p.notes,
     }));
     const labels = [
       ...(preset.services ?? []).map((i) => SERVICES_NEEDED.find((o) => o.id === i)?.label),

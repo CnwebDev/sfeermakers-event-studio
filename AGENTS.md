@@ -28,3 +28,6 @@
 - Explicit homepage request search modes select the existing compact form or wizard; both share browser-only state and preserve entered values when switching.
 - Request form options live as plain serializable data in src/content/request-options.ts with string icon keys resolved by src/components/site/icon-registry.ts; this lets a future admin/database supply them without code changes.
 - Homepage request forms open in RequestModal (Radix modal={false} + forceMount + own overlay) so entered values survive closing; modal forceMount leaves the page aria-hidden.
+- Homepage occasion cards use Cloud homepage_cards with stable-slug bundled image fallbacks; private uploads are stored as storage paths and signed at read time so previews never persist expiring URLs.
+- Admin icon fields share the searchable visual IconPicker; store registry keys rather than icon components so configuration stays serializable.
+- Homepage card clicks explicitly reset the existing wizard to blank choices; other request entry points preserve their existing draft/preset behavior.

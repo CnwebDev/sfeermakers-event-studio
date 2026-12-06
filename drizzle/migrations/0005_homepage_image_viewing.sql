@@ -1,0 +1,1 @@
+CREATE POLICY "Visitors view visible homepage images" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'homepage-images' AND EXISTS (SELECT 1 FROM public.homepage_cards c WHERE c.active AND c.image_url = 'storage:' || storage.objects.name));

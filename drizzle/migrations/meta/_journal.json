@@ -29,6 +29,20 @@
       "when": 1796550141406,
       "tag": "0003_save_act_and_categories_atomically",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796551021473,
+      "tag": "0004_managed_homepage_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796551037857,
+      "tag": "0005_homepage_image_viewing",
+      "breakpoints": true
     }
   ]
 }

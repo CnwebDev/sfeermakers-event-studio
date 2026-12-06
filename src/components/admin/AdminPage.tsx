@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { iconRegistry } from "@/components/site/icon-registry";
+import { IconPicker } from "@/components/admin/IconPicker";
+import { HomepageCardsAdmin } from "@/components/admin/HomepageCardsAdmin";
 import { formOptionsQueryKey } from "@/hooks/use-form-options";
 import { ActCatalogAdmin } from "@/components/admin/ActCatalogAdmin";
 
@@ -70,12 +71,16 @@ export function AdminPage() {
               <TabsTrigger value="aanvragen">Aanvragen</TabsTrigger>
               <TabsTrigger value="opties">Formulieropties</TabsTrigger>
               <TabsTrigger value="sfeeracts">Sfeeracts</TabsTrigger>
+              <TabsTrigger value="homepage">Homepagekaarten</TabsTrigger>
             </TabsList>
             <TabsContent value="aanvragen" className="mt-6">
               <Requests />
             </TabsContent>
             <TabsContent value="sfeeracts" className="mt-6">
               <ActCatalogAdmin />
+            </TabsContent>
+            <TabsContent value="homepage" className="mt-6">
+              <HomepageCardsAdmin />
             </TabsContent>
             <TabsContent value="opties" className="mt-6 space-y-8">
               {LISTS.map((l) => (
@@ -258,16 +263,7 @@ function OptionList({ listKey, title, icons }: { listKey: string; title: string;
               }}
             />
             {icons && (
-              <select
-                aria-label="Icoon"
-                className="min-h-10 rounded-lg border border-input bg-card px-2 text-sm"
-                value={o.icon ?? "sparkles"}
-                onChange={(e) => save.mutate({ id: o.id, icon: e.target.value })}
-              >
-                {Object.keys(iconRegistry).map((k) => (
-                  <option key={k} value={k}>{k}</option>
-                ))}
-              </select>
+              <IconPicker label={`Icoon voor ${o.label}`} value={o.icon ?? "sparkles"} onChange={(icon) => save.mutate({ id: o.id, icon })} />
             )}
             <label className="flex items-center gap-2 text-sm">
               <Switch checked={o.active} onCheckedChange={(v) => save.mutate({ id: o.id, active: v })} />
