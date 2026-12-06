@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES } from "@/components/site/data";
 import { homepageCard } from "@/content/homepage-cards";
+import { getPublicHomepageImages } from "@/lib/homepage-images.functions";
 
 export const homepageCardsQueryKey = ["homepage-cards", "public"] as const;
 export async function resolveHomepageImages(values: string[]): Promise<Map<string, string>> {
@@ -20,8 +21,10 @@ export function useHomepageCards() {
     queryFn: async () => {
       const { data, error } = await supabase.from("homepage_cards").select("*").eq("active", true).order("sort_order").order("id");
       if (error) throw error;
-      const urls = await resolveHomepageImages(data.map(card => card.image_url));
-      return data.map(card => homepageCard(card, urls.get(card.image_url) ?? ""));
+      const publications = data.some(card => card.image_url.startsWith("storage:"))
+        ? await getPublicHomepageImages() : [];
+      const urls = new Map(publications.map(item => [item.id, item.url]));
+      return data.map(card => homepageCard(card, card.image_url.startsWith("storage:") ? urls.get(card.id) ?? "" : card.image_url));
     },
     placeholderData: CATEGORIES,
     staleTime: 5 * 60_000,

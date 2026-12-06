@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Visitors view visible homepage images" ON storage.objects;
