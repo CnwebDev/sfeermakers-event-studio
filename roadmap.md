@@ -1,9 +1,9 @@
 
 # Beheerbare Sfeeracts-catalogus
 - [x] Bestaande categorieën, acts en inspiratiekaarten als beheerde startcatalogus overnemen.
-- [ ] Beheer voor categorieën en acts toevoegen, met een of meerdere categorieën per act.
-- [ ] Openbare Sfeeracts-filters en kaarten op de beheerde catalogus aansluiten, met bestaande terugval.
-- [ ] Meervoudige categoriekoppelingen, zichtbaarheid, beheerflow en responsive weergave testen.
+- [x] Beheer voor categorieën en acts toevoegen, met een of meerdere categorieën per act.
+- [x] Openbare Sfeeracts-filters en kaarten op de beheerde catalogus aansluiten, met bestaande terugval.
+- [x] Meervoudige categoriekoppelingen, zichtbaarheid, beheerflow en responsive weergave testen; 55 tests geslaagd en tijdelijke testgegevens verwijderd.
 
 # Sfeeracts zonder detailpagina’s
 - [x] Actdetailpagina’s en alle ‘Ontdek deze act’-links verwijderen; actkaarten behouden.

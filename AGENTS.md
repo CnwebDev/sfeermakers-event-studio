@@ -15,9 +15,10 @@
 - Public content pages reuse the site Header and Footer; the homepage keeps its occasion cards, business spotlight and act videos, while service/category links use filters on the Sfeeracts overview.
 - Act/category links add validated catalog slugs to open a compact request within the same homepage form, preserving the full five-step flow and transferring entered fields between modes.
 - Party effects are bounded CSS-only decorations and hidden under reduced motion, avoiding animation libraries and input interference.
-- Typed local catalogs drive the Sfeeracts overview; act and inspiration cards share one layout without detail routes or occasion pills, and every idea belongs to a main category.
+- The Sfeeracts overview uses Cloud `acts`, `act_categories` and many-to-many `act_category_links` via `useActCatalog`; the local catalogs retain bundled image references and outage fallback so existing media remain portable. Homepage video examples and request choices stay separate from overview management.
+- Save act fields and category links through the authenticated, invoker-rights `save_act_catalog_item` RPC; its admin check and transaction prevent partial saves and unauthorized catalog changes.
 - Partner media stays in CDN asset pointers with per-act source attribution; video players mount only after an explicit click and show a source fallback on failure.
-- Sfeeracts search validation accepts only known main-category slugs; the sitemap uses static route decisions without act detail URLs.
+- Sfeeracts search syntax is validated first, then matched against active managed categories after loading; unknown or hidden filters show all acts so new admin-created categories work without route changes.
 - SEO metadata and indexability use central configuration; indexing requires an approved non-demo HTTPS production origin, preventing accidental demo indexing.
 - Sitemap paths derive from required route staticData decisions and the router; omit timestamps without authoritative page-specific content dates.
 - Reviews and projects publish only from owner-approved, verifiable collections; archive illustrative content separately so it cannot become a public testimonial.

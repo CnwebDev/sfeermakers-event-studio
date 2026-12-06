@@ -212,6 +212,20 @@ export type Database = {
         }
         Returns: boolean
       }
+      save_act_catalog_item: {
+        Args: {
+          _act_id?: string
+          _active: boolean
+          _category_ids: string[]
+          _image_alt: string
+          _image_fit: string
+          _image_url: string
+          _intro: string
+          _name: string
+          _slug: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin"

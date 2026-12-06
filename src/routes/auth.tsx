@@ -10,6 +10,11 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Beheer inloggen | De Sfeermakers" },
+      { name: "description", content: "Log in op de beveiligde beheerdersomgeving van De Sfeermakers." },
+      { property: "og:title", content: "Beheer inloggen | De Sfeermakers" },
+      { property: "og:description", content: "Log in op de beveiligde beheerdersomgeving van De Sfeermakers." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

@@ -22,6 +22,13 @@
       "when": 1796549319653,
       "tag": "0002_separate_public_and_admin_act_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796550141406,
+      "tag": "0003_save_act_and_categories_atomically",
+      "breakpoints": true
     }
   ]
 }

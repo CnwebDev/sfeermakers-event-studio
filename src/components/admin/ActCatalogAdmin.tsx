@@ -116,40 +116,18 @@ export function ActCatalogAdmin() {
       const intro = value.intro.trim();
       if (!name || !intro) throw new Error("Vul een naam en korte beschrijving in.");
       if (!value.categoryIds.length) throw new Error("Kies minimaal één categorie.");
-      const payload = {
-        name,
-        intro,
-        image_url: value.imageUrl.trim(),
-        image_alt: value.imageAlt.trim(),
-        image_fit: value.imageFit,
-        active: value.active,
-      };
-      let actId = value.id;
-      if (actId) {
-        const { error } = await supabase.from("acts").update(payload).eq("id", actId);
-        if (error) throw error;
-      } else {
-        const { data, error } = await supabase
-          .from("acts")
-          .insert({
-            ...payload,
-            slug: slugify(name),
-            sort_order: Math.max(0, ...(q.data?.acts ?? []).map((act) => act.sort_order)) + 1,
-          })
-          .select("id")
-          .single();
-        if (error) throw error;
-        actId = data.id;
-      }
-      const { error: deleteError } = await supabase
-        .from("act_category_links")
-        .delete()
-        .eq("act_id", actId);
-      if (deleteError) throw deleteError;
-      const { error: linkError } = await supabase.from("act_category_links").insert(
-        value.categoryIds.map((categoryId) => ({ act_id: actId, category_id: categoryId })),
-      );
-      if (linkError) throw linkError;
+      const { error } = await supabase.rpc("save_act_catalog_item", {
+        _slug: value.slug || slugify(name),
+        _name: name,
+        _intro: intro,
+        _image_url: value.imageUrl.trim(),
+        _image_alt: value.imageAlt.trim(),
+        _image_fit: value.imageFit,
+        _active: value.active,
+        _category_ids: value.categoryIds,
+        ...(value.id ? { _act_id: value.id } : {}),
+      });
+      if (error) throw new Error(error.code === "23505" ? "Er bestaat al een act met deze naam." : error.message);
     },
     onSuccess: () => {
       setDraft(null);
@@ -158,6 +136,7 @@ export function ActCatalogAdmin() {
   });
 
   const openNewAct = () => {
+    saveAct.reset();
     const firstCategory = q.data?.categories[0]?.id;
     setDraft({
       id: null,
@@ -172,6 +151,7 @@ export function ActCatalogAdmin() {
     });
   };
   const openAct = (act: Act) => {
+    saveAct.reset();
     setDraft({
       id: act.id,
       slug: act.slug,
@@ -207,7 +187,7 @@ export function ActCatalogAdmin() {
           De laatste wijziging is niet opgeslagen. Controleer of de naam nog niet bestaat en probeer opnieuw.
         </p>
       )}
-      <section className="rounded-2xl bg-card p-5 ring-1 ring-border" aria-labelledby="act-categories-title">
+      <section className="border-b border-border pb-8" aria-labelledby="act-categories-title">
         <h2 id="act-categories-title" className="text-xl font-bold text-primary">Categorieën</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Zichtbare categorieën verschijnen als filter boven de Sfeeracts-pagina.
@@ -267,7 +247,7 @@ export function ActCatalogAdmin() {
         </form>
       </section>
 
-      <section className="rounded-2xl bg-card p-5 ring-1 ring-border" aria-labelledby="acts-title">
+      <section aria-labelledby="acts-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 id="acts-title" className="text-xl font-bold text-primary">Acts en inspiratiekaarten</h2>
@@ -287,7 +267,7 @@ export function ActCatalogAdmin() {
               .filter((category) => act.act_category_links.some((link) => link.category_id === category.id))
               .map((category) => category.name);
             return (
-              <li key={act.id} className="flex min-w-0 gap-3 rounded-xl border border-border p-3">
+              <li key={act.id} className="flex min-w-0 gap-3 rounded-lg border border-border bg-card p-3">
                 <div className="h-20 w-16 shrink-0 overflow-hidden rounded-lg bg-muted">
                   {imageUrl && (
                     <img
@@ -333,7 +313,7 @@ export function ActCatalogAdmin() {
       </section>
 
       <Dialog open={draft !== null} onOpenChange={(open) => !open && setDraft(null)}>
-        <DialogContent className="max-h-[92svh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl">
+        <DialogContent className="max-h-[92svh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg">
           <DialogHeader>
             <DialogTitle>{draft?.id ? "Act bewerken" : "Nieuwe act"}</DialogTitle>
             <DialogDescription>
