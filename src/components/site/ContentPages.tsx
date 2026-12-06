@@ -7,7 +7,7 @@ import { Bunting } from "./Decorations";
 import { PartyConfetti } from "./PartyConfetti";
 import { siteConfig } from "@/lib/site-config";
 import garden from "@/assets/garden-lights.jpg";
-import family from "@/assets/family-tent.jpg";
+import contactActor from "@/assets/contact-theatrical-actor.jpg";
 
 export function RequestButton({ className = "" }: { className?: string }) {
   return (
@@ -24,11 +24,13 @@ export function ContentHero({
   intro,
   image,
   alt,
+  imageClassName = "object-center",
 }: {
   title: string;
   intro: string;
   image: string;
   alt: string;
+  imageClassName?: string;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-night pb-16 pt-32 text-night-foreground sm:pb-20 sm:pt-40">
@@ -38,7 +40,7 @@ export function ContentHero({
         width={1024}
         height={768}
         fetchPriority="high"
-        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        className={`absolute inset-0 -z-20 h-full w-full object-cover ${imageClassName}`}
       />
       <div className="absolute inset-0 -z-10 bg-hero-side" />
       <PartyConfetti />
@@ -186,8 +188,9 @@ export function ContactPage() {
         <ContentHero
           title="Contact met De Sfeermakers"
           intro="Een specifieke act op het oog of hulp nodig bij het kiezen? Vraag entertainment aan voor jouw evenement. Vanuit ons hoofdkantoor in Zwolle werken we door heel Nederland."
-          image={family}
-          alt="Familiefeest onder een feesttent"
+          image={contactActor}
+          alt="Sfeerimpressie van een theatrale acteur die volwassen gasten verwelkomt"
+          imageClassName="object-[76%_center] sm:object-top"
         />
         <section className="bg-background py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">

@@ -4,7 +4,7 @@ import { resolveIcon } from "@/components/site/icon-registry";
 const originalTitles: Record<string, string> = {
   bruiloften: "Bruiloften", "feesten-partijen": "Feesten & partijen", bedrijfsevenementen: "Bedrijfsevenementen",
   "foodtruck-events": "Foodtruck-events", "festivals-straattheater": "Festivals & straattheater",
-  maatwerk: "Maatwerk & bijzondere evenementen", "goochelaar-kinderfeest": "Goochelaar op een kinderfeest", kinderclown: "Kinderclown",
+  maatwerk: "Maatwerk & bijzondere evenementen", "goochelaar-kinderfeest": "Goochelaar", kinderclown: "Clown",
 };
 export function homepageFallbackImage(slug: string) {
   return CATEGORIES.find(card => card.title === originalTitles[slug])?.image ?? "";

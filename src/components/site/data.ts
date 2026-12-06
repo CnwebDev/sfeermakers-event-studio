@@ -5,10 +5,10 @@ import {
 } from "lucide-react";
 import { BuntingIcon, FireworkIcon, FoodtruckIcon, RingsIcon, TentIcon, ToastIcon } from "./brand-icons";
 import foodtruck from "@/assets/foodtruck.jpg";
-import magician from "@/assets/magician.jpg";
+import magician from "@/assets/adult-magician.jpg";
 import wedding from "@/assets/wedding.jpg";
-import party from "@/assets/party.jpg";
-import childrenClown from "@/assets/children-clown.jpg";
+import party from "@/assets/adult-party.jpg";
+import clown from "@/assets/adult-clown.jpg";
 import theatricalBusiness from "@/assets/theatrical-business.jpg";
 import theatricalStreet from "@/assets/theatrical-street.jpg";
 import theatricalSurprise from "@/assets/theatrical-surprise.jpg";
@@ -57,7 +57,7 @@ export const CATEGORIES: Category[] = [
     title: "Feesten & partijen",
     text: "Een komisch typetje en persoonlijke interactie voor jouw verjaardag of tuinfeest.",
     image: party,
-    imageAlt: "Sfeerimpressie van een gezellig verjaardagsfeest",
+    imageAlt: "Sfeerimpressie van een volwassen tuinfeest met een theatrale acteur",
     icon: ToastIcon,
     preselect: ["verjaardag"],
   },
@@ -94,24 +94,24 @@ export const CATEGORIES: Category[] = [
     preselect: ["anders"],
   },
   {
-    title: "Goochelaar op een kinderfeest",
-    text: "Vrolijke trucs en verwonderde gezichten: een beetje magie voor jouw kinderfeestje.",
+    title: "Goochelaar",
+    text: "Verrassende goocheltrucs en humor, persoonlijk afgestemd op jouw volwassen gezelschap.",
     image: magician,
-    imageAlt: "Sfeerimpressie van een goochelaar op een kinderfeest",
+    imageAlt: "Sfeerimpressie van een goochelaar die volwassen gasten vermaakt",
     icon: Wand2,
-    preselect: ["kinderfeest"],
+    preselect: ["verjaardag"],
     servicePreset: ["interactie"],
-    notePreset: "Ik heb interesse in een goochelaar op een kinderfeest.",
+    notePreset: "Ik heb interesse in een goochelaar voor een volwassen gezelschap.",
   },
   {
-    title: "Kinderclown",
-    text: "Ballonfiguren, een vrolijk personage en persoonlijke interactie met kinderen.",
-    image: childrenClown,
-    imageAlt: "Sfeerimpressie van een kinderclown met ballonnen",
+    title: "Clown",
+    text: "Een karaktervolle clown met mimiek en humor, afgestemd op jouw volwassen gezelschap.",
+    image: clown,
+    imageAlt: "Sfeerimpressie van een theatrale clown tussen volwassen feestgasten",
     icon: PartyPopper,
-    preselect: ["kinderfeest"],
+    preselect: ["verjaardag"],
     servicePreset: ["interactie"],
-    notePreset: "Ik heb interesse in een kinderclown.",
+    notePreset: "Ik heb interesse in een clown voor een volwassen gezelschap.",
   },
 
 ];

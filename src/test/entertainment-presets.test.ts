@@ -6,11 +6,11 @@ describe("new entertainment requests", () => {
     expect(CATEGORIES).toHaveLength(8);
   });
   it.each([
-    ["Goochelaar op een kinderfeest", "Ik heb interesse in een goochelaar op een kinderfeest.", "interactie"],
-    ["Kinderclown", "Ik heb interesse in een kinderclown.", "interactie"],
+    ["Goochelaar", "Ik heb interesse in een goochelaar voor een volwassen gezelschap.", "interactie"],
+    ["Clown", "Ik heb interesse in een clown voor een volwassen gezelschap.", "interactie"],
   ])("keeps the requested %s in the form preset", (title, notes, service) => {
     const category = CATEGORIES.find((c) => c.title === title);
-    expect(category?.preselect).toEqual(["kinderfeest"]);
+    expect(category?.preselect).toEqual(["verjaardag"]);
     expect(category?.servicePreset).toEqual([service]);
     expect(category?.notePreset).toBe(notes);
   });

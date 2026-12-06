@@ -80,12 +80,12 @@ describe("approved homepage and act presentation", () => {
   it("keeps eight entertainment occasion categories without partner photography on the homepage cards", () => {
     expect(CATEGORIES).toHaveLength(8);
     expect(CATEGORIES.every((category) => category.imageSource === undefined)).toBe(true);
-    expect(CATEGORIES.find((c) => c.title === "Kinderclown")?.image).not.toBe(
+    expect(CATEGORIES.find((c) => c.title === "Clown")?.image).not.toBe(
       findAct("ballonnenclown")?.images[0]?.url,
     );
   });
   it("keeps the magician and foodtruck occasion images separate from partner acts", () => {
-    for (const title of ["Goochelaar op een kinderfeest", "Foodtruck-events"]) {
+    for (const title of ["Goochelaar", "Foodtruck-events"]) {
       const category = CATEGORIES.find((c) => c.title === title);
       expect(category).toBeDefined();
       expect(category?.imageSource).toBeUndefined();

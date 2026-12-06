@@ -1,4 +1,10 @@
 
+# Volwassen uitstraling homepagekaarten en Contact
+- [x] Feesten & partijen, Goochelaar en Clown voorzien van volwassen sfeerbeelden en bijpassende teksten.
+- [x] Beheerde homepagekaarten en lokale terugval bijwerken zonder bestaande beheerfuncties te wijzigen.
+- [x] Contacthero vervangen door algemene theatrale sfeer met een acteur.
+- [x] Beheer met tijdelijke testbeheerder, homepage en Contact op desktop en mobiel gecontroleerd; 30 gerichte tests geslaagd.
+
 # Afbeeldingsbeheer met upload en link
 - [x] Eén afbeeldingskiezer voor Sfeeracts en Homepagekaarten: upload/link, voorbeeld, vervangen en terugzetten.
 - [x] Private uploads veilig tonen op beide openbare overzichten; ongebruikte conceptuploads opruimen.
