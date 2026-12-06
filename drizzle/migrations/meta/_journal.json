@@ -50,6 +50,13 @@
       "when": 1796551383039,
       "tag": "0006_restrict_homepage_storage_to_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796551706009,
+      "tag": "0007_allow_managed_act_image_uploads",
+      "breakpoints": true
     }
   ]
 }

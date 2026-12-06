@@ -1,10 +1,10 @@
-import { createServerFn } from "@tanstack/react-start";
+import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { publicHomepageImagePaths } from "./homepage-image-access";
 
 /** No caller-supplied paths: publish only images of currently visible cards. */
-export const getPublicHomepageImages = createServerFn({ method: "GET" }).handler(async () => {
+const loadPublicImages = createServerOnlyFn(async (source: "homepage_cards" | "acts") => {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
   const url = process.env["SUPABASE_URL"];
   if (!key || !url) throw new Error("Afbeeldingen konden niet worden geladen.");
@@ -17,7 +17,7 @@ export const getPublicHomepageImages = createServerFn({ method: "GET" }).handler
       return fetch(input, { ...init, headers });
     } },
   });
-  const { data: cards, error } = await publicClient.from("homepage_cards")
+  const { data: cards, error } = await publicClient.from(source)
     .select("id, active, image_url").eq("active", true);
   if (error) throw new Error("Afbeeldingen konden niet worden geladen.");
   const publications = publicHomepageImagePaths(cards);
@@ -36,3 +36,6 @@ export const getPublicHomepageImages = createServerFn({ method: "GET" }).handler
     return [{ id: item.id, url: `${browserOrigin}${signedUrl.pathname}${signedUrl.search}` }];
   });
 });
+
+export const getPublicHomepageImages = createServerFn({ method: "GET" }).handler(() => loadPublicImages("homepage_cards"));
+export const getPublicActImages = createServerFn({ method: "GET" }).handler(() => loadPublicImages("acts"));

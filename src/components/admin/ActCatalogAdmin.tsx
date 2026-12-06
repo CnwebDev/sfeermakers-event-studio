@@ -6,6 +6,10 @@ import type { Tables } from "@/integrations/supabase/types";
 import { actCatalogQueryKey } from "@/hooks/use-act-catalog";
 import { fallbackActImage } from "@/content/act-catalog";
 import { slugify } from "@/lib/act-catalog";
+import { resolveHomepageImages } from "@/hooks/use-homepage-cards";
+import { useImageUploads } from "@/hooks/use-image-uploads";
+import { validImageReference } from "@/lib/managed-images";
+import { ImageField } from "./ImageField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,6 +44,11 @@ export function ActCatalogAdmin() {
   const queryKey = ["admin", "act-catalog"] as const;
   const [newCategory, setNewCategory] = useState("");
   const [draft, setDraft] = useState<ActDraft | null>(null);
+  const images = useImageUploads();
+  const close = () => {
+    if (images.isBusy() || saveAct.isPending) return;
+    void images.cleanup(); setDraft(null);
+  };
   const q = useQuery({
     queryKey,
     queryFn: async () => {
@@ -49,7 +58,9 @@ export function ActCatalogAdmin() {
       ]);
       if (categoryResult.error) throw categoryResult.error;
       if (actResult.error) throw actResult.error;
+      const urls = await resolveHomepageImages(actResult.data.map(act => act.image_url));
       return {
+        urls,
         categories: categoryResult.data ?? [],
         acts: (actResult.data ?? []) as Act[],
       };
@@ -116,6 +127,7 @@ export function ActCatalogAdmin() {
       const intro = value.intro.trim();
       if (!name || !intro) throw new Error("Vul een naam en korte beschrijving in.");
       if (!value.categoryIds.length) throw new Error("Kies minimaal één categorie.");
+      if (!validImageReference(value.imageUrl.trim())) throw new Error("Voeg een veilige afbeeldingslink toe of upload een afbeelding.");
       const { error } = await supabase.rpc("save_act_catalog_item", {
         _slug: value.slug || slugify(name),
         _name: name,
@@ -128,6 +140,7 @@ export function ActCatalogAdmin() {
         ...(value.id ? { _act_id: value.id } : {}),
       });
       if (error) throw new Error(error.code === "23505" ? "Er bestaat al een act met deze naam." : error.message);
+      await images.cleanup(value.imageUrl.trim());
     },
     onSuccess: () => {
       setDraft(null);
@@ -262,7 +275,7 @@ export function ActCatalogAdmin() {
         <ul className="mt-5 grid gap-3 lg:grid-cols-2">
           {acts.map((act) => {
             const fallback = fallbackActImage(act.slug);
-            const imageUrl = act.image_url || fallback?.url;
+            const imageUrl = q.data?.urls.get(act.image_url) || fallback?.url;
             const linkedNames = categories
               .filter((category) => act.act_category_links.some((link) => link.category_id === category.id))
               .map((category) => category.name);
@@ -312,7 +325,7 @@ export function ActCatalogAdmin() {
         {!acts.length && <p className="mt-5 text-muted-foreground">Nog geen acts toegevoegd.</p>}
       </section>
 
-      <Dialog open={draft !== null} onOpenChange={(open) => !open && setDraft(null)}>
+      <Dialog open={draft !== null} onOpenChange={(open) => !open && close()}>
         <DialogContent className="max-h-[92svh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg">
           <DialogHeader>
             <DialogTitle>{draft?.id ? "Act bewerken" : "Nieuwe act"}</DialogTitle>
@@ -325,7 +338,7 @@ export function ActCatalogAdmin() {
               className="grid gap-5"
               onSubmit={(event) => {
                 event.preventDefault();
-                saveAct.mutate(draft);
+                if (!images.isBusy()) saveAct.mutate(draft);
               }}
             >
               <div>
@@ -371,20 +384,7 @@ export function ActCatalogAdmin() {
                   ))}
                 </div>
               </fieldset>
-              <div>
-                <Label htmlFor="act-image">Afbeeldings-URL</Label>
-                <Input
-                  id="act-image"
-                  type="url"
-                  value={draft.imageUrl}
-                  onChange={(event) => setDraft({ ...draft, imageUrl: event.target.value })}
-                  placeholder="https://…"
-                  className={`${inputClass} mt-2`}
-                />
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Laat dit bij een bestaande kaart leeg om de huidige afbeelding te behouden.
-                </p>
-              </div>
+              <ImageField value={draft.imageUrl} onChange={imageUrl => setDraft(value => value ? { ...value, imageUrl } : value)} upload={images.upload} uploading={images.uploading} disabled={saveAct.isPending} fallback={fallbackActImage(draft.slug)?.url ?? ""} />
               <div>
                 <Label htmlFor="act-alt">Beschrijving van de afbeelding</Label>
                 <Input
@@ -422,8 +422,8 @@ export function ActCatalogAdmin() {
                 </p>
               )}
               <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
-                <Button type="button" variant="outline" onClick={() => setDraft(null)}>Annuleren</Button>
-                <Button type="submit" variant="brand" disabled={saveAct.isPending}>
+                <Button type="button" variant="outline" disabled={images.uploading || saveAct.isPending} onClick={close}>Annuleren</Button>
+                <Button type="submit" variant="brand" disabled={images.uploading || saveAct.isPending || !validImageReference(draft.imageUrl.trim())}>
                   {saveAct.isPending ? "Opslaan…" : "Act opslaan"}
                 </Button>
               </div>

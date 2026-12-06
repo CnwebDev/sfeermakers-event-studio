@@ -1,4 +1,9 @@
 
+# Afbeeldingsbeheer met upload en link
+- [x] Eén afbeeldingskiezer voor Sfeeracts en Homepagekaarten: upload/link, voorbeeld, vervangen en terugzetten.
+- [x] Private uploads veilig tonen op beide openbare overzichten; ongebruikte conceptuploads opruimen.
+- [x] Upload/link, opnieuw openen, verwijderen, annuleren en telefoon/tablet getest; 61 tests geslaagd en tijdelijke kaarten/uploads verwijderd.
+
 # Beheerbare homepagekaarten en icoonkiezer
 - [x] Homepagekaarten opslaan en beheren, inclusief afbeeldingen uploaden, iconen, zichtbaarheid en volgorde.
 - [x] Alle bestaande icoonvelden in beheer vervangen door een visuele, doorzoekbare modal.

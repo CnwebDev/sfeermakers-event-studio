@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, ImagePlus, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { homepageCardsQueryKey, resolveHomepageImages } from "@/hooks/use-homepage-cards";
@@ -12,6 +12,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { IconPicker } from "./IconPicker";
+import { ImageField } from "./ImageField";
+import { useImageUploads } from "@/hooks/use-image-uploads";
+import { validImageReference } from "@/lib/managed-images";
 
 type Card = Tables<"homepage_cards">;
 type Draft = Pick<Card, "slug" | "title" | "description" | "image_url" | "image_alt" | "icon" | "active" | "sort_order"> & { id?: string };
@@ -20,10 +23,7 @@ const queryKey = ["admin", "homepage-cards"] as const;
 export function HomepageCardsAdmin() {
   const qc = useQueryClient();
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [preview, setPreview] = useState("");
-  const [uploaded, setUploaded] = useState<string[]>([]);
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState("");
+  const images = useImageUploads();
   const q = useQuery({ queryKey, queryFn: async () => {
     const { data, error } = await supabase.from("homepage_cards").select("*").order("sort_order").order("id");
     if (error) throw error;
@@ -33,14 +33,14 @@ export function HomepageCardsAdmin() {
   const refresh = () => { void qc.invalidateQueries({ queryKey }); void qc.invalidateQueries({ queryKey: homepageCardsQueryKey }); };
   const save = useMutation({ mutationFn: async (value: Draft) => {
     if (!value.title.trim() || !value.description.trim()) throw new Error("Vul een titel en beschrijving in.");
+    if (!validImageReference(value.image_url.trim())) throw new Error("Voeg een veilige afbeeldingslink toe of upload een afbeelding.");
     if (!value.image_url && !homepageFallbackImage(value.slug)) throw new Error("Voeg een afbeelding toe.");
     const { id, ...fields } = value;
-    const patch = { ...fields, title: fields.title.trim(), description: fields.description.trim(), image_alt: fields.image_alt.trim() || fields.title.trim() };
+    const patch = { ...fields, image_url: fields.image_url.trim(), title: fields.title.trim(), description: fields.description.trim(), image_alt: fields.image_alt.trim() || fields.title.trim() };
     const result = id ? await supabase.from("homepage_cards").update(patch).eq("id", id) : await supabase.from("homepage_cards").insert(patch);
     if (result.error) throw result.error;
-    const unused = uploaded.filter(path => `storage:${path}` !== value.image_url);
-    if (unused.length) await supabase.storage.from("homepage-images").remove(unused);
-  }, onSuccess: () => { setDraft(null); setUploaded([]); refresh(); }});
+    await images.cleanup(patch.image_url);
+  }, onSuccess: () => { setDraft(null); refresh(); }});
   const update = useMutation({ mutationFn: async ({ id, ...patch }: Partial<Card> & { id: string }) => {
     const { error } = await supabase.from("homepage_cards").update(patch).eq("id", id); if (error) throw error;
   }, onSuccess: refresh });
@@ -56,28 +56,12 @@ export function HomepageCardsAdmin() {
     }
   }, onSettled: refresh });
   const openCard = (card?: Card) => {
-    save.reset(); setUploadError(""); setUploaded([]);
+    save.reset();
     setDraft(card ?? { slug: crypto.randomUUID(), title: "", description: "", image_url: "", image_alt: "", icon: "sparkles", active: true, sort_order: Math.max(-1, ...(q.data?.cards ?? []).map(item => item.sort_order)) + 1 });
-    setPreview(card ? q.data?.urls.get(card.image_url) || homepageFallbackImage(card.slug) : "");
   };
   const close = () => {
-    if (uploading || save.isPending) return;
-    if (uploaded.length) void supabase.storage.from("homepage-images").remove(uploaded);
-    setUploaded([]); setDraft(null);
-  };
-  const upload = async (file: File) => {
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setUploadError("Kies een JPG-, PNG- of WebP-afbeelding."); return; }
-    if (file.size > 5 * 1024 * 1024) { setUploadError("De afbeelding mag maximaal 5 MB zijn."); return; }
-    setUploading(true); setUploadError("");
-    const ext = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
-    const path = `cards/${crypto.randomUUID()}.${ext}`;
-    try {
-      const { error } = await supabase.storage.from("homepage-images").upload(path, file, { contentType: file.type }); if (error) throw error;
-      setUploaded(paths => [...paths, path]);
-      const { data, error: signingError } = await supabase.storage.from("homepage-images").createSignedUrl(path, 3600); if (signingError) throw signingError;
-      setPreview(data.signedUrl); setDraft(value => value ? { ...value, image_url: `storage:${path}` } : value);
-    } catch { setUploadError("Uploaden is mislukt. Probeer het opnieuw."); }
-    finally { setUploading(false); }
+    if (images.isBusy() || save.isPending) return;
+    void images.cleanup(); setDraft(null);
   };
   if (q.isLoading) return <p>Homepagekaarten laden…</p>;
   if (q.error) return <p role="alert" className="text-destructive">De homepagekaarten konden niet worden geladen.</p>;
@@ -98,16 +82,15 @@ export function HomepageCardsAdmin() {
     </li>)}</ul>
     {!cards.length && <p className="text-muted-foreground">Nog geen homepagekaarten.</p>}
     <Dialog open={draft !== null} onOpenChange={open => !open && close()}><DialogContent className="max-h-[92svh] max-w-2xl overflow-y-auto rounded-lg"><DialogHeader><DialogTitle>{draft?.id ? "Homepagekaart bewerken" : "Nieuwe homepagekaart"}</DialogTitle><DialogDescription>Beheer de afbeelding, tekst en het icoon van deze mogelijkheid.</DialogDescription></DialogHeader>
-      {draft && <form className="grid gap-4" onSubmit={e => { e.preventDefault(); save.mutate(draft); }}>
+      {draft && <form className="grid gap-4" onSubmit={e => { e.preventDefault(); if (!images.isBusy()) save.mutate(draft); }}>
         <div><Label htmlFor="home-title">Titel *</Label><Input id="home-title" required value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} className="mt-2" /></div>
         <div><Label htmlFor="home-description">Korte beschrijving *</Label><Textarea id="home-description" required rows={3} value={draft.description} onChange={e => setDraft({ ...draft, description: e.target.value })} className="mt-2" /></div>
         <div className="flex flex-wrap items-center gap-3"><Label>Icoon</Label><IconPicker value={draft.icon} onChange={icon => setDraft({ ...draft, icon })} /></div>
-        {preview && <img src={preview} alt="Voorbeeld van de kaartafbeelding" className="aspect-[16/10] max-h-56 w-full rounded-lg bg-muted object-contain" />}
-        <div><Label htmlFor="home-upload" className="flex items-center gap-2"><ImagePlus className="h-4 w-4" /> Afbeelding uploaden (JPG, PNG, WebP · maximaal 5 MB)</Label><Input id="home-upload" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading || save.isPending} className="mt-2" onChange={e => { const file = e.target.files?.[0]; if (file) void upload(file); e.target.value = ""; }} />{uploading && <p className="mt-2 text-sm" role="status">Afbeelding uploaden…</p>}{uploadError && <p role="alert" className="text-destructive">{uploadError}</p>}</div>
+        <ImageField value={draft.image_url} onChange={image_url => setDraft(value => value ? { ...value, image_url } : value)} upload={images.upload} uploading={images.uploading} disabled={save.isPending} fallback={homepageFallbackImage(draft.slug)} />
         <div><Label htmlFor="home-alt">Beschrijving van de afbeelding</Label><Input id="home-alt" value={draft.image_alt} onChange={e => setDraft({ ...draft, image_alt: e.target.value })} className="mt-2" /></div>
         <label className="flex items-center gap-3 text-sm"><Switch checked={draft.active} onCheckedChange={active => setDraft({ ...draft, active })} /> Zichtbaar op de homepage</label>
         {save.error && <p role="alert" className="text-destructive">{save.error instanceof Error ? save.error.message : "Opslaan is mislukt."}</p>}
-        <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4"><Button type="button" variant="outline" disabled={uploading || save.isPending} onClick={close}>Annuleren</Button><Button type="submit" variant="brand" disabled={uploading || save.isPending}>{save.isPending ? "Opslaan…" : "Kaart opslaan"}</Button></div>
+        <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4"><Button type="button" variant="outline" disabled={images.uploading || save.isPending} onClick={close}>Annuleren</Button><Button type="submit" variant="brand" disabled={images.uploading || save.isPending || !validImageReference(draft.image_url.trim())}>{save.isPending ? "Opslaan…" : "Kaart opslaan"}</Button></div>
       </form>}
     </DialogContent></Dialog>
   </div>;

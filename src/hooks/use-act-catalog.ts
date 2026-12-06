@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { fallbackActCatalog, fallbackActImage } from "@/content/act-catalog";
 import type { ActCatalog, CatalogAct } from "@/lib/act-catalog";
+import { getPublicActImages } from "@/lib/homepage-images.functions";
 
 export const actCatalogQueryKey = ["act-catalog", "public"] as const;
 
@@ -20,6 +21,8 @@ async function fetchActCatalog(): Promise<ActCatalog> {
   ]);
   if (categoryResult.error) throw categoryResult.error;
   if (actResult.error) throw actResult.error;
+  const publications = actResult.data.some(act => act.image_url.startsWith("storage:")) ? await getPublicActImages() : [];
+  const images = new Map(publications.map(item => [item.id, item.url]));
 
   const categories = (categoryResult.data ?? []).map((category) => ({
     id: category.id,
@@ -35,7 +38,7 @@ async function fetchActCatalog(): Promise<ActCatalog> {
       slug: act.slug,
       name: act.name,
       intro: act.intro,
-      imageUrl: act.image_url || fallback?.url || "",
+      imageUrl: (act.image_url.startsWith("storage:") ? images.get(act.id) : act.image_url) || fallback?.url || "",
       imageAlt: act.image_alt || fallback?.alt || act.name,
       imageFit: act.image_fit === "contain" ? "contain" : "cover",
       categorySlugs: act.act_category_links
@@ -59,5 +62,6 @@ export function useActCatalog() {
     },
     placeholderData: fallbackActCatalog,
     staleTime: 60_000,
+    refetchInterval: 30 * 60_000,
   });
 }
