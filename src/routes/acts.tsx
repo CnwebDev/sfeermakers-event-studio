@@ -7,6 +7,7 @@ import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
 import { useActCatalog } from "@/hooks/use-act-catalog";
 import { filterActsByCategory, normalizeCategorySearch } from "@/lib/act-catalog";
+import { fallbackActCatalog } from "@/content/act-catalog";
 
 export const Route = createFileRoute("/acts")({
   staticData: { sitemap: siteIndexable },
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/acts")({
 
 function ActsOverview() {
   const { category } = Route.useSearch();
-  const { data } = useActCatalog();
+  const { data = fallbackActCatalog } = useActCatalog();
   const activeCategory = data.categories.some((item) => item.slug === category) ? category : undefined;
   const selectedActs = filterActsByCategory(data.acts, activeCategory);
 
