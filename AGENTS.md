@@ -15,9 +15,9 @@
 - Public content pages reuse the site Header and Footer; the homepage keeps its occasion cards, business spotlight and act videos, while service/category links use filters on the Sfeeracts overview.
 - Act/category links add validated catalog slugs to open a compact request within the same homepage form, preserving the full five-step flow and transferring entered fields between modes.
 - Party effects are bounded CSS-only decorations and hidden under reduced motion, avoiding animation libraries and input interference.
-- Typed local catalogs drive the Sfeeracts overview and unnested dynamic act routes; shared compact request fields and validation serve homepage act requests and the B2B inquiry.
+- Typed local catalogs drive the Sfeeracts overview; act and inspiration cards share one layout without detail routes or occasion pills, and every idea belongs to a main category.
 - Partner media stays in CDN asset pointers with per-act source attribution; video players mount only after an explicit click and show a source fallback on failure.
-- Static catalog detail routes validate slugs in beforeLoad; sitemap expands catalog slugs against router matching, preventing unknown or duplicate detail URLs.
+- Sfeeracts search validation accepts only known main-category slugs; the sitemap uses static route decisions without act detail URLs.
 - SEO metadata and indexability use central configuration; indexing requires an approved non-demo HTTPS production origin, preventing accidental demo indexing.
 - Sitemap paths derive from required route staticData decisions and the router; omit timestamps without authoritative page-specific content dates.
 - Reviews and projects publish only from owner-approved, verifiable collections; archive illustrative content separately so it cannot become a public testimonial.

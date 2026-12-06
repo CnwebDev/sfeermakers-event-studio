@@ -20,7 +20,6 @@ import { Route as ProjectenRouteImport } from './routes/projecten'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ZakelijkSamenwerkenRouteImport } from './routes/zakelijk-samenwerken'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as ActsSlugRouteImport } from './routes/acts_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,11 +75,6 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ActsSlugRoute = ActsSlugRouteImport.update({
-  id: '/acts_/$slug',
-  path: '/acts/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -93,7 +87,6 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/acts/$slug': typeof ActsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -106,7 +99,6 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/acts/$slug': typeof ActsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -121,7 +113,6 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zakelijk-samenwerken': typeof ZakelijkSamenwerkenRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
-  '/acts_/$slug': typeof ActsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -136,7 +127,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zakelijk-samenwerken'
     | '/admin'
-    | '/acts/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -149,7 +139,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zakelijk-samenwerken'
     | '/admin'
-    | '/acts/$slug'
   id:
     | '__root__'
     | '/'
@@ -163,7 +152,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zakelijk-samenwerken'
     | '/_authenticated/admin'
-    | '/acts_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,7 +165,6 @@ export interface RootRouteChildren {
   ProjectenRoute: typeof ProjectenRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ZakelijkSamenwerkenRoute: typeof ZakelijkSamenwerkenRoute
-  ActsSlugRoute: typeof ActsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -259,13 +246,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/acts_/$slug': {
-      id: '/acts_/$slug'
-      path: '/acts/$slug'
-      fullPath: '/acts/$slug'
-      preLoaderRoute: typeof ActsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -291,7 +271,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectenRoute: ProjectenRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ZakelijkSamenwerkenRoute: ZakelijkSamenwerkenRoute,
-  ActsSlugRoute: ActsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

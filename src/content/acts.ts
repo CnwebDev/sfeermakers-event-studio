@@ -356,20 +356,3 @@ export const requestChoiceLabel = (choice: string) =>
       : choice.startsWith("act:")
         ? (findAct(choice.slice(4))?.name ?? "")
         : (findActCategory(choice.slice(9))?.name ?? "");
-export const catalogPaths = () => acts.map((a) => `/acts/${a.slug}`);
-
-// Homepage shows each category once; the complete catalog remains unchanged.
-export const homepageActCategories = actCategories.filter((c) => c.slug !== "op-maat");
-export const relatedActs = (act: Act): Act[] => {
-  const preferred =
-    act.category === "bedrijfsentertainment"
-      ? ["butler-piet-positief", "ober-stuntel", "fotograaf-freek-flits", "gladde-gerrit"]
-      : acts.filter((a) => a.category === act.category).map((a) => a.slug);
-  return preferred
-    .filter((slug) => slug !== act.slug)
-    .flatMap((slug) => {
-      const item = findAct(slug);
-      return item ? [item] : [];
-    })
-    .slice(0, 3);
-};

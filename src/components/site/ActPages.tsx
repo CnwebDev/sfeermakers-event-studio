@@ -4,26 +4,23 @@ import {
   ArrowRight,
   Check,
   Play,
-  Share2,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
   acts,
   actCategories,
-  relatedActs,
   findActCategory,
   nationwide,
   requestChoiceLabel,
   type Act,
   type ActCategory,
 } from "@/content/acts";
+import type { ActIdea } from "@/content/act-ideas";
 import { Header } from "./Header";
 import { Footer, SectionIntro } from "./Sections";
 import { CompactRequestForm } from "./CompactRequestForm";
 import { emptyRequest } from "@/lib/request";
-import { siteOrigin } from "@/lib/site-config";
 import theatricalBusiness from "@/assets/theatrical-business.jpg";
 
 export function ActRequestButton({
@@ -64,50 +61,68 @@ export function ActRequestButton({
   );
 }
 
-export function ActCard({ act }: { act: Act }) {
-  const image = act.images[0];
+function CatalogCard({
+  name,
+  category,
+  intro,
+  imageUrl,
+  imageAlt,
+  objectFit,
+}: {
+  name: string;
+  category: string;
+  intro: string;
+  imageUrl?: string | undefined;
+  imageAlt: string;
+  objectFit: "contain" | "cover";
+}) {
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm">
-      <Link
-        to="/acts/$slug"
-        params={{ slug: act.slug }}
-        className="relative block aspect-[4/5] overflow-hidden bg-muted"
-        aria-label={`Ontdek ${act.name}`}
-      >
-        {image && (
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+      <div className="aspect-[4/5] overflow-hidden bg-muted">
+        {imageUrl && (
           <img
-            src={image.url}
-            alt={image.alt}
+            src={imageUrl}
+            alt={imageAlt}
             width={800}
             height={1000}
             loading="lazy"
-            className="h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+            className={`h-full w-full ${objectFit === "contain" ? "object-contain" : "object-cover"}`}
           />
         )}
-        {act.video && (
-          <span className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-night text-gold">
-            <Play className="h-5 w-5" />
-            <span className="sr-only">Met actvideo</span>
-          </span>
-        )}
-      </Link>
+      </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold text-violet">
-          {actCategories.find((c) => c.slug === act.category)?.name}
-        </p>
-        <h3 className="mt-2 text-xl font-bold text-primary">
-          <Link to="/acts/$slug" params={{ slug: act.slug }}>
-            {act.name}
-          </Link>
-        </h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{act.intro}</p>
-        <Button variant="link" asChild className="mt-4 justify-start px-0">
-          <Link to="/acts/$slug" params={{ slug: act.slug }}>
-            Ontdek deze act <ArrowRight />
-          </Link>
-        </Button>
+        <p className="text-xs font-semibold text-violet">{category}</p>
+        <h3 className="mt-2 text-xl font-bold text-primary">{name}</h3>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{intro}</p>
       </div>
     </article>
+  );
+}
+
+export function ActCard({ act }: { act: Act }) {
+  const image = act.images[0];
+  return (
+    <CatalogCard
+      name={act.name}
+      category={actCategories.find((c) => c.slug === act.category)?.name ?? "Sfeeract"}
+      intro={act.intro}
+      imageUrl={image?.url}
+      imageAlt={image?.alt ?? act.name}
+      objectFit="contain"
+    />
+  );
+}
+
+export function IdeaCard({ idea }: { idea: ActIdea }) {
+  return (
+    <CatalogCard
+      name={idea.title}
+      category={actCategories.find((c) => c.slug === idea.category)?.name ?? "Entertainment op maat"}
+      intro={idea.text}
+      imageUrl={idea.image}
+      imageAlt={`Sfeerbeeld bij ${idea.title}`}
+      objectFit="cover"
+    />
   );
 }
 
@@ -236,11 +251,6 @@ export function ActVideo({ act }: { act: Act }) {
             ))}
           <div className="flex flex-wrap gap-3">
             <ActRequestButton act={act} label="Vraag deze act aan" />
-            <Button variant="link" asChild>
-              <Link to="/acts/$slug" params={{ slug: act.slug }}>
-                Bekijk de act <ArrowRight />
-              </Link>
-            </Button>
           </div>
           <a
             href={act.source}
@@ -275,11 +285,6 @@ export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: 
                 <p className="mt-2 text-muted-foreground">{a.intro}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <ActRequestButton act={a} label="Vraag deze act aan" />
-                  <Button variant="link" asChild className="px-0">
-                    <Link to="/acts/$slug" params={{ slug: a.slug }}>
-                      Ontdek deze act <ArrowRight />
-                    </Link>
-                  </Button>
                 </div>
               </article>
             ))}
@@ -293,188 +298,6 @@ export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: 
         </div>
       </div>
     </section>
-  );
-}
-
-function ShareAct({ act }: { act: Act }) {
-  const [copied, setCopied] = useState(false);
-  const [failed, setFailed] = useState(false);
-  return (
-    <>
-      <Button
-        variant="soft"
-        size="xl"
-        onClick={async () => {
-          const url = new URL(`/acts/${act.slug}`, siteOrigin).href;
-          try {
-            if (navigator.share) await navigator.share({ title: act.name, text: act.intro, url });
-            else {
-              await navigator.clipboard.writeText(url);
-              setCopied(true);
-            }
-          } catch {
-            setFailed(true);
-          }
-        }}
-      >
-        <Share2 />
-        {copied ? "Link gekopieerd" : "Deel deze act"}
-      </Button>
-      {failed && (
-        <p className="mt-2 text-sm text-muted-foreground" role="status">
-          Delen is niet beschikbaar. Kopieer het adres uit je browser.
-        </p>
-      )}
-    </>
-  );
-}
-
-export function ActDetailPage({ act }: { act: Act }) {
-  const image = act.images[0];
-  const category = actCategories.find((c) => c.slug === act.category);
-  return (
-    <>
-      <Header solid />
-      <main className="bg-cream pt-28 sm:pt-36">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <nav
-            className="flex flex-wrap items-center gap-2 text-sm text-violet"
-            aria-label="Broodkruimel"
-          >
-            <Link to="/">Home</Link>
-            <span>/</span>
-            <Link to="/acts">Sfeeracts</Link>
-            {category && (
-              <>
-                <span>/</span>
-                <Link to="/acts" search={{ category: category.slug }}>
-                  {category.name}
-                </Link>
-              </>
-            )}
-            <span>/</span>
-            <span aria-current="page">{act.name}</span>
-          </nav>
-          <p className="eyebrow mt-8 text-violet">{category?.name ?? "Sfeeract"}</p>
-          <h1 className="mt-3 text-4xl font-extrabold text-primary [overflow-wrap:anywhere] sm:text-6xl">
-            {act.name}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            {act.intro}
-          </p>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            <strong className="font-semibold text-primary">Jouw feest, jouw invulling.</strong>{" "}
-            Dit personage geeft een indruk van de mogelijkheden, geen vast programma.
-            Iedere aanvraag is anders. We luisteren naar jouw ideeën en stemmen de act samen
-            op maat af op de gasten, gelegenheid en sfeer die jij voor ogen hebt.
-          </p>
-          <div className="my-8 flex flex-wrap gap-3">
-            <ActRequestButton act={act} label="Vraag deze act aan" />
-            <ShareAct act={act} />
-          </div>
-          <div className="grid gap-8 pb-16 lg:grid-cols-2">
-            {image && (
-              <figure className="bg-muted">
-                <img
-                  src={new URL(image.url, siteOrigin).href}
-                  alt={image.alt}
-                  width={960}
-                  height={1200}
-                  fetchPriority="high"
-                  className="max-h-[650px] w-full object-contain"
-                />
-                <figcaption className="p-3 text-sm text-muted-foreground">
-                  {act.name} · Stephan Wüst Entertainment
-                </figcaption>
-              </figure>
-            )}
-            <div className="py-4">
-              <h2 className="text-3xl font-bold text-primary">Wat kunnen bezoekers verwachten?</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                {act.description}
-              </p>
-              <h2 className="mt-8 text-2xl font-bold text-primary">Voor welke evenementen?</h2>
-              <ul className="mt-4 space-y-3">
-                {act.events.map((e) => (
-                  <li key={e} className="flex items-start gap-3">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-violet" />
-                    {e}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                Deze act van samenwerkingspartner Stephan Wüst kun je via Sfeermaker aanvragen.
-                Vertel ons waar en wanneer jouw evenement plaatsvindt; de invulling en mogelijkheden
-                stemmen we persoonlijk af.
-              </p>
-            </div>
-          </div>
-        </div>
-        {act.images.length > 1 && (
-          <section className="bg-background py-12">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6">
-              <h2 className="mb-6 text-3xl font-bold text-primary">Het personage in beeld</h2>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {act.images.slice(1).map((i) => (
-                  <img
-                    key={i.url}
-                    src={i.url}
-                    alt={i.alt}
-                    width={800}
-                    height={1000}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full bg-muted object-contain"
-                  />
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-        {act.video && (
-          <section className="bg-background py-12">
-            <div className="mx-auto max-w-4xl px-4 sm:px-6">
-              <h2 className="mb-6 text-3xl font-bold text-primary">{act.name} in actie</h2>
-              <ActVideo act={act} />
-            </div>
-          </section>
-        )}
-        <section className="bg-cream py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 className="mb-8 text-3xl font-bold text-primary">Meer acts die hierbij passen</h2>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedActs(act).map((a) => (
-                <ActCard key={a.slug} act={a} />
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="bg-night py-16 text-center text-night-foreground">
-          <div className="mx-auto max-w-3xl px-4">
-            <h2 className="text-3xl font-bold">{act.name} op jouw evenement?</h2>
-            <p className="mt-4">Deel jouw ideeën. Samen maken we een persoonlijk voorstel dat bij jouw feest past.</p>
-            <ActRequestButton act={act} label="Vraag deze act aan" className="mt-8" />
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
-}
-
-export function ContentUnavailable() {
-  return (
-    <>
-      <Header solid />
-      <main className="bg-cream px-4 py-40 text-center">
-        <h1 className="text-4xl font-bold text-primary">Dit aanbod is niet gevonden</h1>
-        <Button variant="brand" asChild className="mt-8">
-          <Link to="/acts">
-            Bekijk onze acts <ArrowRight />
-          </Link>
-        </Button>
-      </main>
-      <Footer />
-    </>
   );
 }
 

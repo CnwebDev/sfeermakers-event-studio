@@ -1,4 +1,10 @@
 
+# Sfeeracts zonder detailpagina’s
+- [x] Actdetailpagina’s en alle ‘Ontdek deze act’-links verwijderen; actkaarten behouden.
+- [x] Inspiratiekaarten dezelfde layout geven, pills verwijderen en aan hoofdcategorieën koppelen.
+- [x] Alle zes hoofdcategorieën als werkend filter aanbieden; sitemap en tests bijwerken.
+- [x] Tests, typecheck en desktop/mobiel controleren.
+
 # Dienstenpagina’s en Acts in beeld verwijderen
 - [x] Dienstenoverzicht, dienstcategorieën, lokale dienstpagina’s en Acts in beeld verwijderen.
 - [x] Homepage en gedeelde homepageonderdelen behouden; categorie-links omzetten naar filters op Sfeeracts.

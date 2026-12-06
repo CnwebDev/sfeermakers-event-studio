@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   acts,
   actCategories,
-  catalogPaths,
   isRequestChoice,
   requestChoiceLabel,
 } from "@/content/acts";
+import { actIdeas } from "@/content/act-ideas";
 import { siteConfig } from "@/lib/site-config";
 import { emptyRequest, validateRequest } from "@/lib/request";
 
@@ -63,10 +63,17 @@ describe("landelijke entertainmentregels", () => {
     expect(validateRequest({ ...valid, email: "ongeldig" }).email).toBeDefined();
     expect(validateRequest({ ...valid, choice: "act:onbekend" }).choice).toBeDefined();
   });
-  it("levert een unieke sitemaproute voor iedere act zonder dienstenpagina's", () => {
-    expect(catalogPaths()).toHaveLength(10);
-    expect(new Set(catalogPaths()).size).toBe(10);
-    expect(catalogPaths()).toContain("/acts/kerstfiets");
-    expect(catalogPaths().every((path) => path.startsWith("/acts/"))).toBe(true);
+  it("koppelt ieder inspiratie-idee aan een bestaande hoofdcategorie", () => {
+    expect(actIdeas).toHaveLength(20);
+    for (const idea of actIdeas) {
+      expect(actCategories.some((category) => category.slug === idea.category)).toBe(true);
+    }
+  });
+  it("heeft voor alle zes hoofdcategorieën minimaal één kaart", () => {
+    for (const category of actCategories) {
+      const cards = acts.filter((act) => act.category === category.slug).length +
+        actIdeas.filter((idea) => idea.category === category.slug).length;
+      expect(cards, category.slug).toBeGreaterThan(0);
+    }
   });
 });

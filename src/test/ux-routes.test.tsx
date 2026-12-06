@@ -11,7 +11,7 @@ const render = (ui: ReactElement) =>
       </QueryClientProvider>
     ),
   });
-import { acts, findAct, homepageActCategories, relatedActs } from "@/content/acts";
+import { acts, actCategories, findAct } from "@/content/acts";
 import { CATEGORIES } from "@/components/site/data";
 import { MultiStepForm } from "@/components/site/MultiStepForm";
 
@@ -58,13 +58,12 @@ describe("two existing request routes", () => {
 });
 
 describe("approved homepage and act presentation", () => {
-  it("presents business entertainment once and includes care institutions", () => {
-    expect(homepageActCategories.filter((c) => c.slug === "bedrijfsentertainment")).toHaveLength(1);
-    expect(homepageActCategories.some((c) => c.slug === "zorginstellingen")).toBe(true);
-    expect(homepageActCategories.some((c) => c.slug === "steltenacts")).toBe(false);
-    expect(new Set(homepageActCategories.map((c) => c.slug)).size).toBe(
-      homepageActCategories.length,
-    );
+  it("presents six unique main categories including care and tailored entertainment", () => {
+    expect(actCategories).toHaveLength(6);
+    expect(actCategories.some((c) => c.slug === "zorginstellingen")).toBe(true);
+    expect(actCategories.some((c) => c.slug === "op-maat")).toBe(true);
+    expect(actCategories.some((c) => c.slug === "steltenacts")).toBe(false);
+    expect(new Set(actCategories.map((c) => c.slug)).size).toBe(actCategories.length);
   });
   it("keeps eight entertainment occasion categories without partner photography on the homepage cards", () => {
     expect(CATEGORIES).toHaveLength(8);
@@ -80,21 +79,5 @@ describe("approved homepage and act presentation", () => {
       expect(category?.imageSource).toBeUndefined();
       expect(acts.some((a) => a.images.some((i) => i.url === category?.image))).toBe(false);
     }
-  });
-  it("shows at most three existing, distinct related acts without the current act", () => {
-    for (const act of acts) {
-      const related = relatedActs(act);
-      expect(related.length).toBeLessThanOrEqual(3);
-      expect(related.some((a) => a.slug === act.slug)).toBe(false);
-      expect(related.every((a) => acts.includes(a))).toBe(true);
-      expect(new Set(related.map((a) => a.slug)).size).toBe(related.length);
-    }
-    const butler = findAct("butler-piet-positief");
-    if (!butler) throw new Error("Approved Butler missing");
-    expect(relatedActs(butler).map((a) => a.slug)).toEqual([
-      "ober-stuntel",
-      "fotograaf-freek-flits",
-      "gladde-gerrit",
-    ]);
   });
 });

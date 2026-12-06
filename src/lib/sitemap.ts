@@ -1,5 +1,4 @@
 import type { AnyRoute, AnyRouter, ParsedLocation } from "@tanstack/react-router";
-import { catalogPaths } from "@/content/acts";
 declare module "@tanstack/react-router" {
   interface StaticDataRouteOption {
     sitemap: boolean | "exclude-subtree";
@@ -25,17 +24,6 @@ export function sitemapStaticPaths(router: AnyRouter): string[] {
       route.id,
     );
     if (path !== undefined) paths.add(path);
-  }
-  for (const path of catalogPaths()) {
-    const match = router.matchRoutes(path).at(-1);
-    if (!match) continue;
-    const route = router.routesById[match.routeId];
-    const included = sitemapPathForLocation(
-      router,
-      router.buildLocation({ to: path }),
-      match.routeId,
-    );
-    if (route && included) paths.add(included);
   }
   return [...paths].sort();
 }
