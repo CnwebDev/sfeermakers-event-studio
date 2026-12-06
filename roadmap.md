@@ -1,4 +1,10 @@
 
+# Feedback voor de bouwer
+- [x] Beveiligde opslag voor paginagebonden beheerfeedback toevoegen.
+- [x] Nieuw beheeronderdeel met paginakeuze, paginalink, optioneel onderdeel en optionele korte feedback bouwen.
+- [x] Bevestigde feedback nieuwste-eerst in een overzicht tonen.
+- [x] Validatie, rechten, beheerflow en desktop/mobiel controleren; 65 tests geslaagd en tijdelijke testfeedback verwijderd.
+
 # Volwassen uitstraling homepagekaarten en Contact
 - [x] Feesten & partijen, Goochelaar en Clown voorzien van volwassen sfeerbeelden en bijpassende teksten.
 - [x] Beheerde homepagekaarten en lokale terugval bijwerken zonder bestaande beheerfuncties te wijzigen.

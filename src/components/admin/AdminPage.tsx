@@ -12,6 +12,7 @@ import { IconPicker } from "@/components/admin/IconPicker";
 import { HomepageCardsAdmin } from "@/components/admin/HomepageCardsAdmin";
 import { formOptionsQueryKey } from "@/hooks/use-form-options";
 import { ActCatalogAdmin } from "@/components/admin/ActCatalogAdmin";
+import { BuilderFeedbackAdmin } from "@/components/admin/BuilderFeedbackAdmin";
 
 type Req = Tables<"requests">;
 type Opt = Tables<"form_options">;
@@ -72,6 +73,7 @@ export function AdminPage() {
               <TabsTrigger value="opties">Formulieropties</TabsTrigger>
               <TabsTrigger value="sfeeracts">Sfeeracts</TabsTrigger>
               <TabsTrigger value="homepage">Homepagekaarten</TabsTrigger>
+              <TabsTrigger value="feedback">Feedback voor de bouwer</TabsTrigger>
             </TabsList>
             <TabsContent value="aanvragen" className="mt-6">
               <Requests />
@@ -81,6 +83,9 @@ export function AdminPage() {
             </TabsContent>
             <TabsContent value="homepage" className="mt-6">
               <HomepageCardsAdmin />
+            </TabsContent>
+            <TabsContent value="feedback" className="mt-6">
+              <BuilderFeedbackAdmin />
             </TabsContent>
             <TabsContent value="opties" className="mt-6 space-y-8">
               {LISTS.map((l) => (

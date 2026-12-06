@@ -113,6 +113,37 @@ export type Database = {
         }
         Relationships: []
       }
+      builder_feedback: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          message: string
+          page_label: string
+          page_path: string
+          section: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          message?: string
+          page_label: string
+          page_path: string
+          section?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          message?: string
+          page_label?: string
+          page_path?: string
+          section?: string
+        }
+        Relationships: []
+      }
       form_options: {
         Row: {
           active: boolean
