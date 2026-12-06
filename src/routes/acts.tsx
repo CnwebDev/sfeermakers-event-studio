@@ -1,22 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { acts, actCategories, findActCategory } from "@/content/acts";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Sections";
-import { ActCard, ActRequestButton, IdeaCard } from "@/components/site/ActPages";
+import { ActRequestButton, ManagedActCard } from "@/components/site/ActPages";
 import { Button } from "@/components/ui/button";
-import { actIdeas } from "@/content/act-ideas";
 import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
+import { useActCatalog } from "@/hooks/use-act-catalog";
+import { filterActsByCategory, normalizeCategorySearch } from "@/lib/act-catalog";
 
 export const Route = createFileRoute("/acts")({
   staticData: { sitemap: siteIndexable },
-  validateSearch: (
-    search: Record<string, unknown>,
-  ): { category?: string | undefined } => ({
-    category:
-      typeof search["category"] === "string" && findActCategory(search["category"])
-        ? search["category"]
-        : undefined,
+  validateSearch: (search: Record<string, unknown>): { category?: string | undefined } => ({
+    category: normalizeCategorySearch(search["category"]),
   }),
   head: () =>
     pageHead(
@@ -29,8 +24,9 @@ export const Route = createFileRoute("/acts")({
 
 function ActsOverview() {
   const { category } = Route.useSearch();
-  const selectedActs = acts.filter((act) => !category || act.category === category);
-  const selectedIdeas = actIdeas.filter((idea) => !category || idea.category === category);
+  const { data } = useActCatalog();
+  const activeCategory = data.categories.some((item) => item.slug === category) ? category : undefined;
+  const selectedActs = filterActsByCategory(data.acts, activeCategory);
 
   return (
     <>
@@ -47,25 +43,27 @@ function ActsOverview() {
             over jouw gasten, wensen en gelegenheid; samen komen we tot de juiste sfeer voor jouw evenement.
           </p>
           <nav aria-label="Categorieën" className="my-8 flex flex-wrap gap-2">
-            <Button variant={!category ? "brand" : "soft"} asChild>
+            <Button variant={!activeCategory ? "brand" : "soft"} asChild>
               <Link to="/acts" search={{}} resetScroll={false}>Alles</Link>
             </Button>
-            {actCategories.map((c) => (
-              <Button key={c.slug} variant={category === c.slug ? "brand" : "soft"} asChild>
-                <Link to="/acts" search={{ category: c.slug }} resetScroll={false}>{c.name}</Link>
+            {data.categories.map((item) => (
+              <Button key={item.id} variant={activeCategory === item.slug ? "brand" : "soft"} asChild>
+                <Link to="/acts" search={{ category: item.slug }} resetScroll={false}>{item.name}</Link>
               </Button>
             ))}
           </nav>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ...selectedActs.map((act) => ({ name: act.name, act, idea: undefined })),
-              ...selectedIdeas.map((idea) => ({ name: idea.title, act: undefined, idea })),
-            ]
-              .sort((x, y) => x.name.localeCompare(y.name, "nl"))
-              .map(({ act, idea }) => act ? <ActCard key={act.slug} act={act} /> : idea && (
-                <IdeaCard key={idea.title} idea={idea} />
+            {[...selectedActs]
+              .sort((a, b) => a.name.localeCompare(b.name, "nl"))
+              .map((act) => (
+                <ManagedActCard key={act.id} act={act} categories={data.categories} />
               ))}
           </div>
+          {!selectedActs.length && (
+            <p className="rounded-lg bg-card p-6 text-center text-muted-foreground">
+              Er zijn nog geen zichtbare acts in deze categorie.
+            </p>
+          )}
           <p className="mt-6 text-xs text-muted-foreground">Sfeerbeelden bij de ideeën zijn illustratief.</p>
           <div className="mt-12 text-center">
             <ActRequestButton label="Help mij de juiste act kiezen" />

@@ -8,6 +8,20 @@
       "when": 1796226007203,
       "tag": "0000_admin_options_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796549258959,
+      "tag": "0001_create_managed_act_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796549319653,
+      "tag": "0002_separate_public_and_admin_act_reads",
+      "breakpoints": true
     }
   ]
 }

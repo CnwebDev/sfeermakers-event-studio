@@ -17,6 +17,7 @@ import {
   type ActCategory,
 } from "@/content/acts";
 import type { ActIdea } from "@/content/act-ideas";
+import { catalogCategoryNames, type CatalogAct, type CatalogCategory } from "@/lib/act-catalog";
 import { Header } from "./Header";
 import { Footer, SectionIntro } from "./Sections";
 import { CompactRequestForm } from "./CompactRequestForm";
@@ -122,6 +123,20 @@ export function IdeaCard({ idea }: { idea: ActIdea }) {
       imageUrl={idea.image}
       imageAlt={`Sfeerbeeld bij ${idea.title}`}
       objectFit="cover"
+    />
+  );
+}
+
+export function ManagedActCard({ act, categories }: { act: CatalogAct; categories: CatalogCategory[] }) {
+  const names = catalogCategoryNames(act, categories);
+  return (
+    <CatalogCard
+      name={act.name}
+      category={names.length ? names.join(" · ") : "Entertainment op maat"}
+      intro={act.intro}
+      imageUrl={act.imageUrl}
+      imageAlt={act.imageAlt}
+      objectFit={act.imageFit}
     />
   );
 }

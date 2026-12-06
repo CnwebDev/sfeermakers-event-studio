@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { iconRegistry } from "@/components/site/icon-registry";
 import { formOptionsQueryKey } from "@/hooks/use-form-options";
+import { ActCatalogAdmin } from "@/components/admin/ActCatalogAdmin";
 
 type Req = Tables<"requests">;
 type Opt = Tables<"form_options">;
@@ -65,12 +66,16 @@ export function AdminPage() {
           </p>
         ) : (
           <Tabs defaultValue="aanvragen">
-            <TabsList>
+            <TabsList className="h-auto flex-wrap">
               <TabsTrigger value="aanvragen">Aanvragen</TabsTrigger>
               <TabsTrigger value="opties">Formulieropties</TabsTrigger>
+              <TabsTrigger value="sfeeracts">Sfeeracts</TabsTrigger>
             </TabsList>
             <TabsContent value="aanvragen" className="mt-6">
               <Requests />
+            </TabsContent>
+            <TabsContent value="sfeeracts" className="mt-6">
+              <ActCatalogAdmin />
             </TabsContent>
             <TabsContent value="opties" className="mt-6 space-y-8">
               {LISTS.map((l) => (

@@ -14,6 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
+      act_categories: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      act_category_links: {
+        Row: {
+          act_id: string
+          category_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          act_id: string
+          category_id: string
+        }
+        Update: {
+          act_id?: string
+          category_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "act_category_links_act_id_fkey"
+            columns: ["act_id"]
+            isOneToOne: false
+            referencedRelation: "acts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "act_category_links_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "act_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      acts: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          image_alt: string
+          image_fit: string
+          image_url: string
+          intro: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          image_alt?: string
+          image_fit?: string
+          image_url?: string
+          intro?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          image_alt?: string
+          image_fit?: string
+          image_url?: string
+          intro?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       form_options: {
         Row: {
           active: boolean
