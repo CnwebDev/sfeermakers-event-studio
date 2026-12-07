@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { MultiStepForm } from "./MultiStepForm";
+import { ConfettiBurstLayer, useConfettiBurst } from "./ConfettiBurst";
 
 export type RequestPreset = Parameters<typeof MultiStepForm>[0]["preset"];
 
@@ -21,6 +22,8 @@ export function RequestModal({
   onOpenChange: (open: boolean) => void;
   preset: RequestPreset;
 }) {
+  const { burst, fire } = useConfettiBurst();
+
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -30,9 +33,16 @@ export function RequestModal({
     };
   }, [open]);
 
+  // Elke keer dat het formulier opent: dezelfde confetti-inworp als de ballon-CTA.
+  useEffect(() => {
+    if (open) fire();
+  }, [open, fire]);
+
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange} modal={false}>
-      <DialogPrimitive.Portal forceMount>
+    <>
+      <ConfettiBurstLayer burst={burst} />
+      <DialogPrimitive.Root open={open} onOpenChange={onOpenChange} modal={false}>
+        <DialogPrimitive.Portal forceMount>
         {open && (
           <div
             aria-hidden="true"
@@ -57,7 +67,8 @@ export function RequestModal({
             <span className="sr-only">Sluiten</span>
           </DialogPrimitive.Close>
         </DialogPrimitive.Content>
-      </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
+    </>
   );
 }
