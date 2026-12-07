@@ -9,11 +9,33 @@ import { siteConfig } from "@/lib/site-config";
 import garden from "@/assets/garden-lights.jpg";
 import contactActor from "@/assets/contact-theatrical-actor.jpg";
 
-export function RequestButton({ className = "" }: { className?: string }) {
+export function RequestButton({
+  className = "",
+  label = "Vraag entertainment aan",
+  onRequest,
+}: {
+  className?: string;
+  label?: string | undefined;
+  onRequest?: (() => void) | undefined;
+}) {
+  const content = (
+    <>
+      {label} <ArrowRight />
+    </>
+  );
+
+  if (onRequest) {
+    return (
+      <Button variant="gold" size="xl" className={className} onClick={onRequest}>
+        {content}
+      </Button>
+    );
+  }
+
   return (
     <Button variant="gold" size="xl" className={className} asChild>
       <Link to="/" hash="aanvraag" search={{ request: "act", choice: "help" }}>
-        Vraag entertainment aan <ArrowRight />
+        {content}
       </Link>
     </Button>
   );
@@ -25,12 +47,18 @@ export function ContentHero({
   image,
   alt,
   imageClassName = "object-center",
+  eyebrow = "De Sfeermakers · Vanuit Zwolle, door heel Nederland",
+  requestLabel,
+  onRequest,
 }: {
   title: string;
   intro: string;
   image: string;
   alt: string;
   imageClassName?: string;
+  eyebrow?: string | undefined;
+  requestLabel?: string | undefined;
+  onRequest?: (() => void) | undefined;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-night pb-16 pt-32 text-night-foreground sm:pb-20 sm:pt-40">
@@ -46,12 +74,12 @@ export function ContentHero({
       <PartyConfetti />
       <Bunting className="absolute right-0 top-20 -z-10 hidden w-80 md:block" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <p className="eyebrow text-gold">De Sfeermakers · Vanuit Zwolle, door heel Nederland</p>
+        <p className="eyebrow text-gold">{eyebrow}</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight sm:text-6xl">
           {title}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-night-foreground/90">{intro}</p>
-        <RequestButton className="mt-8" />
+        <RequestButton className="mt-8" label={requestLabel} onRequest={onRequest} />
       </div>
     </section>
   );

@@ -1,4 +1,10 @@
 
+# Consistente contentpagina’s en aanvraagmodals
+- [x] Sfeeracts, Zakelijk en Hoe het werkt voorzien van een hero in de bestaande paginastijl.
+- [x] Aanvragen op deze drie pagina’s direct via CTA en gedeelde modal openen; oud inline zakelijk formulier verwijderen.
+- [x] Op Zakelijk het blok ‘Mogelijkheden voor jouw organisatie’ verwijderen en de overige opbouw vergelijken met bestaande contentpagina’s.
+- [x] Desktop, mobiel, aanvraagflows, 65 tests, typecheck en build controleren.
+
 # Laat je verrassen
 - [x] Persoonlijke maatwerkpagina bouwen met duidelijke aanvraag-CTA en vooraf gekozen verrassingsoptie.
 - [x] Pagina toevoegen aan hoofdmenu, mobiel menu, footer, metadata en sitemapconfiguratie.

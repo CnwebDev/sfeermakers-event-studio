@@ -20,8 +20,8 @@ import type { ActIdea } from "@/content/act-ideas";
 import { catalogCategoryNames, type CatalogAct, type CatalogCategory } from "@/lib/act-catalog";
 import { Header } from "./Header";
 import { Footer, SectionIntro } from "./Sections";
-import { CompactRequestForm } from "./CompactRequestForm";
-import { emptyRequest } from "@/lib/request";
+import { ContentHero } from "./ContentPages";
+import { RequestModal, type RequestPreset } from "./RequestModal";
 import theatricalBusiness from "@/assets/theatrical-business.jpg";
 
 export function ActRequestButton({
@@ -317,107 +317,102 @@ export function ActsInAction({ title = "Bekijk onze acts in actie" }: { title?: 
 }
 
 export function BusinessPage() {
+  const [requestOpen, setRequestOpen] = useState(false);
+  const [requestPreset, setRequestPreset] = useState<RequestPreset>({
+    events: ["bedrijfsfeest"],
+    services: [],
+    notes: "",
+    nonce: 0,
+    request: "business",
+    choice: "help",
+  });
+
+  const openRequest = () => {
+    setRequestPreset((current) => ({ ...current, nonce: current.nonce + 1 }));
+    setRequestOpen(true);
+    window.__lovableEvents?.track?.("project.business_request_clicked");
+  };
+
   return (
     <>
       <Header solid />
-      <main className="bg-cream pt-28 sm:pt-36">
-        <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-          <p className="eyebrow text-violet">Samen meer sfeer</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-extrabold text-primary sm:text-6xl">
-            Jouw partner voor entertainment
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Voor eventbureaus, bedrijven, winkelcentra, festivalorganisatoren, gemeenten en andere
-            instellingen. Sfeermaker voegt karaktervolle sfeeracts toe aan jouw programma.{" "}
-            {nationwide}.
-          </p>
-          <Button variant="gold" size="xl" asChild className="mt-8">
-            <a
-              href="#zakelijke-aanvraag"
-              onClick={() => window.__lovableEvents?.track?.("project.business_request_clicked")}
-            >
-              Bespreek de mogelijkheden <ArrowRight />
-            </a>
-          </Button>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {[
-              {
-                title: "Entertainment als aanvulling",
-                text: "Typetjes, ontvangstacts en mobiel entertainment binnen een groter evenement. Onze specialisatie is sfeer en entertainment, niet de volledige organisatie.",
-              },
-              {
-                title: "Afgestemd op jouw evenement",
-                text: "We bespreken doelgroep, locatie en de rol van de act in het programma. De concrete mogelijkheden worden per aanvraag afgestemd.",
-              },
-              {
-                title: "Eén aanspreekpunt",
-                text: "Je legt je entertainmentvraag bij Sfeermaker neer. We bespreken welke acts en samenwerking passen bij jouw plannen.",
-              },
-            ].map((i) => (
-              <div key={i.title} className="border-t border-border pt-5">
-                <h2 className="text-2xl font-bold text-primary">{i.title}</h2>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{i.text}</p>
-              </div>
-            ))}
-          </div>
-          <section className="mt-14 border-t border-border pt-8">
-            <h2 className="text-3xl font-bold text-primary">Mogelijkheden voor jouw organisatie</h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <main>
+        <ContentHero
+          title="Jouw partner voor entertainment"
+          intro="Karaktervolle sfeeracts voor bedrijfsfeesten, festivals en publieksevenementen. Persoonlijk afgestemd op jouw gasten, locatie en programma."
+          image={theatricalBusiness}
+          alt="Sfeerimpressie van een theatrale act tijdens een informele zakelijke borrel"
+          eyebrow="Zakelijk samenwerken · Persoonlijk en op maat"
+          requestLabel="Bespreek de mogelijkheden"
+          onRequest={openRequest}
+        />
+
+        <section className="bg-cream py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <SectionIntro
+              eyebrow="Samen meer sfeer"
+              title="Entertainment dat past bij jouw programma"
+              intro={`Voor bedrijven, eventbureaus, festivalorganisatoren, gemeenten en andere organisaties. ${nationwide}.`}
+            />
+            <div className="grid gap-8 md:grid-cols-3">
               {[
                 {
-                  title: "Bedrijven en personeelsverenigingen",
-                  text: "Een theatrale ontvangst, een komisch typetje of een vrolijk fotomoment, afgestemd op jouw gasten.",
-                  category: "bedrijfsentertainment",
+                  title: "Entertainment als aanvulling",
+                  text: "Typetjes, ontvangstacts en mobiel entertainment binnen een groter evenement. Onze specialisatie is sfeer en entertainment, niet de volledige organisatie.",
                 },
                 {
-                  title: "Winkelcentra en gemeenten",
-                  text: "Interactieve typetjes tussen winkelend publiek of bezoekers van een markt, passend bij de gewenste sfeer.",
-                  category: "straattheater",
+                  title: "Afgestemd op jouw evenement",
+                  text: "We bespreken doelgroep, locatie en de rol van de act in het programma. De concrete mogelijkheden worden per aanvraag afgestemd.",
                 },
                 {
-                  title: "Festivals en eventbureaus",
-                  text: "Mobiel straattheater en karaktervolle typetjes als aanvulling op jouw programma.",
-                  category: "straattheater",
+                  title: "Eén aanspreekpunt",
+                  text: "Je legt je entertainmentvraag bij Sfeermaker neer. We bespreken welke acts en samenwerking passen bij jouw plannen.",
                 },
               ].map((item) => (
-                <div key={item.title}>
-                  <h3 className="text-xl font-bold text-primary">{item.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
-                  <Button variant="link" asChild className="mt-3 px-0">
-                    <Link to="/acts" search={{ category: item.category }}>
-                      Bekijk passende acts <ArrowRight />
-                    </Link>
-                  </Button>
+                <div key={item.title} className="border-t-2 border-gold pt-6">
+                  <h2 className="text-2xl font-bold text-primary">{item.title}</h2>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">{item.text}</p>
                 </div>
               ))}
             </div>
-            <Button variant="link" asChild className="mt-5 px-0">
-              <Link to="/acts" search={{ category: "zorginstellingen" }}>
-                Entertainment voor zorginstellingen <ArrowRight />
-              </Link>
-            </Button>
-          </section>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {acts
-              .filter((a) => a.category === "bedrijfsentertainment")
-              .map((a) => (
-                <ActCard key={a.slug} act={a} />
-              ))}
           </div>
-        </div>
-        <section id="zakelijke-aanvraag" className="scroll-mt-24 bg-background py-16">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <h2 className="mb-8 text-3xl font-bold text-primary">
-              Zakelijke samenwerking aanvragen
-            </h2>
-            <CompactRequestForm
-              business
-              initialState={{ ...emptyRequest("help"), event: "bedrijfsfeest" }}
+        </section>
+
+        <section className="bg-background py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <SectionIntro
+              eyebrow="Inspiratie voor jouw evenement"
+              title="Karaktervolle acts met een persoonlijke invulling"
+              intro="Bekijk enkele voorbeelden voor zakelijke gelegenheden. Geen vaste pakketten: we stemmen de act en interactie af op jouw evenement."
             />
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {acts
+                .filter((a) => a.category === "bedrijfsentertainment")
+                .map((a) => (
+                  <ActCard key={a.slug} act={a} />
+                ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-cream px-4 pb-16 sm:px-6 sm:pb-24">
+          <div className="mx-auto max-w-6xl rounded-[2rem] bg-night px-6 py-14 text-center text-night-foreground shadow-soft sm:px-12 sm:py-20">
+            <p className="eyebrow text-gold">Jouw wensen als uitgangspunt</p>
+            <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">
+              Welke sfeer past bij jouw organisatie?
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-night-foreground/80">
+              Vertel ons wat je organiseert en wat je gasten mogen beleven. We denken persoonlijk
+              met je mee over een passende invulling.
+            </p>
+            <Button variant="gold" size="xl" className="mt-8" onClick={openRequest}>
+              Bespreek de mogelijkheden <ArrowRight />
+            </Button>
           </div>
         </section>
       </main>
       <Footer />
+      <RequestModal open={requestOpen} onOpenChange={setRequestOpen} preset={requestPreset} />
     </>
   );
 }

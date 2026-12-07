@@ -1,12 +1,16 @@
+import { useState } from "react";
 import { pageHead } from "@/lib/seo";
 import { siteIndexable } from "@/lib/site-config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Compass, ClipboardList, MessagesSquare, PartyPopper } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer, IconBadge } from "@/components/site/Sections";
-import { MiniBunting, Confetti } from "@/components/site/Decorations";
+import { ContentHero } from "@/components/site/ContentPages";
+import { RequestModal, type RequestPreset } from "@/components/site/RequestModal";
+import { Confetti } from "@/components/site/Decorations";
 import { Button } from "@/components/ui/button";
 import gardenLights from "@/assets/garden-lights.jpg";
+import theatricalWelcome from "@/assets/theatrical-welcome.jpg";
 
 export const Route = createFileRoute("/hoe-het-werkt")({
   staticData: { sitemap: siteIndexable },
@@ -28,7 +32,7 @@ const steps = [
   {
     icon: ClipboardList,
     title: "Doe een aanvraag",
-    text: "Vraag een act gericht aan. Je keuze staat alvast klaar; geef het type evenement, de datum, plaats en je contactgegevens door. Wil je jouw entertainmentwensen uitgebreider toelichten? Gebruik dan de vijf stappen.",
+    text: "Vertel welke sfeer je zoekt en geef het type evenement, de datum, plaats en je contactgegevens door. Je kunt kort een act aanvragen of jouw wensen in vijf stappen toelichten.",
   },
   {
     icon: MessagesSquare,
@@ -43,55 +47,70 @@ const steps = [
 ];
 
 function HoeHetWerkt() {
+  const [requestOpen, setRequestOpen] = useState(false);
+  const [requestPreset, setRequestPreset] = useState<RequestPreset>({
+    events: [],
+    services: [],
+    notes: "",
+    nonce: 0,
+    request: "event",
+    choice: "",
+  });
+
+  const openRequest = () => {
+    setRequestPreset((current) => ({ ...current, nonce: current.nonce + 1 }));
+    setRequestOpen(true);
+  };
+
   return (
     <>
       <Header solid />
-      <main className="bg-cream pt-32 sm:pt-40">
-        <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-            <MiniBunting />
-            <p className="eyebrow mt-3 text-violet">Van idee naar feestje</p>
-            <h1 className="mt-3 text-4xl font-extrabold text-primary sm:text-6xl">Hoe het werkt</h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Je hebt een idee, wij denken met je mee. In vier stappen naar een gezellig feest dat
-              bij jou past.
-            </p>
-          </div>
-          <ol className="grid gap-6 md:grid-cols-2">
-            {steps.map((s, i) => (
-              <li
-                key={s.title}
-                className="relative rounded-3xl border border-border bg-card p-6 shadow-card sm:p-8"
-              >
-                <div className="flex items-center justify-between">
-                  <IconBadge icon={s.icon} size="lg" />
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-5xl font-extrabold text-accent"
-                  >
-                    0{i + 1}
-                  </span>
-                </div>
-                <h2 className="mt-6 text-2xl font-bold text-primary">{s.title}</h2>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
-                {i === 0 && (
-                  <Button variant="link" className="mt-4 h-auto p-0 text-violet" asChild>
-                    <Link to="/acts">
-                      Bekijk de sfeeracts <ArrowRight />
-                    </Link>
-                  </Button>
-                )}
-                {i === 1 && (
-                  <Button variant="link" className="mt-4 h-auto p-0 text-violet" asChild>
-                    <Link to="/" hash="aanvraag" search={{ request: "event" }}>
+      <main>
+        <ContentHero
+          title="Hoe het werkt"
+          intro="Je hebt een idee, wij denken met je mee. In vier heldere stappen naar entertainment dat past bij jouw gasten en gelegenheid."
+          image={theatricalWelcome}
+          alt="Sfeerimpressie van een acteur die gasten persoonlijk verwelkomt bij een feest"
+          eyebrow="Van jouw idee naar de juiste sfeer"
+          requestLabel="Start jouw aanvraag"
+          onRequest={openRequest}
+        />
+        <section className="bg-cream py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <ol className="grid gap-6 md:grid-cols-2">
+              {steps.map((s, i) => (
+                <li
+                  key={s.title}
+                  className="relative rounded-3xl border border-border bg-card p-6 shadow-card sm:p-8"
+                >
+                  <div className="flex items-center justify-between">
+                    <IconBadge icon={s.icon} size="lg" />
+                    <span
+                      aria-hidden="true"
+                      className="font-display text-5xl font-extrabold text-accent"
+                    >
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h2 className="mt-6 text-2xl font-bold text-primary">{s.title}</h2>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
+                  {i === 0 && (
+                    <Button variant="link" className="mt-4 h-auto p-0 text-violet" asChild>
+                      <Link to="/acts">
+                        Bekijk de sfeeracts <ArrowRight />
+                      </Link>
+                    </Button>
+                  )}
+                  {i === 1 && (
+                    <Button variant="link" className="mt-4 h-auto p-0 text-violet" onClick={openRequest}>
                       Stel je aanvraag samen <ArrowRight />
-                    </Link>
-                  </Button>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
+                    </Button>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
         <section className="relative isolate overflow-hidden bg-night py-16 text-night-foreground sm:py-24">
           <img
             src={gardenLights}
@@ -108,15 +127,14 @@ function HoeHetWerkt() {
             <p className="mt-4 text-lg text-night-foreground/85">
               Vertel ons jouw plannen. Klein of groot, we maken er samen iets gezelligs van.
             </p>
-            <Button variant="gold" size="xl" className="mt-8" asChild>
-              <Link to="/" hash="aanvraag" search={{ request: "event" }}>
-                Stel jouw entertainment samen <ArrowRight />
-              </Link>
+            <Button variant="gold" size="xl" className="mt-8" onClick={openRequest}>
+              Stel jouw entertainment samen <ArrowRight />
             </Button>
           </div>
         </section>
       </main>
       <Footer />
+      <RequestModal open={requestOpen} onOpenChange={setRequestOpen} preset={requestPreset} />
     </>
   );
 }
