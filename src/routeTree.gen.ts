@@ -15,6 +15,7 @@ import { Route as ActsRouteImport } from './routes/acts'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HoeHetWerktRouteImport } from './routes/hoe-het-werkt'
+import { Route as LaatJeVerrassenRouteImport } from './routes/laat-je-verrassen'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as ProjectenRouteImport } from './routes/projecten'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -50,6 +51,11 @@ const HoeHetWerktRoute = HoeHetWerktRouteImport.update({
   path: '/hoe-het-werkt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LaatJeVerrassenRoute = LaatJeVerrassenRouteImport.update({
+  id: '/laat-je-verrassen',
+  path: '/laat-je-verrassen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OverOnsRoute = OverOnsRouteImport.update({
   id: '/over-ons',
   path: '/over-ons',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/hoe-het-werkt': typeof HoeHetWerktRoute
+  '/laat-je-verrassen': typeof LaatJeVerrassenRoute
   '/over-ons': typeof OverOnsRoute
   '/projecten': typeof ProjectenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/hoe-het-werkt': typeof HoeHetWerktRoute
+  '/laat-je-verrassen': typeof LaatJeVerrassenRoute
   '/over-ons': typeof OverOnsRoute
   '/projecten': typeof ProjectenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/hoe-het-werkt': typeof HoeHetWerktRoute
+  '/laat-je-verrassen': typeof LaatJeVerrassenRoute
   '/over-ons': typeof OverOnsRoute
   '/projecten': typeof ProjectenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/hoe-het-werkt'
+    | '/laat-je-verrassen'
     | '/over-ons'
     | '/projecten'
     | '/sitemap.xml'
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/hoe-het-werkt'
+    | '/laat-je-verrassen'
     | '/over-ons'
     | '/projecten'
     | '/sitemap.xml'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/hoe-het-werkt'
+    | '/laat-je-verrassen'
     | '/over-ons'
     | '/projecten'
     | '/sitemap.xml'
@@ -161,6 +173,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   HoeHetWerktRoute: typeof HoeHetWerktRoute
+  LaatJeVerrassenRoute: typeof LaatJeVerrassenRoute
   OverOnsRoute: typeof OverOnsRoute
   ProjectenRoute: typeof ProjectenRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -209,6 +222,13 @@ declare module '@tanstack/react-router' {
       path: '/hoe-het-werkt'
       fullPath: '/hoe-het-werkt'
       preLoaderRoute: typeof HoeHetWerktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laat-je-verrassen': {
+      id: '/laat-je-verrassen'
+      path: '/laat-je-verrassen'
+      fullPath: '/laat-je-verrassen'
+      preLoaderRoute: typeof LaatJeVerrassenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/over-ons': {
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   HoeHetWerktRoute: HoeHetWerktRoute,
+  LaatJeVerrassenRoute: LaatJeVerrassenRoute,
   OverOnsRoute: OverOnsRoute,
   ProjectenRoute: ProjectenRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

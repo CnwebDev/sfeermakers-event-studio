@@ -8,6 +8,7 @@ import logo from "@/assets/logo-sfeermakers.png";
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/acts", label: "Sfeeracts" },
+  { to: "/laat-je-verrassen", label: "Laat je verrassen" },
   { to: "/zakelijk-samenwerken", label: "Zakelijk" },
   { to: "/hoe-het-werkt", label: "Hoe het werkt" },
   { to: "/over-ons", label: "Over ons" },

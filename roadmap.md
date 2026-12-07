@@ -1,4 +1,9 @@
 
+# Laat je verrassen
+- [x] Persoonlijke maatwerkpagina bouwen met duidelijke aanvraag-CTA en vooraf gekozen verrassingsoptie.
+- [x] Pagina toevoegen aan hoofdmenu, mobiel menu, footer, metadata en sitemapconfiguratie.
+- [x] Aanvraagflow, metadata en desktop/mobiel controleren; verrassingsoptie wordt vooraf geselecteerd.
+
 # Feedback voor de bouwer
 - [x] Beveiligde opslag voor paginagebonden beheerfeedback toevoegen.
 - [x] Nieuw beheeronderdeel met paginakeuze, paginalink, optioneel onderdeel en optionele korte feedback bouwen.

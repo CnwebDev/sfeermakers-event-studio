@@ -400,6 +400,11 @@ export function Footer() {
           <h2 className="eyebrow text-gold">Ontdek</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
+              <Link to="/laat-je-verrassen" className="inline-flex items-center gap-1 font-semibold hover:text-gold">
+                Laat je verrassen <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </li>
+            <li>
               <Link to="/hoe-het-werkt" className="inline-flex items-center gap-1 hover:text-gold">
                 Hoe het werkt <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
