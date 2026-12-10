@@ -245,7 +245,9 @@ function FeedbackItem({ feedback }: { feedback: Feedback }) {
             <ExternalLink className="size-4" aria-hidden="true" />
           </a>
           {feedback.section && (
-            <p className="mt-1 break-words text-sm font-semibold text-primary">{feedback.section}</p>
+            <p className="mt-1 break-words text-sm font-semibold text-primary">
+              {feedback.section}
+            </p>
           )}
           <time className="mt-1 block text-xs text-muted-foreground" dateTime={feedback.created_at}>
             {new Date(feedback.created_at).toLocaleString("nl-NL")}
