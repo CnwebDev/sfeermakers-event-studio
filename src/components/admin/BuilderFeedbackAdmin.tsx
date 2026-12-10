@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, MessageSquareText, Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import type { Tables } from "@/integrations/supabase/types";
+import { Constants, type Enums, type Tables } from "@/integrations/supabase/types";
 import {
   BUILDER_FEEDBACK_MESSAGE_MAX,
   BUILDER_FEEDBACK_PAGES,
@@ -14,11 +14,25 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-type Feedback = Tables<"builder_feedback">;
+type Feedback = Tables<"builder_feedback"> & {
+  builder_feedback_comments: Pick<
+    Tables<"builder_feedback_comments">,
+    "id" | "created_at" | "message"
+  >[];
+};
+type FeedbackStatus = Enums<"builder_feedback_status">;
+
+const queryKey = ["admin", "builder-feedback"];
+const statuses = Constants.public.Enums.builder_feedback_status;
+const statusLabels: Record<FeedbackStatus, string> = {
+  open: "Open",
+  gezien: "Gezien",
+  gepland: "Gepland",
+  klaar: "Klaar",
+};
 
 export function BuilderFeedbackAdmin() {
   const queryClient = useQueryClient();
-  const queryKey = ["admin", "builder-feedback"];
   const [pagePath, setPagePath] = useState<string>(BUILDER_FEEDBACK_PAGES[0].path);
   const [section, setSection] = useState("");
   const [message, setMessage] = useState("");
@@ -29,8 +43,10 @@ export function BuilderFeedbackAdmin() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("builder_feedback")
-        .select("*")
-        .order("created_at", { ascending: false });
+        .select("*, builder_feedback_comments(id, created_at, message)")
+        .order("created_at", { ascending: false })
+        .order("created_at", { referencedTable: "builder_feedback_comments" })
+        .order("id", { referencedTable: "builder_feedback_comments" });
       if (error) throw error;
       return data;
     },
@@ -173,32 +189,143 @@ export function BuilderFeedbackAdmin() {
           </p>
         ) : (
           <ol className="mt-4 space-y-4">
-            {feedbackQuery.data.map((feedback: Feedback) => (
-              <li key={feedback.id} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <a
-                      href={feedback.page_path}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 font-bold text-violet underline underline-offset-4"
-                    >
-                      {feedback.page_label}<ExternalLink className="size-4" aria-hidden="true" />
-                    </a>
-                    {feedback.section && <p className="mt-1 text-sm font-semibold text-primary">{feedback.section}</p>}
-                  </div>
-                  <time className="text-xs text-muted-foreground" dateTime={feedback.created_at}>
-                    {new Date(feedback.created_at).toLocaleString("nl-NL")}
-                  </time>
-                </div>
-                <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-foreground">
-                  {feedback.message || "Geen aanvullende toelichting."}
-                </p>
-              </li>
+            {feedbackQuery.data.map((feedback) => (
+              <FeedbackItem key={feedback.id} feedback={feedback} />
             ))}
           </ol>
         )}
       </section>
     </div>
+  );
+}
+
+function FeedbackItem({ feedback }: { feedback: Feedback }) {
+  const queryClient = useQueryClient();
+  const statusId = useId();
+  const commentId = useId();
+  const [comment, setComment] = useState("");
+
+  const updateStatus = useMutation({
+    mutationFn: async (status: FeedbackStatus) => {
+      const { error } = await supabase
+        .from("builder_feedback")
+        .update({ status })
+        .eq("id", feedback.id)
+        .select("id")
+        .single();
+      if (error) throw new Error("Status wijzigen is niet gelukt. Probeer het opnieuw.");
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
+  });
+
+  const addComment = useMutation({
+    mutationFn: async (message: string) => {
+      const { error } = await supabase
+        .from("builder_feedback_comments")
+        .insert({ feedback_id: feedback.id, message });
+      if (error) throw new Error("Reactie plaatsen is niet gelukt. Probeer het opnieuw.");
+    },
+    onSuccess: async () => {
+      setComment("");
+      await queryClient.invalidateQueries({ queryKey });
+    },
+  });
+
+  return (
+    <li className="rounded-2xl bg-card p-5 ring-1 ring-border">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <a
+            href={feedback.page_path}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 font-bold text-violet underline underline-offset-4"
+          >
+            {feedback.page_label}
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+          {feedback.section && (
+            <p className="mt-1 break-words text-sm font-semibold text-primary">{feedback.section}</p>
+          )}
+          <time className="mt-1 block text-xs text-muted-foreground" dateTime={feedback.created_at}>
+            {new Date(feedback.created_at).toLocaleString("nl-NL")}
+          </time>
+        </div>
+        <div className="flex items-center gap-2">
+          <Label htmlFor={statusId}>Status</Label>
+          <select
+            id={statusId}
+            className="min-h-11 rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-70"
+            value={updateStatus.isPending ? updateStatus.variables : feedback.status}
+            disabled={updateStatus.isPending}
+            onChange={(event) => {
+              const status = statuses.find((value) => value === event.target.value);
+              if (status && status !== feedback.status) updateStatus.mutate(status);
+            }}
+          >
+            {statuses.map((status) => (
+              <option key={status} value={status}>
+                {statusLabels[status]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      {updateStatus.error && (
+        <p className="mt-2 text-sm text-destructive" role="alert">
+          {updateStatus.error.message}
+        </p>
+      )}
+      <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-foreground">
+        {feedback.message || "Geen aanvullende toelichting."}
+      </p>
+
+      <div className="mt-5 space-y-3 border-t border-border pt-4">
+        <h3 className="text-sm font-bold text-primary">Reacties</h3>
+        {feedback.builder_feedback_comments.length > 0 ? (
+          <ol className="space-y-2" aria-label="Reacties">
+            {feedback.builder_feedback_comments.map((reply) => (
+              <li key={reply.id} className="rounded-xl bg-muted px-4 py-3">
+                <p className="whitespace-pre-wrap break-words text-sm leading-6">{reply.message}</p>
+                <time
+                  className="mt-1 block text-xs text-muted-foreground"
+                  dateTime={reply.created_at}
+                >
+                  {new Date(reply.created_at).toLocaleString("nl-NL")}
+                </time>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="text-sm text-muted-foreground">Nog geen reacties.</p>
+        )}
+        <form
+          className="space-y-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (comment.trim() && !addComment.isPending) addComment.mutate(comment.trim());
+          }}
+        >
+          <Label htmlFor={commentId}>Schrijf een reactie</Label>
+          <Textarea
+            id={commentId}
+            className="resize-y bg-card"
+            value={comment}
+            maxLength={BUILDER_FEEDBACK_MESSAGE_MAX}
+            disabled={addComment.isPending}
+            onChange={(event) => setComment(event.target.value)}
+            required
+          />
+          {addComment.error && (
+            <p className="text-sm text-destructive" role="alert">
+              {addComment.error.message}
+            </p>
+          )}
+          <Button type="submit" variant="soft" disabled={!comment.trim() || addComment.isPending}>
+            <Send /> {addComment.isPending ? "Reactie plaatsen…" : "Reactie plaatsen"}
+          </Button>
+        </form>
+      </div>
+    </li>
   );
 }

@@ -122,6 +122,7 @@ export type Database = {
           page_label: string
           page_path: string
           section: string
+          status: Database["public"]["Enums"]["builder_feedback_status"]
         }
         ComputedFields: never
         Insert: {
@@ -132,6 +133,7 @@ export type Database = {
           page_label: string
           page_path: string
           section?: string
+          status?: Database["public"]["Enums"]["builder_feedback_status"]
         }
         Update: {
           created_at?: string
@@ -141,8 +143,42 @@ export type Database = {
           page_label?: string
           page_path?: string
           section?: string
+          status?: Database["public"]["Enums"]["builder_feedback_status"]
         }
         Relationships: []
+      }
+      builder_feedback_comments: {
+        Row: {
+          created_at: string
+          created_by: string
+          feedback_id: string
+          id: string
+          message: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          feedback_id: string
+          id?: string
+          message: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          feedback_id?: string
+          id?: string
+          message?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "builder_feedback_comments_feedback_id_fkey"
+            columns: ["feedback_id"]
+            isOneToOne: false
+            referencedRelation: "builder_feedback"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       form_options: {
         Row: {
@@ -300,6 +336,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin"
+      builder_feedback_status: "open" | "gezien" | "gepland" | "klaar"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -428,6 +465,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin"],
+      builder_feedback_status: ["open", "gezien", "gepland", "klaar"],
     },
   },
 } as const
